@@ -176,29 +176,26 @@
 </section>
 
 <div class="legend sans" id="schoollegend">
-<span><i class="dot" style="background:var(--tierA)"></i> Tier A — unique (strict)</span>
-<span><i class="dot" style="background:var(--tierB)"></i> Tier B — different framework/ethos</span>
-<span><i class="dot" style="background:var(--tierC)"></i> Tier C — mainstream</span>
-<span><i class="dot" style="background:var(--tierU)"></i> Tier U — unverified</span>
-<span>Pin numbers match the list. The map re-fits to the filtered pins every time you change a filter — pan and zoom freely, tap a pin or card to open the school’s home page.</span>
+<span><i class="dot" style="background:var(--pin)"></i> School location</span>
+<span><i class="dot on"></i> Highlighted school</span>
+<span>Hover, focus or tap a school card — or “Show on map” — and its blue point turns green so you can see where it is. The map re-fits to the filtered points when you change a filter; tap a point to open the school.</span>
 </div>
 
 <div class="legend sans" id="prelegend" hidden>
-<span><i class="dot" style="background:var(--tierA)"></i> Tier A — distinctive pedagogy (<span class="pre-tier-a-n">17</span>)</span>
-<span><i class="dot" style="background:var(--tierB)"></i> Tier B — named framework (<span class="pre-tier-b-n">144</span>)</span>
-<span><i class="dot" style="background:var(--tierC)"></i> Tier C — generic playway (<span class="pre-tier-c-n">36</span>)</span>
-<span><i class="dot" style="background:var(--tierU)"></i> Tier U — unverified (<span class="pre-tier-u-n">1</span>)</span>
-<span><span class="chip unique">Unique pedagogy addition</span> = one of the 28 added above the 170 cap (<span class="pre-unique-n">28</span>).</span>
-<span>Pin numbers match the list. Only verified coordinates get pins (<span id="pre-legend-pins">129 of 198</span>); the rest are listed below the map. The map re-fits to the filtered pins — tap a pin or card for the preschool’s home page.</span>
+<span><i class="dot" style="background:var(--pin)"></i> Preschool location</span>
+<span><i class="dot on"></i> Highlighted preschool</span>
+<span>Hover, focus or tap a preschool card — or “Show on map” — and its blue point turns green so you can see where it is. Only verified coordinates get a point (<span id="pre-legend-pins">129 of 198</span>); the rest are listed below the map. Tap a point to open the preschool.</span>
+<span>Pedagogy tiers are on each card: Tier A distinctive (<span class="pre-tier-a-n">17</span>) · Tier B named framework (<span class="pre-tier-b-n">144</span>) · Tier C generic playway (<span class="pre-tier-c-n">36</span>) · Tier U unverified (<span class="pre-tier-u-n">1</span>). <span class="chip unique">Unique pedagogy addition</span> = one of the 28 added above the 170 cap (<span class="pre-unique-n">28</span>).</span>
 </div>
 <div class="listhead-row"><h2 id="listhead">Map &amp; schools</h2><div class="viewtoggle" role="group" aria-label="Map or list"><button type="button" id="vt-list" aria-pressed="true">List</button><button type="button" id="vt-map" aria-pressed="false">Map</button></div></div>
 <div class="layout">
 <div class="mapbox">
 <div id="map" aria-label="PinMySchool map of Ahmedabad schools"></div>
+<button type="button" id="map-fit" hidden>Fit all points</button>
 <div id="fallback">
-<div id="fb-view" aria-label="PinMySchool map of Ahmedabad schools — drag to pan, use the zoom buttons or pinch, tap a pin for the school home page">
+<div id="fb-view" aria-label="PinMySchool map of Ahmedabad schools — drag to pan, use the zoom buttons or pinch, tap a blue point for the school home page">
 <div id="fb-stage">
-<img src="assets/basemap-ahmedabad.png" width="900" height="620" alt="Map of Ahmedabad and the Gandhinagar edge. Numbered pins mark the schools matching the current filters; schools without verified coordinates have no pin and are listed below the map.">
+<img src="assets/basemap-ahmedabad.png" width="900" height="620" alt="Map of Ahmedabad and the Gandhinagar edge. Blue points mark the schools matching the current filters; schools without verified coordinates have no point and are listed below the map.">
 <div id="fb-pins"></div>
 </div>
 <div class="mapctl">
@@ -208,7 +205,7 @@
 </div>
 <p id="fb-empty" class="sans" hidden>No pinned schools match these filters.</p>
 </div>
-<p class="small">Live map tiles couldn't load in this view, so this is the stored Ahmedabad basemap — but the pins are live: they add, remove and re-fit as you change filters. Drag to pan, pinch or use +/− to zoom, tap a pin for the school home page. <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
+<p class="small">Live map tiles couldn't load in this view, so this is the stored Ahmedabad basemap — but the blue points are live: they add, remove and re-fit as you change filters. Drag to pan, pinch or use +/− to zoom, tap a point for the school home page. <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
 </div>
 <p class="small" id="mapnote"></p>
 </div>

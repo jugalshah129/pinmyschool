@@ -63,7 +63,6 @@ function applyFilters(keepShown){
   if(sort==='fee')return (a.fee_class_1_inr_annual==null?1e12:a.fee_class_1_inr_annual)-(c.fee_class_1_inr_annual==null?1e12:c.fee_class_1_inr_annual);
   if(sort==='rating')return (c.google_rating||0)-(a.google_rating||0);
   return order[a.pedagogy_audit.new_tier]-order[c.pedagogy_audit.new_tier]||a.school_name.localeCompare(c.school_name)});
- var n=0;filtered.forEach(function(s){s.pinNo=s.lat==null?null:++n});
  places=filtered.filter(function(s){return s.lat!=null});
  if(!keepShown)shownCount=24;
  $('count').textContent=filtered.length+' of '+DATA.length+' schools match · '+places.length+' pin'+(places.length===1?'':'s')+' on the map';
@@ -150,7 +149,6 @@ function applyPreFilters(keepShown){
   if(sort==='area')return a.branch_area.localeCompare(c.branch_area)||a.preschool_name.localeCompare(c.preschool_name);
   if(sort==='rating')return (c.google_rating||0)-(a.google_rating||0);
   return order[a.pedagogy_tier]-order[c.pedagogy_tier]||((c.unique_pedagogy_addition?1:0)-(a.unique_pedagogy_addition?1:0))||a.preschool_name.localeCompare(c.preschool_name)});
- var n=0;filtered.forEach(function(p){p.pinNo=p.lat==null?null:++n});
  places=filtered.filter(function(p){return p.lat!=null});
  if(!keepShown)shownCount=24;
  $('precount').textContent=filtered.length+' of '+PRE.length+' preschools match · '+places.length+' pin'+(places.length===1?'':'s')+' on the map';
@@ -195,7 +193,7 @@ function riskFlags(s){
 }
 function preCardHTML(p,i){
  var t=p.pedagogy_tier;
- return '<article class="card" data-i="'+i+'"><h3><span class="num" style="background:'+PRETIER[t].color+'">'+(p.pinNo==null?'–':p.pinNo)+'</span>'
+ return '<article class="card" data-i="'+i+'"><h3><span class="mapdot'+(p.lat==null?' nopin-dot':'')+'" aria-hidden="true"></span>'
  +'<button type="button" class="cardtitle" data-open="'+i+'">'+esc(p.preschool_name)+'</button></h3>'
  +'<div class="meta">'+ico('pin')+esc(p._chain)+' · '+esc(p.branch_area)+'</div>'
  +'<div class="facts">'
@@ -208,12 +206,13 @@ function preCardHTML(p,i){
  +(p.unique_pedagogy_addition?'<span class="chip unique">Unique pedagogy addition</span>':'')
  +(p._daycare?'<span class="chip">Daycare listed</span>':'')+'</div>'
  +'<div class="tagrow">'+tagChips(p,3)+((p.tags||[]).length>3?'<span class="small">+'+(p.tags.length-3)+' tags</span>':'')+'</div>'
- +'<button type="button" class="openbtn" data-open="'+i+'">View preschool '+ico('arrow')+'</button></article>';
+ +'<div class="cardactions"><button type="button" class="openbtn" data-open="'+i+'">View preschool '+ico('arrow')+'</button>'
+ +(p.lat!=null?'<button type="button" class="locatebtn" data-locate="'+i+'">'+ico('pin')+'Show on map</button>':'<span class="nopin-note">No verified map point</span>')+'</div></article>';
 }
 function cardHTML(s,i){
  if(s.isPre)return preCardHTML(s,i);
  var t=s.pedagogy_audit.new_tier,flags=riskFlags(s);
- return '<article class="card" data-i="'+i+'"><h3><span class="num" style="background:'+TIER[t].color+'">'+(s.pinNo==null?'–':s.pinNo)+'</span>'
+ return '<article class="card" data-i="'+i+'"><h3><span class="mapdot'+(s.lat==null?' nopin-dot':'')+'" aria-hidden="true"></span>'
  +'<button type="button" class="cardtitle" data-open="'+i+'">'+esc(s.school_name)+'</button></h3>'
  +'<div class="meta">'+ico('pin')+esc(s.campus_branch)+' · '+esc(s.area)+'</div>'
  +(flags.length?'<p class="riskline">'+ico('alert')+'<span>'+esc(flags[0].split(':')[0])+' — see home page</span></p>':'')
@@ -225,7 +224,8 @@ function cardHTML(s,i){
  +'</div>'
  +'<div class="kv"><span class="chip '+t+'">'+TIER[t].label+'</span>'+evidenceBadge(s)+'</div>'
  +'<div class="tagrow">'+tagChips(s,3)+(tagsOf(s).length>3?'<span class="small">+'+(tagsOf(s).length-3)+' tags</span>':'')+'</div>'
- +'<button type="button" class="openbtn" data-open="'+i+'">View school '+ico('arrow')+'</button></article>';
+ +'<div class="cardactions"><button type="button" class="openbtn" data-open="'+i+'">View school '+ico('arrow')+'</button>'
+ +(s.lat!=null?'<button type="button" class="locatebtn" data-locate="'+i+'">'+ico('pin')+'Show on map</button>':'<span class="nopin-note">No verified map point</span>')+'</div></article>';
 }
 function renderCards(){
  var slice=filtered.slice(0,shownCount);
@@ -234,10 +234,18 @@ function renderCards(){
  Array.prototype.forEach.call($('cards').querySelectorAll('[data-open]'),function(el){
   el.addEventListener('click',function(){openSchool(filtered[+el.dataset.open])});
  });
+ Array.prototype.forEach.call($('cards').querySelectorAll('[data-locate]'),function(el){
+  el.addEventListener('click',function(){locateOnMap(filtered[+el.dataset.locate])});
+ });
  Array.prototype.forEach.call($('cards').querySelectorAll('.card'),function(el){
   var s=filtered[+el.dataset.i];
   el.addEventListener('mouseenter',function(){highlight(s)});
-  el.addEventListener('mouseleave',function(){highlight(null)});
+  el.addEventListener('mouseleave',function(){if(!inMobileMapView())highlight(null)});
+  el.addEventListener('focusin',function(){highlight(s)});
+  el.addEventListener('focusout',function(e){if(!el.contains(e.relatedTarget)&&!inMobileMapView())highlight(null)});
+  el.addEventListener('click',function(e){
+   if(e.target.closest&&e.target.closest('button,a'))return;
+   if(s.lat!=null)locateOnMap(s)});
  });
  bindTagChips($('cards'));
  var more=$('showmore');
@@ -250,14 +258,84 @@ function renderCards(){
   +noPin.map(function(s){return esc(s.school_name)+' ('+esc(s.area)+')'}).join(' · ')
   +'</p><p class="small">Each remains in the list with an “Open in maps” link on its home page.</p></details>'):'';
 }
-function highlight(s){
+var panTimer=null,cardScrollTimer=null,mapZoomed=false;
+function highlight(s,opts){
+ opts=opts||{};
  selectedSchool=s;
  Array.prototype.forEach.call($('cards').querySelectorAll('.card'),function(el){
   el.classList.toggle('sel',!!s&&filtered[+el.dataset.i]===s)});
  Array.prototype.forEach.call(document.querySelectorAll('.fb-pin'),function(el){
   el.classList.toggle('pin--on',!!s&&places[+el.dataset.i]===s)});
- if(mapHandle&&!mapDead){var pi=s?places.indexOf(s):-1;
+ if(mapHandle&&!mapDead&&!opts.fromMap){var pi=s?places.indexOf(s):-1;
   try{mapHandle.selectPlace(pi>=0?pi:null)}catch(e){}}
+ else if(!mapDead){
+  Array.prototype.forEach.call(document.querySelectorAll('#map .pin'),function(el){
+   el.classList.toggle('pin--on',!!s&&places[+el.dataset.i]===s)});}
+ clearTimeout(panTimer);
+ if(s&&s.lat!=null&&!opts.fromMap&&opts.ensure!==false){
+  if(opts.immediate)ensureMapVisible(s,opts.force);
+  else panTimer=setTimeout(function(){if(selectedSchool===s)ensureMapVisible(s,false)},280);
+ }
+}
+function highlightFromMap(s){
+ var ci=filtered.indexOf(s);
+ if(ci>=shownCount){shownCount=ci+1;renderCards()}
+ highlight(s,{fromMap:true});
+ clearTimeout(cardScrollTimer);
+ cardScrollTimer=setTimeout(function(){
+  if(selectedSchool!==s)return;
+  var el=$('cards').querySelector('.card[data-i="'+ci+'"]');
+  if(!el||!el.offsetParent)return;
+  var r=el.getBoundingClientRect();
+  if(r.top<80||r.bottom>window.innerHeight)
+   el.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ },450);
+}
+function inMobileMapView(){
+ return window.matchMedia('(max-width:900px)').matches&&document.body.dataset.view==='map';
+}
+function mapIsVisible(){
+ var mb=document.querySelector('.mapbox');
+ return !!mb&&mb.getBoundingClientRect().width>0&&getComputedStyle(mb).display!=='none';
+}
+function ensureMapVisible(s,force){
+ if(!s||s.lat==null||!mapIsVisible())return false;
+ return mapDead?fbEnsure(s,force):liveEnsure(s,force);
+}
+function liveEnsure(s,force){
+ var idx=places.indexOf(s);if(idx<0)return false;
+ var pin=document.querySelector('#map .pin[data-i="'+idx+'"]'),mapEl=$('map');
+ if(!pin||!mapEl)return false;
+ var mr=mapEl.getBoundingClientRect(),pr=pin.getBoundingClientRect();
+ var cx=pr.left+pr.width/2,cy=pr.top+pr.height/2,margin=64;
+ var off=cx<mr.left+margin||cx>mr.right-margin||cy<mr.top+margin||cy>mr.bottom-margin;
+ var crowded=0;
+ Array.prototype.forEach.call(document.querySelectorAll('#map .pin'),function(el){
+  var r=el.getBoundingClientRect(),dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;
+  if(dx*dx+dy*dy<34*34)crowded++});
+ if(off||(crowded>6&&(!mapZoomed||force))){
+  renderMap({center:{lat:s.lat,lng:s.lng},zoom:14});
+ }
+ return true;
+}
+function locateOnMap(s){
+ if(!s||s.lat==null)return;
+ highlight(s,{ensure:false});
+ var narrow=window.matchMedia('(max-width:900px)').matches;
+ function go(){
+  if(selectedSchool!==s)return;
+  highlight(s,{ensure:false});
+  if(!ensureMapVisible(s,true))
+   setTimeout(function(){if(selectedSchool===s)ensureMapVisible(s,true)},450);
+ }
+ if(narrow&&document.body.dataset.view!=='map'){
+  $('vt-map').click();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+   go();$('listhead').scrollIntoView({block:'start'})})});
+ }else{
+  go();
+  if(narrow)$('listhead').scrollIntoView({block:'start'});
+ }
 }
 var mapTimer=null;
 function scheduleMap(){
@@ -271,25 +349,47 @@ function showFallback(){
  $('map').style.display='none';$('fallback').style.display='block';
  renderFallback();
 }
-function renderMap(){
+function renderMap(viewOpts){
  if(mapDead){renderFallback();return}
  if(mapHandle){try{mapHandle.destroy()}catch(e){} mapHandle=null}
  if(!places.length){
+  $('map-fit').hidden=true;mapZoomed=false;
   $('map').innerHTML='<p style="padding:20px" class="sans">No pinned '+(mode==='preschools'?'preschools':'schools')+' match these filters.</p>';return}
  $('map').innerHTML='';
  var pts=places.map(function(s){return{lat:s.lat,lng:s.lng,label:s.school_name,school:s}});
  try{
  mapHandle=MapHelpers.mountMap($('map'),{places:pts,baseStyle:'light',
-  marker:function(place,i,sel){var t=place.school.pedagogy_audit.new_tier;
-   return '<div class="pin'+(sel?' pin--on':'')+'" style="background:'+TIER[t].color+'" title="'+esc(place.label)+'"><i>'+place.school.pinNo+'</i></div>'},
+  center:viewOpts&&viewOpts.center?viewOpts.center:undefined,
+  zoom:viewOpts&&viewOpts.zoom?viewOpts.zoom:undefined,
+  marker:function(place,i,sel){
+   return '<div class="pin'+(sel?' pin--on':'')+'" data-i="'+i+'" title="'+esc(place.label)+'"><span class="pin-dot"></span><span class="pin-label">'+esc(place.label)+'</span></div>'},
   onSelectPlace:function(i){
    if(i==null){highlight(null);return}
    var s=places[i];if(!s)return;
-   highlight(s);openSchool(s)}
+   highlight(s,{ensure:false});openSchool(s)}
  },showFallback);
  if(!mapHandle)showFallback();
+ else{
+  mapZoomed=!!viewOpts;
+  $('map-fit').hidden=!viewOpts;
+  var si=selectedSchool?places.indexOf(selectedSchool):-1;
+  if(si>=0){try{mapHandle.selectPlace(si)}catch(e){}}
+ }
  }catch(e){showFallback()}
 }
+(function(){
+ var mapEl=$('map');
+ $('map-fit').addEventListener('click',function(){renderMap()});
+ mapEl.addEventListener('mouseover',function(e){
+  var pin=e.target.closest?e.target.closest('.pin'):null;if(!pin)return;
+  var s=places[+pin.dataset.i];
+  if(!s||(s===selectedSchool&&pin.classList.contains('pin--on')))return;
+  highlightFromMap(s)});
+ mapEl.addEventListener('mouseout',function(e){
+  var pin=e.target.closest?e.target.closest('.pin'):null;if(!pin)return;
+  if(e.relatedTarget&&pin.contains(e.relatedTarget))return;
+  if(selectedSchool===places[+pin.dataset.i])highlight(null)});
+})();
 var FB={lat:23.09,lng:72.56,zoom:11,w:900,h:620};
 var fbView={k:1,tx:0,ty:0},fbStageW=900,fbStageH=620,fbDragMoved=false;
 function fbProject(lat,lng){
@@ -303,8 +403,11 @@ function fbSizeStage(){
  fbStageW=Math.max(vw,vh*aspect);fbStageH=fbStageW/aspect;
  var st=$('fb-stage');st.style.width=fbStageW+'px';st.style.height=fbStageH+'px';
 }
+var fbAnimTimer=null;
 function fbApply(anim){
  var v=$('fb-view'),vw=v.clientWidth,vh=v.clientHeight,st=$('fb-stage');
+ if(anim){st.classList.add('anim');clearTimeout(fbAnimTimer);
+  fbAnimTimer=setTimeout(function(){st.classList.remove('anim')},550)}
  var sw=fbStageW*fbView.k,sh=fbStageH*fbView.k;
  fbView.tx=sw<=vw?(vw-sw)/2:Math.min(0,Math.max(vw-sw,fbView.tx));
  fbView.ty=sh<=vh?(vh-sh)/2:Math.min(0,Math.max(vh-sh,fbView.ty));
@@ -325,20 +428,42 @@ function fbFit(anim){
  fbView.ty=vh/2-fbView.k*(minY+maxY)/2;
  fbApply(anim);
 }
+function fbEnsure(s,force){
+ var v=$('fb-view');if(!v.clientWidth||places.indexOf(s)<0)return false;
+ var p=fbProject(s.lat,s.lng),sx=p.fx*fbStageW,sy=p.fy*fbStageH;
+ var cx=fbView.tx+fbView.k*sx,cy=fbView.ty+fbView.k*sy,margin=64;
+ var off=cx<margin||cx>v.clientWidth-margin||cy<margin||cy>v.clientHeight-margin;
+ var crowded=0;
+ places.forEach(function(o){var q=fbProject(o.lat,o.lng);
+  var dx=fbView.tx+fbView.k*q.fx*fbStageW-cx,dy=fbView.ty+fbView.k*q.fy*fbStageH-cy;
+  if(dx*dx+dy*dy<34*34)crowded++});
+ if(!off&&crowded<=6&&(!force||fbView.k>=1.4))return true;
+ if(!force&&!off&&fbView.k>=1.9)return true;
+ var k2=fbView.k;
+ if(crowded>6||force)k2=Math.max(k2,2.1);
+ fbView.k=Math.min(3.4,k2);
+ fbView.tx=v.clientWidth/2-fbView.k*sx;
+ fbView.ty=v.clientHeight/2-fbView.k*sy;
+ fbApply(true);
+ return true;
+}
 function renderFallback(){
  fbSizeStage();
  $('fb-empty').hidden=places.length>0;$('fb-empty').textContent='No pinned '+(mode==='preschools'?'preschools':'schools')+' match these filters.';
  $('fb-pins').innerHTML=places.map(function(s,i){
-  var p=fbProject(s.lat,s.lng),t=s.pedagogy_audit.new_tier;
+  var p=fbProject(s.lat,s.lng);
   return '<button type="button" class="fb-pin'+(s===selectedSchool?' pin--on':'')+'" data-i="'+i
-   +'" style="left:'+(p.fx*100)+'%;top:'+(p.fy*100)+'%;background:'+TIER[t].color
-   +'" title="'+esc(s.school_name)+'" aria-label="Pin '+s.pinNo+': '+esc(s.school_name)+' — open home page"><i>'+s.pinNo+'</i></button>';
+   +'" style="left:'+(p.fx*100)+'%;top:'+(p.fy*100)+'%'
+   +'" title="'+esc(s.school_name)+'" aria-label="'+esc(s.school_name)+' — open home page"><span class="pin-dot"></span><span class="pin-label">'+esc(s.school_name)+'</span></button>';
  }).join('');
  Array.prototype.forEach.call($('fb-pins').querySelectorAll('.fb-pin'),function(el){
   var s=places[+el.dataset.i];
   el.addEventListener('pointerdown',function(e){e.stopPropagation()});
-  el.addEventListener('click',function(){highlight(s);openSchool(s)});
-  el.addEventListener('mouseenter',function(){highlight(s)});
+  el.addEventListener('click',function(){highlight(s,{ensure:false});openSchool(s)});
+  el.addEventListener('mouseenter',function(){highlightFromMap(s)});
+  el.addEventListener('mouseleave',function(){if(selectedSchool===s)highlight(null)});
+  el.addEventListener('focus',function(){highlightFromMap(s)});
+  el.addEventListener('blur',function(){if(selectedSchool===s)highlight(null)});
  });
  fbFit(true);
 }
@@ -347,7 +472,7 @@ function fbZoom(factor,cx,cy){
  if(cx==null){cx=v.clientWidth/2;cy=v.clientHeight/2}
  var k2=Math.max(0.85,Math.min(4.5,fbView.k*factor)),r=k2/fbView.k;
  fbView.tx=cx-(cx-fbView.tx)*r;fbView.ty=cy-(cy-fbView.ty)*r;fbView.k=k2;
- fbApply(true);
+ fbApply(false);
 }
 (function(){
  var view=$('fb-view'),pointers={},lastPinch=0,startX=0,startY=0,startTx=0,startTy=0;
@@ -383,6 +508,10 @@ function fbZoom(factor,cx,cy){
    setTimeout(function(){fbDragMoved=false},60);
   }
  }
+ view.addEventListener('click',function(e){
+  if(fbDragMoved)return;
+  if(e.target.closest&&(e.target.closest('.fb-pin')||e.target.closest('.mapctl')))return;
+  highlight(null)});
  view.addEventListener('pointerup',endPointer);
  view.addEventListener('pointercancel',endPointer);
  view.addEventListener('wheel',function(e){
