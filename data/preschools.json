@@ -863,8 +863,8 @@
   "website": "http://www.bachpanglobal.com/schools/bachpan-play-school-sarkhej-road-ahmedabad-gujarat.php",
   "email": "admissions@bachpanglobal.com",
   "phone": "9824017478, 07926821765",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.3,
+  "google_review_count": 39,
   "coordinates": {
    "lat": 22.993331,
    "lng": 72.525636
@@ -1743,8 +1743,8 @@
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/ambawadi/",
   "email": "eurokidsambawadi11@gmail.com",
   "phone": "+91-8733977909",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.8,
+  "google_review_count": 67,
   "coordinates": {
    "lat": 23.017449,
    "lng": 72.554949
@@ -2038,8 +2038,8 @@
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/gota-chandlodiya/",
   "email": "gota.eurokids@gmail.com",
   "phone": "+91-9537411993",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.7,
+  "google_review_count": 43,
   "coordinates": {
    "lat": 23.099252,
    "lng": 72.548219
@@ -2332,7 +2332,10 @@
   "phone": "+91-6355909255",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.05148763,
+   "lng": 72.68935091
+  },
   "age_groups_served": "2 to 6 years",
   "programmes": [
    "Playgroup (2-3 years)",
@@ -2620,8 +2623,8 @@
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/naranpura/",
   "email": "lohiasaloni31@gmail.com",
   "phone": "+91-9510164544",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.9,
+  "google_review_count": 266,
   "coordinates": {
    "lat": 23.055919,
    "lng": 72.552811
@@ -2769,7 +2772,10 @@
   "phone": "+91-9274715515",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 22.95070303,
+   "lng": 72.59766333
+  },
   "age_groups_served": "2 to 6 years",
   "programmes": [
    "Playgroup (2-3 years)",
@@ -3061,7 +3067,10 @@
   "phone": "+91-9227010023",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.01132526,
+   "lng": 72.68132498
+  },
   "age_groups_served": "2 to 6 years",
   "programmes": [
    "Playgroup (2-3 years)",
@@ -3204,8 +3213,8 @@
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/nikol-dmart/",
   "email": "Eurokidsnikol9@gmail.com",
   "phone": "+91-9925354539",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.9,
+  "google_review_count": 51,
   "coordinates": null,
   "age_groups_served": "2 to 6 years",
   "programmes": [
@@ -3496,8 +3505,8 @@
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/sabarmati/",
   "email": "eurokidssabarmati@gmail.com",
   "phone": "+91-7486976994",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.8,
+  "google_review_count": 61,
   "coordinates": {
    "lat": 23.08419,
    "lng": 72.588007
@@ -4230,8 +4239,8 @@
   "website": "https://www.firstcry.com/intelli/intellitots/preschool-near-you/ahmedabad/maninagar/",
   "email": null,
   "phone": "+916262054540",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.9,
+  "google_review_count": 103,
   "coordinates": {
    "lat": 22.997449,
    "lng": 72.600653
@@ -4968,7 +4977,10 @@
   "phone": "+91-7406222118",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.0387513,
+   "lng": 72.51664908
+  },
   "age_groups_served": "12 months to 72 months (preschool); After School 12 months to 120 months",
   "programmes": [
    "Toddlers (12-24 months)",
@@ -5804,9 +5816,12 @@
   "website": "https://www.motherspet.org/",
   "email": "admission@motherspet.org",
   "phone": "+91 91067 60066",
-  "google_rating": null,
-  "google_review_count": null,
-  "coordinates": null,
+  "google_rating": 4.5,
+  "google_review_count": 26,
+  "coordinates": {
+   "lat": 23.0441655,
+   "lng": 72.56066682
+  },
   "age_groups_served": "2 to 6 years",
   "programmes": [
    "Playgroup 2-3",
@@ -6969,7 +6984,10 @@
   "phone": "+91-7676708888",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.02869882,
+   "lng": 72.53301682
+  },
   "age_groups_served": "6 months to 6 years (preschool/daycare); after-school care also offered",
   "programmes": [
    "Infants (5-15 months)",
@@ -9891,8 +9909,8 @@
   "website": "https://www.mahatmavalley.com/",
   "email": "mahatmavalley@gmail.com",
   "phone": "+91 90999 21467",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.9,
+  "google_review_count": 31,
   "coordinates": {
    "lat": 23.111541,
    "lng": 72.603988
@@ -11841,7 +11859,10 @@
   "phone": "+91 90333 50000",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.02587057,
+   "lng": 72.5529669
+  },
   "age_groups_served": "8 months to 6 years",
   "programmes": [
    "Tot&You 8-18m",
@@ -14932,8 +14953,8 @@
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/satellite/about.php",
   "email": "beulacanara_eurokidssatellite@yahoo.com",
   "phone": "+91-9825523193 / +91-9825039522",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.8,
+  "google_review_count": 223,
   "coordinates": null,
   "age_groups_served": "2 to 6 years",
   "programmes": [
@@ -15223,9 +15244,12 @@
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/motera-1/",
   "email": "chandramauli.bhatt@gmail.com",
   "phone": "+91-9377477999",
-  "google_rating": null,
-  "google_review_count": null,
-  "coordinates": null,
+  "google_rating": 4.4,
+  "google_review_count": 68,
+  "coordinates": {
+   "lat": 23.11189403,
+   "lng": 72.6093019
+  },
   "age_groups_served": "2 to 6 years",
   "programmes": [
    "Playgroup (2-3 years)",
@@ -15368,8 +15392,8 @@
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/zundal/",
   "email": "eurokidszundal@gmail.com",
   "phone": "+91-6359996111",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.9,
+  "google_review_count": 27,
   "coordinates": null,
   "age_groups_served": "2 to 6 years",
   "programmes": [
@@ -16253,8 +16277,8 @@
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/new-cg-road/",
   "email": "feedback@eurokidsindia.com",
   "phone": "+91-9377477999",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.9,
+  "google_review_count": 187,
   "coordinates": {
    "lat": 23.113118,
    "lng": 72.589362
@@ -16551,7 +16575,10 @@
   "phone": "+91-9898094078",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 22.99022651,
+   "lng": 72.5126054
+  },
   "age_groups_served": "2 to 6 years",
   "programmes": [
    "Playgroup (2-3 years)",
@@ -16696,9 +16723,12 @@
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/south-bopal/",
   "email": "feedback@eurokidsindia.com",
   "phone": "+91-9513171371",
-  "google_rating": null,
-  "google_review_count": null,
-  "coordinates": null,
+  "google_rating": 4.8,
+  "google_review_count": 83,
+  "coordinates": {
+   "lat": 23.01968015,
+   "lng": 72.47415062
+  },
   "age_groups_served": "2 to 6 years",
   "programmes": [
    "Playgroup (2-3 years)",
@@ -19459,8 +19489,8 @@
   "website": "https://www.hellokids.co.in/",
   "email": "info@hellokids.co.in (brand)",
   "phone": "+91-6364048738",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.8,
+  "google_review_count": 6,
   "coordinates": null,
   "age_groups_served": "2.6-5.6 years (Kiddenz listing)",
   "programmes": [
@@ -20548,8 +20578,8 @@
   "website": "https://discoveryland.in",
   "email": null,
   "phone": "+91 95377 75207",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 5.0,
+  "google_review_count": 180,
   "coordinates": {
    "lat": 23.047882,
    "lng": 72.50758
@@ -20686,7 +20716,10 @@
   "phone": "079 7101 2434",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.04294922,
+   "lng": 72.51992408
+  },
   "age_groups_served": "2 to 6 years",
   "programmes": [
    "Early Child Care/Playgroup",
@@ -20940,8 +20973,8 @@
   "website": "https://riseuppreschool.co.in/",
   "email": null,
   "phone": "+91 82008 15733",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 5.0,
+  "google_review_count": 6,
   "coordinates": {
    "lat": 23.112261,
    "lng": 72.609114
@@ -21446,8 +21479,8 @@
   "website": "https://discoveryland.in/our-branches/",
   "email": "info@discoveryland.in",
   "phone": "+91 95377 75207",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.9,
+  "google_review_count": 310,
   "coordinates": {
    "lat": 23.020368,
    "lng": 72.519456
@@ -21583,8 +21616,8 @@
   "website": "https://discoveryland.in/our-branches/",
   "email": "info@discoveryland.in",
   "phone": "+91 95377 75207",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.8,
+  "google_review_count": 310,
   "coordinates": {
    "lat": 23.018868,
    "lng": 72.467274
@@ -22521,7 +22554,10 @@
   "phone": "+91 83207 33386",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.00351122,
+   "lng": 72.53940999
+  },
   "age_groups_served": "Not publicly verified",
   "programmes": [
    "Parent Toddler",
@@ -22913,8 +22949,8 @@
   "website": "https://www.h3preschoolsatellite.in/",
   "email": "info@h3preschool.com",
   "phone": "+91 63513 35950",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.9,
+  "google_review_count": 309,
   "coordinates": {
    "lat": 23.010543,
    "lng": 72.509512
@@ -23184,8 +23220,8 @@
   "website": "https://h3preschool.com",
   "email": "info@h3preschool.com",
   "phone": "+91 63513 35764",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 5.0,
+  "google_review_count": 84,
   "coordinates": {
    "lat": 23.108177,
    "lng": 72.60476
@@ -23321,7 +23357,10 @@
   "phone": "+91 75750 01418 (chain contact; verify branch number)",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.01743534,
+   "lng": 72.51133017
+  },
   "age_groups_served": "Parent-toddler to Sr KG (approx 1.5-6 years; chain, verify branch)",
   "programmes": [
    "Parent Toddler",
@@ -24520,7 +24559,10 @@
   "phone": "+91 93164 94979",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.0440753,
+   "lng": 72.5192643
+  },
   "age_groups_served": "2 to 6 years preschool (programme now extends to primary ages)",
   "programmes": [
    "Playgroup 2+",
@@ -25204,7 +25246,10 @@
   "phone": "079 2646 1629",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 22.97366019,
+   "lng": 72.46284045
+  },
   "age_groups_served": "Nursery to KG (~3-6 years; school to Class 12)",
   "programmes": [
    "Nursery",
@@ -25615,7 +25660,10 @@
   "phone": "1800 5722 810",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.11715229,
+   "lng": 72.55358251
+  },
   "age_groups_served": "3 to 5 years GMP (Nursery-KG2; school to Grade 12)",
   "programmes": [
    "Nursery 3-4",
@@ -25750,7 +25798,10 @@
   "phone": "+91 90338 93389 / +91 72028 93389 / +91 99048 93389",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.11085078,
+   "lng": 72.56273002
+  },
   "age_groups_served": "2.5 years Playgroup to KG (school Playgroup-Class 8 Chandkheda)",
   "programmes": [
    "Playgroup",
@@ -26569,7 +26620,10 @@
   "phone": "+91-97277-22069",
   "google_rating": null,
   "google_review_count": null,
-  "coordinates": null,
+  "coordinates": {
+   "lat": 23.05279489,
+   "lng": 72.47852033
+  },
   "age_groups_served": "15 months to 6 years (centre also describes 12 months-8 years across workshops)",
   "programmes": [
    "Artventurers Mother Toddler (15-24 months)",
@@ -27831,8 +27885,8 @@
   "website": "http://toyjoytales.com/",
   "email": null,
   "phone": "+91 90161 69169",
-  "google_rating": null,
-  "google_review_count": null,
+  "google_rating": 4.5,
+  "google_review_count": 349,
   "coordinates": {
    "lat": 23.027417,
    "lng": 72.522286
