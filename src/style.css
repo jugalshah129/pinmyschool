@@ -416,3 +416,5 @@ table.cmp th,table.cmp td{padding:12px 16px}
 .footnav button:hover{background:var(--accsoft2)}
 @media print{.appbar,.bottomnav,.filters,.viewtoggle,.subnav{display:none!important}.wrap{padding-bottom:20px}}
 
+
+.visitor-count{font-size:13px;color:var(--muted,#80868b);margin:8px 0 0}
