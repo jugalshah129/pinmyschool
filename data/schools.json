@@ -119,7 +119,7 @@
     "nursery-available",
     "Pre-K to Grade 12",
     "NIOS pathway",
-    "Tier A unique pedagogy",
+    "Unique pedagogy",
     "fee band ₹2L+"
    ],
    "profile_source_urls": [
@@ -252,7 +252,7 @@
     "no nursery",
     "IB Diploma",
     "Gujarat Board HSC option",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band ₹1.5–2L"
    ],
    "profile_source_urls": [
@@ -383,7 +383,7 @@
     "public-private partnership",
     "BTEC",
     "inclusive education",
-    "Tier A unique pedagogy",
+    "Unique pedagogy",
     "fee band ₹1–1.5L"
    ],
    "profile_source_urls": [
@@ -522,7 +522,7 @@
     "nursery-available",
     "Calorx group",
     "10-acre campus",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band ₹2L+"
    ],
    "profile_source_urls": [
@@ -662,7 +662,7 @@
     "Adani Group",
     "Reggio Emilia early years",
     "transport available",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -795,7 +795,7 @@
     "nursery-available",
     "Montessori early years",
     "sports campus",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -931,7 +931,7 @@
     "nursery-available",
     "ASIA Charitable Trust",
     "Sakura Japanese nursery",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -998,7 +998,7 @@
    "is_different_framework": true,
    "pedagogy_label": "Montessori pre-primary only; CBSE Classes 1-12 with 9GEMS enrichment",
    "evidence_summary": "Global Montessori Plus for ages 2.5-5 (nursery-KG2) with Montessori materials/subjects; from Grade 1 the curriculum is CBSE, with 9GEMS holistic framework and inquiry/project/collaborative methods.",
-   "why_not_unique_or_caveat": "Tier B only for pre-primary. For Class 1 admission the daily model is mainstream CBSE plus chain enrichment — do not market as unique primary pedagogy.",
+   "why_not_unique_or_caveat": "mainstream only for pre-primary. For Class 1 admission the daily model is mainstream CBSE plus chain enrichment — do not market as unique primary pedagogy.",
    "evidence_strength": "strong",
    "source_urls": [
     "https://globalindianschool.org/ahmedabad/admissions/enquiry-form/",
@@ -1071,7 +1071,7 @@
     "Global Schools Foundation",
     "9GEMS framework",
     "transport available",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band ₹1–1.5L"
    ],
    "profile_source_urls": [
@@ -1204,7 +1204,7 @@
     "Eklavya Education Foundation",
     "science park",
     "compulsory school bus",
-    "Tier A unique pedagogy",
+    "Unique pedagogy",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -1338,7 +1338,7 @@
     "Shreyas Foundation",
     "28-acre green campus",
     "museums and arts",
-    "Tier A unique pedagogy",
+    "Unique pedagogy",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -1472,7 +1472,7 @@
     "not-for-profit",
     "meals",
     "transport",
-    "Tier A unique pedagogy",
+    "Unique pedagogy",
     "fee band ₹75k–1L"
    ],
    "profile_source_urls": [
@@ -1607,7 +1607,7 @@
     "nursery-available",
     "Nursery to Class 12",
     "Tulip Charitable Trust",
-    "Tier U unverified",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -1737,7 +1737,7 @@
     "Kalorex",
     "DPS Society",
     "large campus",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹1–1.5L"
    ],
    "profile_source_urls": [
@@ -1870,7 +1870,7 @@
     "two shifts",
     "no-homework policy",
     "transport",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹1–1.5L"
    ],
    "profile_source_urls": [
@@ -2006,7 +2006,7 @@
     "no nursery shown",
     "Utthan Seva Trust",
     "Anand Niketan group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹1–1.5L"
    ],
    "profile_source_urls": [
@@ -2143,7 +2143,7 @@
     "pre-primary to Grade 12",
     "meals",
     "Anand Niketan group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -2278,7 +2278,7 @@
     "Class 1 to 12",
     "no nursery shown",
     "Udgam Consultancy",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹75k–1L"
    ],
    "profile_source_urls": [
@@ -2411,7 +2411,7 @@
     "Nursery to Class 12",
     "Ramanbhai Foundation",
     "Zydus group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -2535,7 +2535,7 @@
     "Jr KG to Class 12",
     "no nursery shown",
     "Nirma Education and Research Foundation",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -2660,7 +2660,7 @@
     "KG to Class 12",
     "Agrawal Sewa Sansthan",
     "character building",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band under ₹50k"
    ],
    "profile_source_urls": [
@@ -2792,7 +2792,7 @@
     "Prakash Trust",
     "Jain-minority",
     "Nursery-to-XII",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -2921,7 +2921,7 @@
     "nature-and-technology",
     "heritage-campus",
     "holistic",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -3049,7 +3049,7 @@
     "Janak-Madan-Trust",
     "pre-primary-section",
     "I-to-XII",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -3181,7 +3181,7 @@
     "experiential-learning",
     "robotics",
     "playgrounds",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -3321,7 +3321,7 @@
     "nursery-available",
     "hostel-from-Grade-6",
     "sports",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -3449,7 +3449,7 @@
     "Chiripal-Trust",
     "daycare",
     "transport",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -3573,7 +3573,7 @@
     "AI-enabled",
     "techno-school",
     "multi-campus-group",
-    "Tier U unverified",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -3709,7 +3709,7 @@
     "Hiraba-Kelavani-Trust",
     "values",
     "holistic",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -3836,7 +3836,7 @@
     "activity-based",
     "EduSports",
     "to-Class-10",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹75k–1L"
    ],
    "profile_source_urls": [
@@ -3972,7 +3972,7 @@
     "Shiv-Ashish-Charitable-Trust",
     "K-12",
     "sports",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -4115,7 +4115,7 @@
     "innovation lab",
     "astro turf",
     "Nursery to Grade 12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -4246,7 +4246,7 @@
     "DAV CMC",
     "Arya Samaj ethos",
     "Nursery to Class 12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -4380,7 +4380,7 @@
     "nursery-available",
     "Kalorex Group",
     "K-12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -4508,7 +4508,7 @@
     "Catholic minority",
     "established 1923",
     "Std V-XII plus Junior KG",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -4631,7 +4631,7 @@
     "Society of Jesus",
     "Catholic minority",
     "KG to Class 12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band under ₹50k"
    ],
    "profile_source_urls": [
@@ -4758,7 +4758,7 @@
     "Balvatika",
     "Kendriya Vidyalaya Sangathan",
     "central government priority categories",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -4883,7 +4883,7 @@
     "AWES",
     "Army personnel priority",
     "Class 1 to 12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -5011,7 +5011,7 @@
     "Kalorex Group",
     "formerly DPS East",
     "K-12 claimed",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band under ₹50k"
    ],
    "profile_source_urls": [
@@ -5144,7 +5144,7 @@
     "Shree Vidyanagar Education Trust",
     "single shift",
     "Nursery to Std 12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -5266,7 +5266,7 @@
     "St Mary's Orthodox Syrian Church Public Trust",
     "Christian minority",
     "Class 1 to 12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -5298,7 +5298,7 @@
   "board_affiliation": "No CBSE/ICSE/state-board/NIOS affiliation or Gujarat state recognition evidence found. Only recognition evidenced is IASWECE (International Association for Steiner/Waldorf Early Childhood Education) recognition in 2020 - an early-childhood Waldorf body, not a school board or state recognition. Board pathway (NIOS/state/open schooling or transfer to a recognised school) is unstated publicly and must be obtained in writing before Class 1 admission. Run by Eudaimonia Education Trust, independent/self-funded (Milaap).",
   "campus_branch": "Vejalpur (Bakeri City)",
   "classes_offered": "Kindergarten (playgroup from 2017) plus Grades 1-5 per official curriculum page (Grade 1 to 5) and Dec 2026 teacher job postings for Grades 1-5; about page (older) says up to 4th standard. Class 1 eligible in principle, subject to post-fire operating status below.",
-  "confidence_notes": "Pedagogy Tier A high confidence. Status/recognition low confidence and decisive: fire + possible shutdown (Milaap, Dec 2026) vs Dec 2026 hiring. Places details (place_id 774931153702429): active, categorised preschool, rating 4.5/2 reviews - tiny sample, treat as weak. Do not shortlist without written confirmation of recognition pathway and rebuilt facilities.",
+  "confidence_notes": "Pedagogy unique high confidence. Status/recognition low confidence and decisive: fire + possible shutdown (Milaap, Dec 2026) vs Dec 2026 hiring. Places details (place_id 774931153702429): active, categorised preschool, rating 4.5/2 reviews - tiny sample, treat as weak. Do not shortlist without written confirmation of recognition pathway and rebuilt facilities.",
   "curriculum_pedagogy": "Waldorf/Steiner: developmentally staged, arts-integrated (painting, clay, woodwork, music, drama, movement/Bothmer gymnastics, farming/gardening), experiential, nature-based green plastic-free campus, no standardised tests or heavy textbook reliance, teacher-as-guide with ideally same class teacher Grades 1-8, English/Hindi/Gujarati from Grade 1, kindergarten rhythm with morning circle, 1 hour uninterrupted outdoor play, shared parent-cooked meals, story/puppet play, no bells. Farming integrated especially in Class 3 (Krishi Jagran feature, Feb 2024).",
   "data_gaps": "Fees (all classes); State recognition / board pathway (NIOS or other) - none evidenced; Post-fire operating status, rebuilt grades classrooms, 2027-28 admissions; Exact current highest grade (4th per about page vs Grades 1-5 per curriculum/jobs); Independent parent reviews (rating is 4.5 from only 2 Places reviews); Class size, teacher-student ratio, transfer outcomes to mainstream schools",
   "fee_academic_year": null,
@@ -5328,7 +5328,7 @@
    "new_tier": "A",
    "pedagogy_label": "Waldorf/Steiner alternative (Gujarat's first Waldorf initiative)",
    "evidence_summary": "Detailed Waldorf daily practice (rhythm, arts/handwork/farming, no standardised tests/textbook reliance, long-term class teacher, Waldorf-trained staff, IASWECE recognition) is a genuinely distinctive school-level model in Ahmedabad.",
-   "why_not_unique_or_caveat": "It is unique (Tier A); caveats are viability, not pedagogy: grades section destroyed 9 Nov 2026, possible shutdown, self-funded, no evidenced board/state recognition or Class 10 pathway, ends ~Grade 5.",
+   "why_not_unique_or_caveat": "It is unique (unique); caveats are viability, not pedagogy: grades section destroyed 9 Nov 2026, possible shutdown, self-funded, no evidenced board/state recognition or Class 10 pathway, ends ~Grade 5.",
    "evidence_strength": "High for pedagogy; low for current operating/recognition status",
    "source_urls": [
     "https://shiningspiral.org/",
@@ -5392,7 +5392,7 @@
     "arts-integrated",
     "Eudaimonia Education Trust",
     "Grades 1-5",
-    "Tier A unique pedagogy",
+    "Unique pedagogy",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -5517,7 +5517,7 @@
     "Mata Amritanandamayi Math",
     "value-based education",
     "Pre-KG to Class 12",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band under ₹50k"
    ],
    "profile_source_urls": [
@@ -5636,7 +5636,7 @@
     "nursery-available",
     "green campus",
     "Nursery to Grade 12",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -5697,7 +5697,7 @@
    "new_tier": "B",
    "pedagogy_label": "Montessori early years + CBSE upper primary with Vedic values layer",
    "evidence_summary": "Official site: Chandkheda Playgroup-Class 8; CBSE curriculum, Montessori principles for early years, upper grades CBSE structured; Montessori-certified teachers claimed.",
-   "why_not_unique_or_caveat": "Not Tier A: Montessori does not evidently continue as elementary model into Class 1-6; it is early-years enrichment within CBSE. Ends Class 8, affiliation/fees unverified.",
+   "why_not_unique_or_caveat": "Not Montessori does not evidently continue as elementary model into Class 1-6; it is early-years enrichment within CBSE. Ends Class 8, affiliation/fees unverified.",
    "evidence_strength": "medium",
    "source_urls": [
     "https://www.dvms.co.in/about-us.php",
@@ -5763,7 +5763,7 @@
     "Vedic values",
     "Playgroup to Class 8",
     "board pathway to verify",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -5887,7 +5887,7 @@
     "experiential learning",
     "Amara Learning Spaces",
     "Nursery to Grade 12",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band ₹2L+"
    ],
    "profile_source_urls": [
@@ -5945,7 +5945,7 @@
    "new_tier": "B",
    "pedagogy_label": "Multi-board CBSE/GSEB/NIOS + Cambridge from Grade 6",
    "evidence_summary": "Cambridge register + CBSE SARAS records; multi-pathway structure documented.",
-   "why_not_unique_or_caveat": "Weakest Tier B for Class 1: international framework does not begin until Grade 6; primary is mainstream with programmes.",
+   "why_not_unique_or_caveat": "Weakest mainstream for Class 1: international framework does not begin until Grade 6; primary is mainstream with programmes.",
    "evidence_strength": "Medium",
    "source_urls": [
     "https://skolbera.com/school/new-ldr-international-school",
@@ -6016,7 +6016,7 @@
     "preschool",
     "experiential learning",
     "Preschool to Grade 12",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -6074,7 +6074,7 @@
    "new_tier": "B",
    "pedagogy_label": "GSEB mainstream + Gurukul spiritual/value layer (boys only), proprietary gStatus/GBrilliance",
    "evidence_summary": "Official Nikol academics: I-XII both mediums, Brahmavidya/spiritual assembly in timetable, gStatus and GBrilliance; iCBSE: boys only, state board.",
-   "why_not_unique_or_caveat": "Not Tier A: board academics mainstream GSEB; distinctiveness is spiritual/ethos layer and add-on assessment/foundation programmes. Boys-only excludes girls.",
+   "why_not_unique_or_caveat": "Not board academics mainstream GSEB; distinctiveness is spiritual/ethos layer and add-on assessment/foundation programmes. Boys-only excludes girls.",
    "evidence_strength": "medium",
    "source_urls": [
     "https://gurukul.org/ahmedabad/academics/",
@@ -6131,7 +6131,7 @@
     "Brahmavidya",
     "Class I to XII",
     "no nursery",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -6193,7 +6193,7 @@
    "new_tier": "B",
    "pedagogy_label": "CBSE mainstream + daily Gurukul spiritual/value layer, day + residential",
    "evidence_summary": "Official timetable: spiritual assembly + Brahmavidya daily, value education, satvik meals, prayer, yoga, residential option, within CBSE/NCERT subjects and periodic tests.",
-   "why_not_unique_or_caveat": "Not Tier A: academic pedagogy is CBSE mainstream; distinctiveness is spiritual/ethos layer and residential Gurukul living, a known framework type. Ends Class VIII.",
+   "why_not_unique_or_caveat": "Not academic pedagogy is CBSE mainstream; distinctiveness is spiritual/ethos layer and residential Gurukul living, a known framework type. Ends Class VIII.",
    "evidence_strength": "medium-high for model; low for fees/gender",
    "source_urls": [
     "https://cbse.shantigramgurukul.org/academics",
@@ -6268,7 +6268,7 @@
     "Class I to VIII",
     "no nursery",
     "transport",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -6330,7 +6330,7 @@
    "new_tier": "B",
    "pedagogy_label": "CBSE mainstream + Art of Living spiritual/value layer (K-12 campus)",
    "evidence_summary": "SARAS confirms CBSE senior-secondary affiliation; reporting on the new campus confirms CBSE + yoga/meditation/pranayama/chanting model. Distinct ethos, mainstream academics.",
-   "why_not_unique_or_caveat": "Not Tier A for the same reason as Satellite. Caveats: distance/semi-rural location, small reported enrolment, fee opacity, new-campus transition uncertainty.",
+   "why_not_unique_or_caveat": "Not unique for the same reason as Satellite. Caveats: distance/semi-rural location, small reported enrolment, fee opacity, new-campus transition uncertainty.",
    "evidence_strength": "High for board/status; medium for pedagogy detail; low for fees/reviews",
    "source_urls": [
     "https://godhavi.ssrvm.org/",
@@ -6391,7 +6391,7 @@
     "Art of Living",
     "value-based education",
     "Nursery to Class 12",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -6452,7 +6452,7 @@
    "new_tier": "B",
    "pedagogy_label": "CBSE/NCERT mainstream + Art of Living spiritual/value layer",
    "evidence_summary": "Official curriculum page explicitly pairs CBSE/NCERT activity-based academics with Sudarshana Kriya, meditation, Gurupuja, yoga and heritage celebrations as the school's unique aspects - a real daily-practice difference in ethos, not in academic model.",
-   "why_not_unique_or_caveat": "Not Tier A: curriculum, subjects and presumably assessment remain mainstream CBSE/NCERT; distinctiveness is a spiritual/value layer. Caveats: only to Class 8, Satellite CBSE affiliation unverified, fees/play area unknown.",
+   "why_not_unique_or_caveat": "Not curriculum, subjects and presumably assessment remain mainstream CBSE/NCERT; distinctiveness is a spiritual/value layer. Caveats: only to Class 8, Satellite CBSE affiliation unverified, fees/play area unknown.",
    "evidence_strength": "Medium-high for pedagogy; medium overall",
    "source_urls": [
     "https://satellite.ssrvm.org/",
@@ -6513,7 +6513,7 @@
     "value-based education",
     "Nursery to Class 8",
     "CBSE claim unverified",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -6635,7 +6635,7 @@
     "Nursery to Grade 12",
     "Swarrnim Group",
     "NEP 2020 NCF 2023",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band ₹75k–1L"
    ],
    "profile_source_urls": [
@@ -6690,12 +6690,12 @@
    "https://yellowslate.com/blog/best-international-schools-in-ahmedabad"
   ],
   "data_gaps": "CBSE affiliation grant status; Google rating/reviews (none yet); Class 10 (not yet offered); Fee inclusions; Independent evidence of daily practice",
-  "confidence_notes": "Tier B/U borderline: include as new-school watchlist, not proven pedagogy. Geography Gandhinagar/Adalaj caveat.",
+  "confidence_notes": "mainstream/U borderline: include as new-school watchlist, not proven pedagogy. Geography Gandhinagar/Adalaj caveat.",
   "pedagogy_audit": {
    "new_tier": "B",
    "pedagogy_label": "CBSE + Indian Knowledge Systems, play-based foundation (new, unverified in practice)",
    "evidence_summary": "Launch reports + official staged curriculum/IKS framework.",
-   "why_not_unique_or_caveat": "No track record, affiliation pending, claims untested; could drop to Tier C if IKS is enrichment only.",
+   "why_not_unique_or_caveat": "No track record, affiliation pending, claims untested; could drop to mainstream if IKS is enrichment only.",
    "evidence_strength": "Low-Medium",
    "source_urls": [
     "https://uisedu.in/blog/how-to-choose-the-right-private-schools-in-ahmedabad-for-your-child/",
@@ -6759,7 +6759,7 @@
     "playgroup",
     "Karnavati University",
     "opened 2026",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band ₹2L+"
    ],
    "profile_source_urls": [
@@ -6918,7 +6918,7 @@
     "Pre-K to Grade 12",
     "two shifts",
     "pre-primary",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -6945,7 +6945,7 @@
   "classes_offered": "Nursery/Pre-primary to Grade XII; Class 1 entry available",
   "curriculum_pedagogy": "CBSE/NCERT; foundational stage blends EYFS/Montessori/Indian techniques to Sr KG, skill-based reports Grades I-II, Chrysalis ThinkRoom Grades I-V, three-language formula (Hindi from I, Gujarati from V), no streaming XI-XII since 2022.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not Tier A: Montessori/EYFS blend is early-years only and Chrysalis is a bought-in programme within mainstream CBSE.",
+  "unique_pedagogy_detail": "Not Montessori/EYFS blend is early-years only and Chrysalis is a bought-in programme within mainstream CBSE.",
   "fee_class_1_inr_annual": 46620,
   "fee_class_3_inr_annual": 37800,
   "fee_class_6_inr_annual": 37800,
@@ -6980,7 +6980,7 @@
   "pedagogy_label": "CBSE with Montessori/EYFS early-years blend + Chrysalis ThinkRoom",
   "pedagogy_evidence_summary": "Official curriculum page evidences EYFS/Montessori blend to Sr KG, play/skill-based early assessment and ThinkRoom I-V.",
   "pedagogy_caveat": "Distinctiveness fades into mainstream CBSE after primary; bought-in programme, not a whole-school alternative model.",
-  "pedagogy_evidence_strength": "Strong for Tier B early-years blend",
+  "pedagogy_evidence_strength": "Strong for mainstream early-years blend",
   "highlights": [
    "CBSE to XII, established 1965, ~2,000 students",
    "Official 2025-26 Class 1 fee Rs 46,620",
@@ -7025,7 +7025,7 @@
    "pedagogy_label": "CBSE with Montessori/EYFS early-years blend + Chrysalis ThinkRoom",
    "evidence_summary": "Official curriculum page evidences EYFS/Montessori blend to Sr KG, play/skill-based early assessment and ThinkRoom I-V.",
    "why_not_unique_or_caveat": "Distinctiveness fades into mainstream CBSE after primary; bought-in programme, not a whole-school alternative model.",
-   "evidence_strength": "Strong for Tier B early-years blend",
+   "evidence_strength": "Strong for mainstream early-years blend",
    "source_urls": []
   },
   "lat": 23.04572275,
@@ -7074,7 +7074,7 @@
     "nursery-available",
     "Asia Charitable Trust",
     "established 1965",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band under ₹50k"
    ],
    "profile_source_urls": [
@@ -7228,7 +7228,7 @@
     "nursery-available",
     "Nursery to Class XII",
     "Best Education Society Trust",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -7381,7 +7381,7 @@
     "primary Class 1-8",
     "Proprietary High School Trust",
     "heritage school",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -7409,7 +7409,7 @@
   "classes_offered": "KG-IV primary (Vishist Varg) -> V-XII CBSE English medium; Class 1 entry via Vishist Varg; separate Gujarati units 6-8 and 9-12 on campus",
   "curriculum_pedagogy": "Gandhian-values campus; mother-tongue-first model - Gujarati medium KG-IV with bilingual Vishist Varg support, lateral switch to English medium from Std V; khadi uniform tradition; ATL tinkering VI-XII, yoga/shlokas, arts/sports academy.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not Tier A under strict rule: distinctive ethos/language-transition model, but upper school is mainstream CBSE and evidence of daily alternative practice is limited.",
+  "unique_pedagogy_detail": "Not unique under strict rule: distinctive ethos/language-transition model, but upper school is mainstream CBSE and evidence of daily alternative practice is limited.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": 54716,
@@ -7542,7 +7542,7 @@
     "day school",
     "nursery-available",
     "Sheth Sarabhai Maganbhai Trust",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -7697,7 +7697,7 @@
     "pre-primary to Class 10",
     "Ankur Society Trust",
     "established 1963",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -7865,7 +7865,7 @@
     "Nursery to Grade 12",
     "UdgamVerse",
     "smart classrooms",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹75k–1L"
    ],
    "profile_source_urls": [
@@ -8034,7 +8034,7 @@
     "Nursery to Class XII",
     "DPS",
     "sports infrastructure",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹1–1.5L"
    ],
    "profile_source_urls": [
@@ -8102,7 +8102,7 @@
   "pedagogy_tier": "B",
   "pedagogy_label": "Cambridge + CBSE dual track, values-based ethos",
   "pedagogy_evidence_summary": "Authorised Cambridge Primary to A Level alongside CBSE; VbE/Leader in Me ethos programmes",
-  "pedagogy_caveat": "Cambridge is a recognised framework, not school-unique pedagogy; Tier B not A",
+  "pedagogy_caveat": "Cambridge is a recognised framework, not school-unique pedagogy; mainstream not A",
   "pedagogy_evidence_strength": "Strong for Cambridge authorisation; moderate for ethos claims",
   "highlights": [
    "CBSE + Cambridge Primary/IGCSE/A Level on one 13-acre Adalaj campus",
@@ -8149,7 +8149,7 @@
    "new_tier": "B",
    "pedagogy_label": "Cambridge + CBSE dual track, values-based ethos",
    "evidence_summary": "Authorised Cambridge Primary to A Level alongside CBSE; VbE/Leader in Me ethos programmes",
-   "why_not_unique_or_caveat": "Cambridge is a recognised framework, not school-unique pedagogy; Tier B not A",
+   "why_not_unique_or_caveat": "Cambridge is a recognised framework, not school-unique pedagogy; mainstream not A",
    "evidence_strength": "Strong for Cambridge authorisation; moderate for ethos claims",
    "source_urls": []
   },
@@ -8201,7 +8201,7 @@
     "13-acre campus",
     "swimming pool",
     "Shanku's Foundation",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -8365,7 +8365,7 @@
     "stadium",
     "school transport",
     "Shantaba Education Trust",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹75k–1L"
    ],
    "profile_source_urls": [
@@ -8427,7 +8427,7 @@
    "Student-teacher ratio (conflicting aggregator enrolment)",
    "EW Grand Jury category"
   ],
-  "confidence_notes": "Quality replacement: longest-running Bopal option here (2000) at notably low fees; case is track record + value, not verified ranking. Entrepreneurship-from-Class-1 is a subject addition, not Tier A/B pedagogy.",
+  "confidence_notes": "Quality replacement: longest-running Bopal option here (2000) at notably low fees; case is track record + value, not verified ranking. Entrepreneurship-from-Class-1 is a subject addition, not unique/B pedagogy.",
   "pedagogy_tier": "C",
   "pedagogy_label": "Mainstream CBSE + entrepreneurship subject",
   "pedagogy_evidence_summary": "CBSE curriculum with added Entrepreneurship subject and mini-market activities",
@@ -8537,7 +8537,7 @@
     "founder-led",
     "green campus",
     "Hinashok Charitable Trust",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -8703,7 +8703,7 @@
     "sports facilities",
     "GPS transport",
     "Ramdulari Dhansiram Agrasen Charitable Trust",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -8873,7 +8873,7 @@
     "Zydus Buds",
     "Ramanbhai Foundation",
     "Zydus group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -9042,7 +9042,7 @@
     "house system",
     "Global School Alliance",
     "Anand Niketan group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹75k–1L"
    ],
    "profile_source_urls": [
@@ -9068,7 +9068,7 @@
   "classes_offered": "Jr KG/Nursery to Class XII; Class 1 entry, first-come-first-served subject to vacancies, 25% RTE seats in Grade I",
   "curriculum_pedagogy": "Mainstream ICSE, skill-based/practical curriculum, music as subject to Class VIII, LML School of Performing Arts, Lion's Quest life skills, theatre-in-education",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Performing-arts/life-skills emphasis within mainstream ICSE; Tier C (ethos add-on, not different framework).",
+  "unique_pedagogy_detail": "Performing-arts/life-skills emphasis within mainstream ICSE; mainstream (ethos add-on, not different framework).",
   "fee_class_1_inr_annual": 73740,
   "fee_class_3_inr_annual": 73740,
   "fee_class_6_inr_annual": 78703,
@@ -9218,7 +9218,7 @@
     "RTE seats Grade 1",
     "performing arts",
     "Lions Club Karnavati",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -9379,7 +9379,7 @@
     "Jr KG to Class X",
     "value-based education",
     "Nirma Education and Research Foundation",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -9541,7 +9541,7 @@
     "morning and noon batches",
     "AI robotics cybersecurity",
     "H.B. Kapadia group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -9706,7 +9706,7 @@
     "smart classrooms",
     "Manav Seva Sangh",
     "Anand Niketan group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -9748,7 +9748,7 @@
   "board_affiliation": "CBSE-affiliated per official site/mandatory disclosure (affiliation number/period not retrieved)",
   "classes_offered": "Pre-primary to Grade 11 for 2027-28 admissions per official site (Class 1 entry); FLAG: senior-secondary pathway is newly extending - UDISE-derived record showed Classes 1-8 in 2024, so Class 10/12 cohort track record is not yet established",
   "curriculum_pedagogy": "Mainstream CBSE, child-centric/leadership/life-skills claims; Udgamverse legacy claimed - no verified distinctive pedagogy at this campus",
-  "unique_pedagogy_detail": "No Tier A/B evidence; group legacy does not transfer as campus pedagogy",
+  "unique_pedagogy_detail": "No unique/B evidence; group legacy does not transfer as campus pedagogy",
   "fee_includes_excludes": "Fee structure linked in mandatory disclosure but amounts not retrieved; official blog says fees shared during admission process. No class fees recorded rather than estimating.",
   "fee_confidence": "none - amounts not retrieved",
   "awards_or_rankings": "EducationWorld EWISR 2026-27: Ahmedabad city rank 19, India rank 117, score 1123/1500 - sixth-highest remaining school not in existing 52, ahead of Kenalily (#20), GyanHills (#23) and Doon Blossom (#24). Perceptual survey; note rank is striking for a very new campus and should be weighted accordingly.",
@@ -9867,7 +9867,7 @@
     "Udgamverse",
     "holistic development",
     "child-centric",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -9894,7 +9894,7 @@
   "classes_offered": "Classes 1-12 (pre-primary also marketed)",
   "curriculum_pedagogy": "CBSE with Podar integrated learning, Innovation Lab (robotics/3D printing), coding/digital skills, remedial and hobby classes",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Mainstream CBSE network model with innovation/coding enrichment; not Tier A distinctive.",
+  "unique_pedagogy_detail": "Mainstream CBSE network model with innovation/coding enrichment; not unique distinctive.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -10039,7 +10039,7 @@
     "innovation lab",
     "robotics and coding",
     "transport available",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -10067,7 +10067,7 @@
   "classes_offered": "Nursery/pre-primary to Class 12 marketed; Class 1 entry confirmed",
   "curriculum_pedagogy": "CBSE/NCERT pattern with Montessori-rooted early philosophy, Sanskar/values sessions, moral science and holistic co-curricular programme",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Montessori-rooted early years plus values ethos within CBSE - Tier B, not genuinely distinctive Tier A.",
+  "unique_pedagogy_detail": "Montessori-rooted early years plus values ethos within CBSE - mainstream, not genuinely distinctive unique.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -10207,7 +10207,7 @@
     "Avadh Public Charitable Trust",
     "counselling",
     "sports and games",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -10370,7 +10370,7 @@
     "Nursery to Class 12",
     "Raj Foundation Trust",
     "large green campus",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -10397,7 +10397,7 @@
   "classes_offered": "Nursery to Class 12",
   "curriculum_pedagogy": "CBSE child-centred, activity-based textbooks with value education/harmony ethos; smart classrooms, labs, yoga/drawing/music",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Mainstream CBSE with values/activity-based ethos; strict Tier C, not distinctive Tier A/B on current evidence.",
+  "unique_pedagogy_detail": "Mainstream CBSE with values/activity-based ethos; strict mainstream, not distinctive unique/B on current evidence.",
   "fee_class_1_inr_annual": 67286,
   "fee_class_3_inr_annual": 67286,
   "fee_class_6_inr_annual": 50211,
@@ -10537,7 +10537,7 @@
     "smart classrooms",
     "playground",
     "remedial learning",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -10697,7 +10697,7 @@
     "no nursery",
     "Janak Madan Charitable Educational Trust",
     "established 1985 group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -10852,7 +10852,7 @@
     "STEM and robotics labs",
     "GPS transport",
     "founding batch",
-    "Tier U unverified",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -11018,7 +11018,7 @@
     "IDP Group of Schools",
     "Montessori lab",
     "smart classrooms",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -11178,7 +11178,7 @@
     "Play Group to Class 12",
     "Shree Swaminarayan Education Trust",
     "Science and Commerce streams",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band under ₹50k"
    ],
    "profile_source_urls": [
@@ -11333,7 +11333,7 @@
     "play area",
     "school bus",
     "sports and hobby clubs",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -11491,7 +11491,7 @@
     "playground",
     "smart classes",
     "Darshan Trust",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -11518,7 +11518,7 @@
   "classes_offered": "Pre-school to Class 12; Class 1 entry available",
   "curriculum_pedagogy": "CBSE with LEAD integrated theme-based, multi-modal curriculum introduced 2023-24 in primary (official circular), plus ELGA English, coding, chess/skating/kudo, music/art; structured vendor curriculum beyond plain textbook CBSE.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not Tier A unique: LEAD is a widely-sold vendor curriculum, not a bespoke pedagogy; no IB/Cambridge evidence for this CBSE school.",
+  "unique_pedagogy_detail": "Not unique unique: LEAD is a widely-sold vendor curriculum, not a bespoke pedagogy; no IB/Cambridge evidence for this CBSE school.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -11658,7 +11658,7 @@
     "experiential learning",
     "Tripada Group",
     "values education",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -11818,7 +11818,7 @@
     "pre-primary",
     "Shree Narayana Cultural Mission",
     "Ramdevnagar",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -11972,7 +11972,7 @@
     "nursery-available",
     "Apollo group",
     "senior secondary",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -12127,7 +12127,7 @@
     "AHPS network",
     "Meghdoot Education Trust",
     "olympiads",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -12287,7 +12287,7 @@
     "AAI",
     "Airport School Association",
     "established 1977",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -12314,7 +12314,7 @@
   "classes_offered": "Official site lists stages Pre-School, Primary School, Secondary School, Higher Secondary School - implies Class 1 within Primary, but exact grades operating in 2026-27 not stated; Udgamverse still calls it upcoming/proposed. Class 1 availability must be confirmed directly.",
   "curriculum_pedagogy": "Udgamverse progressive/holistic CBSE model: play-based preschool, structured primary foundations, sports/arts/leadership, smart/AC classrooms (official site marketing). No timetable/method evidence retrieved.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not unique on current evidence: Udgamverse holistic CBSE marketing, consistent with prior IDP classification as Tier C.",
+  "unique_pedagogy_detail": "Not unique on current evidence: Udgamverse holistic CBSE marketing, consistent with prior IDP classification as mainstream.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -12441,7 +12441,7 @@
     "Udgamverse",
     "holistic growth",
     "play-based learning",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -12604,7 +12604,7 @@
     "Udgamverse",
     "STEM robotics",
     "New Shahibaug",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹75k–1L"
    ],
    "profile_source_urls": [
@@ -12765,7 +12765,7 @@
     "nursery-available",
     "Doon Castle name flag",
     "dual campus group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -12925,7 +12925,7 @@
     "nursery-available",
     "JEE NEET integrated",
     "green campus",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -12951,7 +12951,7 @@
   "classes_offered": "Nursery to Class 12; Class 1 entry available; official material describes a single section per grade (mandatory-information extract shows Class 1: 1 section, 40 enrolled, year unstated)",
   "curriculum_pedagogy": "CBSE with a Reggio Emilia-inspired foundational stage (Nursery-Class 2), play/activity/discovery-based early learning, mother-tongue/bilingual support in early years, and a stated no-bag, no-homework, no-tuition maxim with materials and mid-day meals provided; single-section grades for personal attention.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not Tier A unique: Reggio-inspired early years is a shared framework and the model sits inside mainstream CBSE; classified Tier B for the foundational stage only.",
+  "unique_pedagogy_detail": "Not unique unique: Reggio-inspired early years is a shared framework and the model sits inside mainstream CBSE; classified mainstream for the foundational stage only.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -12984,12 +12984,12 @@
    "https://www.extramarks.com/blogs/schools/best-schools-in-ahmedabad/"
   ],
   "data_gaps": "Current class-wise fees and inclusions, direct Google rating, current Class 1 enrolment/class size, board results, and present-day evidence that Reggio/no-bag/no-homework practice continues in Classes 1-2.",
-  "confidence_notes": "Board/address/establishment (2003) high. Pedagogy Tier B rests on official but dated (2020-21 era) Reggio/NEP pages and student accounts; it must be re-verified for the current Class 1 cohort. Ranking evidence is old (2018) and perceptual; do not present the school as currently top-ranked.",
+  "confidence_notes": "Board/address/establishment (2003) high. Pedagogy mainstream rests on official but dated (2020-21 era) Reggio/NEP pages and student accounts; it must be re-verified for the current Class 1 cohort. Ranking evidence is old (2018) and perceptual; do not present the school as currently top-ranked.",
   "pedagogy_tier": "B",
   "pedagogy_label": "CBSE with Reggio Emilia-inspired foundational stage; no-bag/no-homework/no-tuition maxim",
   "pedagogy_evidence_summary": "Official pages describe Reggio principles (child, environment as third teacher, teacher as researcher-partner) as integral to kindergarten/foundational years, play-based NEP foundational stage to Class 2, bilingual early instruction and single-section grades.",
   "pedagogy_caveat": "Different framework in early years only, shared with other Reggio-inspired schools, and evidence is dated; from preparatory stage onward assume mainstream CBSE unless the school evidences otherwise.",
-  "pedagogy_evidence_strength": "Moderate for historical Tier B early-years model; weak for current-cohort practice without a visit",
+  "pedagogy_evidence_strength": "Moderate for historical mainstream early-years model; weak for current-cohort practice without a visit",
   "highlights": [
    "Reggio Emilia-inspired foundational stage with no-bag, no-homework, no-tuition maxim (official claim; verify current practice)",
    "Single section per grade and mid-day meals, materials provided",
@@ -13034,7 +13034,7 @@
    "pedagogy_label": "CBSE with Reggio Emilia-inspired foundational stage; no-bag/no-homework/no-tuition maxim",
    "evidence_summary": "Official pages describe Reggio principles (child, environment as third teacher, teacher as researcher-partner) as integral to kindergarten/foundational years, play-based NEP foundational stage to Class 2, bilingual early instruction and single-section grades.",
    "why_not_unique_or_caveat": "Different framework in early years only, shared with other Reggio-inspired schools, and evidence is dated; from preparatory stage onward assume mainstream CBSE unless the school evidences otherwise.",
-   "evidence_strength": "Moderate for historical Tier B early-years model; weak for current-cohort practice without a visit",
+   "evidence_strength": "Moderate for historical mainstream early-years model; weak for current-cohort practice without a visit",
    "source_urls": []
   },
   "lat": 23.04166513,
@@ -13083,7 +13083,7 @@
     "Swastik Education Trust",
     "smart learning",
     "sports",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -13254,7 +13254,7 @@
     "priority-category admission",
     "library",
     "sports",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -13413,7 +13413,7 @@
     "Hillwoods Academy Delhi",
     "library",
     "sports grounds",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -13580,7 +13580,7 @@
     "nursery-available",
     "priority-category admission",
     "lottery admission",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -13748,7 +13748,7 @@
     "nursery-available",
     "priority-category admission",
     "lottery admission",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -13906,7 +13906,7 @@
     "eChamps",
     "air-conditioned",
     "transport",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -13933,7 +13933,7 @@
   "classes_offered": "Junior KG/Nursery to Class 12 (official fee circular Nursery-12); day-cum-boarding. Class 1 entry available; some aggregators list boarding from Class 4 - verify day-scholar Class 1 transport.",
   "curriculum_pedagogy": "CBSE mainstream with Sanskardham/Gurukul values ethos inspired by Swami Vivekananda, sports-heavy holistic model on 125-acre green campus, organic farming, indoor games Classes 1-5 (skating/table tennis/karate, official 2026-27 circular).",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Tier B ethos (values + boarding + elite sports academy) but classroom pedagogy is mainstream CBSE; not a genuinely alternative pedagogy, so unique flag false under strict rule.",
+  "unique_pedagogy_detail": "mainstream ethos (values + boarding + elite sports academy) but classroom pedagogy is mainstream CBSE; not a genuinely alternative pedagogy, so unique flag false under strict rule.",
   "fee_class_1_inr_annual": 85088,
   "fee_class_3_inr_annual": 85088,
   "fee_class_6_inr_annual": 98453,
@@ -14064,7 +14064,7 @@
     "hostel",
     "library",
     "smart classes",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band ₹75k–1L"
    ],
    "profile_source_urls": [
@@ -14092,7 +14092,7 @@
   "classes_offered": "KG and Std I-XII, co-educational boys and girls, parallel Gujarati and English medium divisions (official). Class 1 entry confirmed (official age 5-6 for Std 1; note current Gujarat age rules may differ - verify). Distinct from Loyola Hall: Mirzapur est.1935, Loyola Hall opened later across river and became separate school in 1975.",
   "curriculum_pedagogy": "Mainstream GSEB with Jesuit formation: character/personality formation, discipline, values, sports (taekwondo/yoga since 2016 reported).",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Tier B Jesuit ethos; classroom model is mainstream state board, not alternative pedagogy under strict rule.",
+  "unique_pedagogy_detail": "mainstream Jesuit ethos; classroom model is mainstream state board, not alternative pedagogy under strict rule.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -14227,7 +14227,7 @@
     "Xavier Education Society",
     "library",
     "sports",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -14385,7 +14385,7 @@
     "library",
     "laboratories",
     "sports",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -14451,7 +14451,7 @@
   "pedagogy_tier": "B",
   "pedagogy_label": "GSEB with Montessori/activity-based early-years claim and century heritage ethos",
   "pedagogy_evidence_summary": "Official homepage/contact pages claim Montessori method, activity-based learning as per NEP, bagless days and values/character-building alongside formal GSEB education in Gujarati and English mediums.",
-  "pedagogy_caveat": "Strict tiering: claim-level evidence only - no Class 1 Montessori materials, work cycle, mixed-age grouping or certification evidenced, so Tier B (blend/ethos), not Tier A unique, and unique flag false.",
+  "pedagogy_caveat": "Strict tiering: claim-level evidence only - no Class 1 Montessori materials, work cycle, mixed-age grouping or certification evidenced, so mainstream (blend/ethos), not unique unique, and unique flag false.",
   "pedagogy_evidence_strength": "Moderate for mainstream GSEB classification; weak for Montessori distinctiveness in Class 1",
   "highlights": [
    "Established 1924, century-old Paldi school with >1,500 students (official site)",
@@ -14496,7 +14496,7 @@
    "new_tier": "B",
    "pedagogy_label": "GSEB with Montessori/activity-based early-years claim and century heritage ethos",
    "evidence_summary": "Official homepage/contact pages claim Montessori method, activity-based learning as per NEP, bagless days and values/character-building alongside formal GSEB education in Gujarati and English mediums.",
-   "why_not_unique_or_caveat": "Strict tiering: claim-level evidence only - no Class 1 Montessori materials, work cycle, mixed-age grouping or certification evidenced, so Tier B (blend/ethos), not Tier A unique, and unique flag false.",
+   "why_not_unique_or_caveat": "Strict tiering: claim-level evidence only - no Class 1 Montessori materials, work cycle, mixed-age grouping or certification evidenced, so mainstream (blend/ethos), not unique unique, and unique flag false.",
    "evidence_strength": "Moderate for mainstream GSEB classification; weak for Montessori distinctiveness in Class 1",
    "source_urls": []
   },
@@ -14547,7 +14547,7 @@
     "SMART Academy",
     "NCC",
     "cricket",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -14676,7 +14676,7 @@
     "Sterling City",
     "established 1987",
     "KG to Grade 12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -14826,7 +14826,7 @@
     "nursery-available",
     "smart classrooms",
     "SG Highway",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -14978,7 +14978,7 @@
     "STEM",
     "GD Goenka Group",
     "transport",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -15133,7 +15133,7 @@
     "sports campus",
     "A-One Group",
     "transport",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹75k–1L"
    ],
    "profile_source_urls": [
@@ -15280,7 +15280,7 @@
     "English medium",
     "nursery-available",
     "Apollo group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -15426,7 +15426,7 @@
     "English medium",
     "nursery-available",
     "Apollo group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -15486,7 +15486,7 @@
   "board_affiliation": "Cambridge International (CAIE) - Cambridge Primary, Lower Secondary, IGCSE and AS/A Level per official site; affiliated 2012 per official About page",
   "classes_offered": "Nursery/Pre-Kindergarten to A Level (Grade 12 equivalent); Class 1 (Cambridge Primary Stage 1) entry available",
   "curriculum_pedagogy": "Cambridge inquiry/learner-attributes framework, hands-on/experiential learning, clubs and Cambridge-trained educators per official site.",
-  "unique_pedagogy_detail": "Not unique under strict tiering: Cambridge framework is Tier B (different framework, not a unique school-level model).",
+  "unique_pedagogy_detail": "Not unique under strict tiering: Cambridge framework is mainstream (different framework, not a unique school-level model).",
   "play_area_availability": "Campus overview claims thoughtfully designed new campus (since Dec 2024); specific play-area details unverified.",
   "sports_facilities": "Official site has sports/student-life pages; specific facilities list not retrieved in text.",
   "infrastructure_quality_evidence": "Official site: brand-new state-of-the-art campus since December 2024, sophisticated laboratories, library; student-teacher ratio stated 15:1 Grades 1-2, 30:1 Grade 3+.",
@@ -15587,7 +15587,7 @@
     "Anand Niketan group",
     "transport",
     "new campus",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -15608,7 +15608,7 @@
    "new_tier": "B",
    "pedagogy_label": "Cambridge International inquiry framework",
    "evidence_summary": "Cambridge Primary to A Level with learner attributes, experiential learning and clubs.",
-   "why_not_unique_or_caveat": "Tier B framework difference, not Tier A unique; ratio rises to 30:1 from Grade 3 per school.",
+   "why_not_unique_or_caveat": "mainstream framework difference, not unique unique; ratio rises to 30:1 from Grade 3 per school.",
    "evidence_strength": "Strong for Cambridge classification",
    "source_urls": []
   },
@@ -15648,7 +15648,7 @@
   "board_affiliation": "CBSE (affiliation 430419, senior secondary, 2024-2029 per SARAS)",
   "classes_offered": "Nursery to Class 12 (annual report 2024-25: 1,246 students Nursery-12); Class 1 entry available",
   "curriculum_pedagogy": "Mainstream CBSE English-medium with Yogi Divine Society values ethos (Atmiyata - harmony with self, family, society, environment), child-oriented teaching and no-child-left-behind positioning.",
-  "unique_pedagogy_detail": "Not unique: faith/values ethos layer on mainstream CBSE = Tier B, not Tier A.",
+  "unique_pedagogy_detail": "Not unique: faith/values ethos layer on mainstream CBSE = mainstream, not unique.",
   "play_area_availability": "Official AVN Arena page: playground, child-friendly landscaped enclosed campus over 2 acres.",
   "sports_facilities": "Playground listed; specific sports list unverified in retrieved official text.",
   "infrastructure_quality_evidence": "Official: digital/smart classrooms, library, auditorium (800+), AV room, sick bay with nurse, elevators, basement parking; mandatory disclosure: campus 10,071 sq m, 43 classrooms, 5 labs, internet.",
@@ -15738,7 +15738,7 @@
     "published fees",
     "Yogi Divine Society",
     "playground",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -15759,7 +15759,7 @@
    "new_tier": "B",
    "pedagogy_label": "Mainstream CBSE with Yogi Divine Society values ethos",
    "evidence_summary": "CBSE plus Atmiyata values, holistic/child-oriented positioning.",
-   "why_not_unique_or_caveat": "Ethos layer is Tier B; daily academic model is mainstream CBSE.",
+   "why_not_unique_or_caveat": "Ethos layer is mainstream; daily academic model is mainstream CBSE.",
    "evidence_strength": "Strong",
    "source_urls": []
   },
@@ -15886,7 +15886,7 @@
     "nursery-available",
     "Nursery to Grade X",
     "labs",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -16046,7 +16046,7 @@
     "two shifts",
     "transport",
     "Vasani group",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -16193,7 +16193,7 @@
     "nursery-available",
     "Shanti Asiatic",
     "senior secondary",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band ₹50–75k"
    ],
    "profile_source_urls": [
@@ -16353,7 +16353,7 @@
     "Gujarati medium",
     "nursery-available",
     "SP Ring Road",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -16508,7 +16508,7 @@
     "nursery-available",
     "sports",
     "transport",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -16551,7 +16551,7 @@
   "classes_offered": "Nursery to Class 12 (official circulars Nursery-XII; ~10,000 students reported)",
   "curriculum_pedagogy": "Mainstream CISCE with Seventh-day Adventist faith/ethos layer, remedial/coaching support, NCC/Scouts/Pathfinders per school material.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not unique: faith/ethos layer within mainstream CISCE (Tier B).",
+  "unique_pedagogy_detail": "Not unique: faith/ethos layer within mainstream CISCE (mainstream).",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -16656,7 +16656,7 @@
     "nursery-available",
     "large school",
     "verify-admission-status",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -16803,7 +16803,7 @@
     "nursery-available",
     "Zee Learn",
     "senior secondary",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -16949,7 +16949,7 @@
     "Gujarati medium",
     "HBK",
     "legacy school",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -17094,7 +17094,7 @@
     "day",
     "English medium",
     "HBK",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -17239,7 +17239,7 @@
     "English medium",
     "nursery-available",
     "St Kabir",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -17280,7 +17280,7 @@
   "classes_offered": "Grade 1 to 12 official (KG-XII in older branch description - nursery/KG to confirm)",
   "curriculum_pedagogy": "Mainstream GSEB day-boarding model: supervised extended day, personality development, theatre in education, balanced diet, indoor/outdoor sports.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not Tier A: day-boarding timetable model within mainstream GSEB, no distinctive curriculum evidenced.",
+  "unique_pedagogy_detail": "Not day-boarding timetable model within mainstream GSEB, no distinctive curriculum evidenced.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -17385,7 +17385,7 @@
     "meals",
     "playground",
     "Tripada",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -17427,7 +17427,7 @@
   "classes_offered": "Toddlers to Class 10 (official site, admissions 2026-27)",
   "curriculum_pedagogy": "Playway and Montessori foundation blended with structured academics as children grow (official).",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not unique: Montessori/playway pre-primary layer in mainstream school (Tier B).",
+  "unique_pedagogy_detail": "Not unique: Montessori/playway pre-primary layer in mainstream school (mainstream).",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -17529,7 +17529,7 @@
     "English medium",
     "nursery-available",
     "Tree House",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -17679,7 +17679,7 @@
     "Nirman group",
     "labs",
     "library",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -17827,7 +17827,7 @@
     "English medium",
     "Nirman group",
     "labs",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -17971,7 +17971,7 @@
     "English medium",
     "no-nursery",
     "secondary",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -18118,7 +18118,7 @@
     "day",
     "English medium",
     "nursery-available",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee band under ₹50k"
    ],
    "profile_source_urls": [
@@ -18139,7 +18139,7 @@
   "pedagogy_audit": {
    "new_tier": "B",
    "pedagogy_label": "CBSE with traditional/gurukul values ethos",
-   "evidence_summary": "'Traditional School' name/branding and values award; no timetable evidence of a distinctive model, so Tier B not A.",
+   "evidence_summary": "'Traditional School' name/branding and values award; no timetable evidence of a distinctive model, so mainstream not A.",
    "why_not_unique_or_caveat": "No timetable/method evidence of distinctiveness retrieved.",
    "evidence_strength": "Moderate for mainstream classification; weak for distinctiveness",
    "source_urls": []
@@ -18264,7 +18264,7 @@
     "Gujarati medium",
     "nursery-available",
     "two shifts",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -18409,7 +18409,7 @@
     "English medium",
     "nursery-available",
     "two shifts",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -18553,7 +18553,7 @@
     "English medium",
     "Gujarati medium",
     "nursery-available",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -18692,7 +18692,7 @@
     "co-educational",
     "day",
     "English medium",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -18843,7 +18843,7 @@
     "nursery-available",
     "transport",
     "5-acre campus",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -18988,7 +18988,7 @@
     "English medium",
     "Gujarati medium",
     "nursery-available",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -19132,7 +19132,7 @@
     "day",
     "English medium",
     "Classes 1-8",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -19270,7 +19270,7 @@
     "day",
     "sealed-premises reported",
     "verify recognition",
-    "Tier U unverified",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -19311,7 +19311,7 @@
   "classes_offered": "Campus units include Classes 1-8 and 9-12; UDISE English unit shown Classes 5-8 boys-only residential, so Class 1 entry point/medium (Gujarati vs English CBSE) must be confirmed. Nursery not verified.",
   "curriculum_pedagogy": "CBSE/GSEB academics within Jain gurukul values framework: residential discipline, religious/cultural formation, vegetarian Jain food, limited parent contact for boarders per official about page.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not Tier A unique: faith/gurukul ethos layer on mainstream board curriculum = Tier B.",
+  "unique_pedagogy_detail": "Not unique unique: faith/gurukul ethos layer on mainstream board curriculum = mainstream.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -19417,7 +19417,7 @@
     "English medium",
     "Jain",
     "Jivan Jagruti Trust",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -19435,7 +19435,7 @@
   "pin_note": "No pin: coordinates could not be verified against the school name and address, so none are invented. Use “Open in maps” with the address above.",
   "pedagogy_audit": {
    "new_tier": "B",
-   "pedagogy_label": "Tier B - Jain gurukul ethos, CBSE/GSEB",
+   "pedagogy_label": "Jain gurukul ethos, CBSE/GSEB",
    "evidence_summary": "Official about page evidences gurukul residence, Jain food, religious tours and values formation alongside board academics.",
    "why_not_unique_or_caveat": "No timetable/method evidence of distinctiveness retrieved.",
    "evidence_strength": "Moderate for mainstream classification; weak for distinctiveness",
@@ -19562,7 +19562,7 @@
     "Gujarati medium",
     "nursery-available",
     "Classes 1-12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -19603,7 +19603,7 @@
   "classes_offered": "Pre-primary plus Classes 1-8 (private unit) and 9-12 (aided unit); Class 1 entry available; co-educational; SSC/HSC pathway (Science/Commerce reported)",
   "curriculum_pedagogy": "Mainstream GSEB curriculum within Apostolic Carmel Catholic ethos: character/conscience formation, social awareness and service, value education for non-Catholic students.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not Tier A unique: faith/ethos layer on mainstream board curriculum = Tier B.",
+  "unique_pedagogy_detail": "Not unique unique: faith/ethos layer on mainstream board curriculum = mainstream.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -19707,7 +19707,7 @@
     "Gujarati medium",
     "nursery-available",
     "Apostolic Carmel",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -19725,7 +19725,7 @@
   "pin_note": "Pin from the places record matching the school name and address area.",
   "pedagogy_audit": {
    "new_tier": "B",
-   "pedagogy_label": "Tier B - Catholic ethos, GSEB",
+   "pedagogy_label": "Catholic ethos, GSEB",
    "evidence_summary": "Official vision/mission and activities pages evidence faith-rooted character and service formation within GSEB curriculum.",
    "why_not_unique_or_caveat": "No timetable/method evidence of distinctiveness retrieved.",
    "evidence_strength": "Moderate for mainstream classification; weak for distinctiveness",
@@ -19749,7 +19749,7 @@
   "classes_offered": "Nursery, KG and Standards I-XII (official site); Class 1 entry available; co-educational",
   "curriculum_pedagogy": "Mainstream GSEB curriculum within Jesuit formation: integrated human development, values-guided choices, compulsory physical education/sports periods.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not Tier A unique: Jesuit ethos layer on mainstream board curriculum = Tier B.",
+  "unique_pedagogy_detail": "Not unique unique: Jesuit ethos layer on mainstream board curriculum = mainstream.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -19853,7 +19853,7 @@
     "nursery-available",
     "Society of Jesus",
     "sports",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -19871,7 +19871,7 @@
   "pin_note": "Pin from the places record matching the school name and address area.",
   "pedagogy_audit": {
    "new_tier": "B",
-   "pedagogy_label": "Tier B - Jesuit ethos, GSEB",
+   "pedagogy_label": "Jesuit ethos, GSEB",
    "evidence_summary": "Official about text evidences Jesuit management and values formation beyond SSC/HSC preparation.",
    "why_not_unique_or_caveat": "No timetable/method evidence of distinctiveness retrieved.",
    "evidence_strength": "Moderate for mainstream classification; weak for distinctiveness",
@@ -20002,7 +20002,7 @@
     "nursery-available",
     "Podar",
     "transport",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -20149,7 +20149,7 @@
     "nursery-available",
     "Kendriya Vidyalaya",
     "PM SHRI",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -20304,7 +20304,7 @@
     "nursery-available",
     "Air Force",
     "IAF Educational and Cultural Society",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -20324,7 +20324,7 @@
   "pedagogy_audit": {
    "new_tier": "C",
    "pedagogy_label": "Mainstream CBSE (Air Force school)",
-   "evidence_summary": "CBSE/Air HQ syllabus; service-school discipline is ethos, not distinct pedagogy - Tier C.",
+   "evidence_summary": "CBSE/Air HQ syllabus; service-school discipline is ethos, not distinct pedagogy - mainstream.",
    "why_not_unique_or_caveat": "No timetable/method evidence of distinctiveness retrieved.",
    "evidence_strength": "Moderate for mainstream classification; weak for distinctiveness",
    "source_urls": []
@@ -20347,7 +20347,7 @@
   "classes_offered": "Classes I-XII English medium (official site: accepts ages 5-17 for I-XII); Class 1 entry available. Nursery/KG claimed by aggregators but not on official admission page retrieved - nursery_available false on official evidence, verify.",
   "curriculum_pedagogy": "Mainstream CBSE within Swaminarayan gurukul values framework: aesthetic/spiritual values through education per official about page.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not Tier A unique: faith/gurukul ethos layer on mainstream CBSE = Tier B.",
+  "unique_pedagogy_detail": "Not unique unique: faith/gurukul ethos layer on mainstream CBSE = mainstream.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -20449,7 +20449,7 @@
     "English medium",
     "Satsang Shiksha Parishad",
     "Classes 1-12",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -20467,7 +20467,7 @@
   "pin_note": "No pin: coordinates could not be verified against the school name and address, so none are invented. Use “Open in maps” with the address above.",
   "pedagogy_audit": {
    "new_tier": "B",
-   "pedagogy_label": "Tier B - Swaminarayan gurukul ethos, CBSE",
+   "pedagogy_label": "Swaminarayan gurukul ethos, CBSE",
    "evidence_summary": "Official about page states gurukul institutions spread aesthetic/spiritual values through education alongside CBSE academics.",
    "why_not_unique_or_caveat": "No timetable/method evidence of distinctiveness retrieved.",
    "evidence_strength": "Moderate for mainstream classification; weak for distinctiveness",
@@ -20590,7 +20590,7 @@
     "day",
     "nursery-available",
     "Class 1-12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -20737,7 +20737,7 @@
     "Gujarati medium",
     "nursery-available",
     "Jansahayak Trust",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -20883,7 +20883,7 @@
     "day",
     "English medium",
     "Class 1-8",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -20927,7 +20927,7 @@
   "classes_offered": "Preschool/Nursery, Jr/Sr KG and Standard 1 to 12 (official site; morning shift 1-12, noon shift 1-5)",
   "curriculum_pedagogy": "English-medium GSEB with Swaminarayan faith/ethos layer, Oxford-blend claim for secondary, holistic/spiritual atmosphere.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not unique (Tier B): faith/ethos layer within mainstream board curriculum.",
+  "unique_pedagogy_detail": "Not unique (mainstream): faith/ethos layer within mainstream board curriculum.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -21030,7 +21030,7 @@
     "nursery-available",
     "Swaminarayan",
     "transport",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -21172,7 +21172,7 @@
     "Gujarati medium",
     "nursery-available",
     "Class 1-8",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -21315,7 +21315,7 @@
     "Gujarati medium",
     "nursery-available",
     "Class 1-12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -21458,7 +21458,7 @@
     "English medium",
     "nursery-available",
     "Class 1-10",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -21603,7 +21603,7 @@
     "day-boarding",
     "English medium",
     "Class 1-12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -21648,7 +21648,7 @@
   "classes_offered": "Nursery, Jr/Sr KG and Standard 1 to 10",
   "curriculum_pedagogy": "Montessori-influenced pre-primary (sensorial/didactic material, phonetic trilingual start) within mainstream state-board primary/high school; values/character emphasis.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Not unique (Tier B): Montessori pre-primary in mainstream school.",
+  "unique_pedagogy_detail": "Not unique (mainstream): Montessori pre-primary in mainstream school.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -21747,7 +21747,7 @@
     "nursery-available",
     "Class 1-10",
     "established 1973",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -21887,7 +21887,7 @@
     "English medium",
     "nursery-available",
     "Class 1-12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -22034,7 +22034,7 @@
     "pre-primary recorded",
     "Classes 1-12",
     "old city",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown",
     "nursery-available"
    ],
@@ -22184,7 +22184,7 @@
     "English medium",
     "pre-primary recorded",
     "Classes 1-12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown",
     "nursery-available"
    ],
@@ -22332,7 +22332,7 @@
     "Gujarati medium",
     "RTE listed",
     "Classes 1-12 reported",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -22476,7 +22476,7 @@
     "Gujarati medium",
     "RTE listed",
     "NH-8",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -22621,7 +22621,7 @@
     "Hindi medium",
     "Classes 1-12",
     "library",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -22777,7 +22777,7 @@
     "library",
     "sports ground",
     "Classes 1-12 complex",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown",
     "nursery-available"
    ],
@@ -22930,7 +22930,7 @@
     "pre-primary recorded",
     "RTE listed",
     "Classes 1-12 complex",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown",
     "nursery-available"
    ],
@@ -23077,7 +23077,7 @@
     "Hindi medium",
     "Classes 1-12 complex",
     "no nursery",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -23221,7 +23221,7 @@
     "Gujarati medium",
     "pre-primary recorded",
     "Classes 1-8",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown",
     "nursery-available"
    ],
@@ -23366,7 +23366,7 @@
     "Gujarati medium",
     "English medium",
     "Classes 1-12 complex",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -23520,7 +23520,7 @@
     "sports courts",
     "nursery-available",
     "Class 1",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -23672,7 +23672,7 @@
     "sports courts",
     "nursery-available",
     "Class 1",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -23823,7 +23823,7 @@
     "shifts",
     "nursery-available",
     "Class 1",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -23984,7 +23984,7 @@
     "taekwondo",
     "nursery-available",
     "Class 1",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -24135,7 +24135,7 @@
     "sports",
     "nursery-available",
     "Class 1",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -24284,7 +24284,7 @@
     "English medium",
     "Class 1",
     "Class 10",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -24436,7 +24436,7 @@
     "labs",
     "nursery-available",
     "Class 1",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -24589,7 +24589,7 @@
     "nursery-available",
     "Class 1",
     "RTE",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -24750,7 +24750,7 @@
     "hostel",
     "nursery-available",
     "Class 1",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -24772,7 +24772,7 @@
    "new_tier": "C",
    "pedagogy_label": "Mainstream CBSE with values/sports enrichment",
    "evidence_summary": "Official guide: concept-based CBSE, NEP/NCF alignment, sanskar/yoga and cricket academy.",
-   "why_not_unique_or_caveat": "Values and cricket enrichment do not constitute a unique pedagogy; Tier B not awarded on marketing alone.",
+   "why_not_unique_or_caveat": "Values and cricket enrichment do not constitute a unique pedagogy; mainstream not awarded on marketing alone.",
    "evidence_strength": "Moderate for mainstream classification",
    "source_urls": []
   },
@@ -24902,7 +24902,7 @@
     "PM SHRI",
     "nursery-available",
     "Class 1",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -25045,7 +25045,7 @@
     "English medium",
     "minority",
     "Class 1-12",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -25191,7 +25191,7 @@
     "English medium",
     "nursery-available",
     "SG Highway",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -25334,7 +25334,7 @@
     "day",
     "English medium",
     "minority",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -25476,7 +25476,7 @@
     "English medium",
     "nursery-available",
     "playground",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -25616,7 +25616,7 @@
     "day",
     "English medium",
     "playground",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -25766,7 +25766,7 @@
     "day",
     "English medium",
     "nursery-available",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -25911,7 +25911,7 @@
     "English medium",
     "minority",
     "ends Class 10",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -26057,7 +26057,7 @@
     "English medium",
     "nursery-available",
     "SG Highway",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -26199,7 +26199,7 @@
     "medium unverified",
     "nursery-available",
     "minority",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -26346,7 +26346,7 @@
     "English medium",
     "nursery-available",
     "SP Ring Road",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -26501,7 +26501,7 @@
     "nursery-available",
     "Shree Narayana Cultural Mission",
     "established-1983",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -26651,7 +26651,7 @@
     "English-medium",
     "nursery-available",
     "primary-to-class-8",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -26800,7 +26800,7 @@
     "class-1-entry",
     "library",
     "playground",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -26951,7 +26951,7 @@
     "nursery-available",
     "smart-classrooms",
     "Mohinder-Rani-Charitable-Trust",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -27105,7 +27105,7 @@
     "transport",
     "sports",
     "skating-rink",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -27252,7 +27252,7 @@
     "English-medium",
     "nursery-available",
     "established-1964",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -27271,7 +27271,7 @@
   "pedagogy_audit": {
    "new_tier": "C",
    "pedagogy_label": "Mainstream board curriculum with enrichment",
-   "evidence_summary": "Mainstream GSEB; girls-only is a setting, not a pedagogy tier raise.",
+   "evidence_summary": "Mainstream GSEB; girls-only is a setting, not a pedagogy change.",
    "why_not_unique_or_caveat": "No evidence of a distinctive school-level model beyond mainstream board practice.",
    "evidence_strength": "moderate",
    "source_urls": []
@@ -27398,7 +27398,7 @@
     "English-medium",
     "primary-to-class-8",
     "established-1990",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -27541,7 +27541,7 @@
     "Hindi-medium",
     "nursery-available",
     "primary-to-class-8",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -27684,7 +27684,7 @@
     "English-medium",
     "nursery-available",
     "primary-to-class-8",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -27836,7 +27836,7 @@
     "Gujarati-medium",
     "nursery-available",
     "house-system",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -27981,7 +27981,7 @@
     "English medium",
     "primary to Class 8",
     "nursery-available",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -28125,7 +28125,7 @@
     "day",
     "English medium",
     "Class 1 to 12",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -28271,7 +28271,7 @@
     "Gujarati medium",
     "nursery-available",
     "established 1940",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -28313,7 +28313,7 @@
   "classes_offered": "English medium Nursery to Class 10; Gujarati medium Jr KG to Class 12 (Commerce) (official site; note Jr KG/Nursery wording varies by page)",
   "curriculum_pedagogy": "GSEB curriculum with Montessori/play-way pre-primary, guided facilitation in primary, Akram Science spiritual/value subject from nursery and Dada Bhagwan-inspired value education - a faith/ethos layer, not a unique whole-school model.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Tier B, not unique: Montessori pre-primary plus Akram Science/value ethos within mainstream GSEB.",
+  "unique_pedagogy_detail": "mainstream, not unique: Montessori pre-primary plus Akram Science/value ethos within mainstream GSEB.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -28429,7 +28429,7 @@
     "Gujarati medium",
     "nursery-available",
     "Dada Bhagwan Foundation",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -28451,8 +28451,8 @@
    "new_tier": "B",
    "pedagogy_label": "GSEB with Montessori pre-primary and Akram Science ethos",
    "evidence_summary": "Official philosophy page: Montessori/play-way early years, Akram Science from nursery, value education from Dada Bhagwan teachings.",
-   "why_not_unique_or_caveat": "Distinctive ethos layer, but core curriculum/board and primary practice remain mainstream GSEB; not Tier A unique.",
-   "evidence_strength": "Strong for Tier B ethos; moderate for classroom implementation",
+   "why_not_unique_or_caveat": "Distinctive ethos layer, but core curriculum/board and primary practice remain mainstream GSEB; not unique unique.",
+   "evidence_strength": "Strong for mainstream ethos; moderate for classroom implementation",
    "source_urls": []
   },
   "id": "amba-school-for-excellence-adalaj-amba-township-gandhinagar-edge-of-ahmedabad-co",
@@ -28473,7 +28473,7 @@
   "classes_offered": "Pre-primary (3-5 years), primary and secondary/senior-secondary described on school about page; UDISE English unit Classes 1-12, CBSE unit Classes 1-10",
   "curriculum_pedagogy": "Mainstream CBSE/GSEB curriculum within Swaminarayan gurukul ethos; faith/ethos layer, not a unique pedagogy.",
   "unique_pedagogy_flag": false,
-  "unique_pedagogy_detail": "Tier B, not unique: Swaminarayan ethos/trust layer over mainstream board curriculum.",
+  "unique_pedagogy_detail": "mainstream, not unique: Swaminarayan ethos/trust layer over mainstream board curriculum.",
   "fee_class_1_inr_annual": null,
   "fee_class_3_inr_annual": null,
   "fee_class_6_inr_annual": null,
@@ -28578,7 +28578,7 @@
     "English medium",
     "Gujarati medium",
     "nursery-available",
-    "Tier B different framework/ethos",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -28602,7 +28602,7 @@
    "pedagogy_label": "CBSE/GSEB with Swaminarayan ethos",
    "evidence_summary": "Managed by Shree Swaminarayan Vishvamangal Gurukul Kalol (SARAS); curriculum descriptions are board-standard.",
    "why_not_unique_or_caveat": "Ethos layer evidenced by trust/name; daily-practice distinctiveness not evidenced.",
-   "evidence_strength": "Moderate for Tier B ethos",
+   "evidence_strength": "Moderate for mainstream ethos",
    "source_urls": []
   },
   "id": "shree-swaminarayan-international-school-ranip-cbse-secondary-unit-plus-gseb-engl",
@@ -28727,7 +28727,7 @@
     "nursery-available",
     "transport",
     "Prathana Education Trust",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -28872,7 +28872,7 @@
     "English medium",
     "Gujarati medium",
     "nursery-available",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -29030,7 +29030,7 @@
     "Udgam Consultancy",
     "sports",
     "NIOS",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -29184,7 +29184,7 @@
     "hostel",
     "swimming pool",
     "Aadharshila Education and Charitable Trust",
-    "Tier C mainstream",
+    "Mainstream",
     "fee unknown"
    ],
    "profile_source_urls": [
@@ -29343,7 +29343,7 @@
     "swimming pool",
     "hostel",
     "Om Education Trust",
-    "Tier C mainstream",
+    "Mainstream",
     "fee band under ₹50k"
    ],
    "profile_source_urls": [

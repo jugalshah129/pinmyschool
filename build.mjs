@@ -44,8 +44,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const inr = n => n == null ? NV : '₹' + Number(n).toLocaleString('en-IN');
 const txt = v => (v == null || v === '') ? NV : esc(v);
 const rating = r => r.google_rating == null ? NV : `★ ${r.google_rating} (${r.google_review_count ?? '?'} reviews)`;
-const TIER = { A: 'Tier A — Unique (strict)', B: 'Tier B — Different, not unique', C: 'Tier C — Mainstream', U: 'Tier U — Unverified' };
-const PRETIER = { A: 'Tier A — Distinctive pedagogy', B: 'Tier B — Named framework', C: 'Tier C — Generic playway', U: 'Tier U — Pedagogy unverified' };
+const schoolPed = s => s.pedagogy_audit?.new_tier === 'A' ? 'Unique pedagogy' : 'Mainstream';
+const PED_RULES = [['Montessori',/montessori/i],['Reggio Emilia',/reggio/i],['Waldorf',/waldorf|steiner/i],['Finnish',/finnish/i],['HighScope',/highscope/i],['Multiple Intelligences',/multiple[ -]intelligence/i],['RIE',/\bRIE\b/],['Nature-based',/nature-based|forest|nature as classroom|nature-rooted/i],['Inclusive',/inclusive|neurodiverse/i],['EYFS',/eyfs/i],['Design thinking',/i can|design-thinking/i],['Play-based',/play-based|playway|play-way|play\/exploration|play experiential|play-centred|play centre|authentic play|play-led|play\/project|play & discovery|play blend/i]];
+const FRANCHISE_PED = [[/heureka/i,'EuroKids Heureka'],[/pentemind/i,'Kidzee Pentemind'],[/\bsprout\b/i,'Bachpan SPROUT'],[/intelli-c/i,'FirstCry Intelli-C'],[/\bbloom\b/i,'Little Millennium BLOOM'],[/kiducation/i,'Podar Kiducation'],[/\be4\b/i,'Rangoli E4'],[/3h approach|h3 3h/i,'H3 3H'],[/shemedumax/i,'Shemrock ShemEduMAX'],[/klayedge/i,'KLAY KLAYEdge'],[/ican learning/i,'Kangaroo Kids iCan'],[/joyjumperz/i,'JoyJumperz'],[/acmes/i,'Makoons ACMES'],[/i-cube/i,'Shanti Juniors I-Cube'],[/edumeta/i,'eduMETA'],[/a-s-k/i,'Little Genius A-S-K'],[/e3 pedagogical/i,'Nurtureland E3']];
+const prePed = p => { const t = (p.pedagogy || '') + ' ' + (p.curriculum_details?.curriculum_name || '');
+  const labels = PED_RULES.filter(([, r]) => r.test(t)).map(([n]) => n);
+  const fr = FRANCHISE_PED.find(([r]) => r.test(t))?.[1];
+  const chips = labels.slice(0, 3); if (!chips.length && fr) chips.push(fr); if (!chips.length) chips.push('Others');
+  return chips.join(' · '); };
 
 function page({ title, desc, path, body, jsonld }) {
   const url = `${SITE}/${path}`;
@@ -63,7 +69,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 </head><body><div class="wrap">
 <header style="padding:18px 0"><a href="${path.includes('/') ? '../../' : ''}"><b>PinMySchool</b> — Find the right school near you</a></header>
 ${body}
-<footer style="padding:28px 0" class="small">PinMySchool · 200 schools · 198 preschools · Unpublished facts are marked “${NV}” rather than estimated. Verify fees, affiliation and admissions directly with the school.</footer>
+<footer style="padding:28px 0" class="small">PinMySchool · 200 schools · 198 preschools · Verify fees, affiliation and admissions directly with the school.</footer>
 </div></body></html>`;
 }
 const facts = rows => `<table>${rows.map(([k, v]) => `<tr><th style="text-align:left;padding:6px 12px 6px 0">${esc(k)}</th><td style="padding:6px 0">${v}</td></tr>`).join('')}</table>`;
@@ -93,7 +99,7 @@ for (const s of schools) {
   urls.push(`${SITE}/${path}`);
   write(join(path, 'index.html'), page({
     title: `${name} ${s.area} Ahmedabad — Fees, Board, Admissions | PinMySchool`,
-    desc: `${name} in ${s.area}, Ahmedabad. Board: ${s.board_affiliation}. Class 1 fee: ${fee1 == null ? NV.toLowerCase() : inr(fee1) + '/year'}. Pedagogy ${TIER[s.pedagogy_audit?.new_tier] || NV}. Rating, admissions and contact on PinMySchool.`,
+    desc: `${name} in ${s.area}, Ahmedabad. Board: ${s.board_affiliation}. Class 1 fee: ${fee1 == null ? NV.toLowerCase() : inr(fee1) + '/year'}. Pedagogy: ${schoolPed(s)}. Rating, admissions and contact on PinMySchool.`,
     path,
     jsonld: {
       '@context': 'https://schema.org', '@type': 'School', name,
@@ -108,7 +114,7 @@ for (const s of schools) {
 ${s.profile?.about_school ? `<p>${esc(s.profile.about_school)}</p>` : ''}
 <h2>Key facts</h2>${facts([
       ['Board', txt(s.board_affiliation)],
-      ['Pedagogy tier', esc(TIER[s.pedagogy_audit?.new_tier] || NV)],
+      ['Pedagogy', esc(schoolPed(s))],
       ['Class 1 fee (annual)', inr(fee1) + (s.fee_academic_year ? ` (${esc(s.fee_academic_year)})` : '')],
       ['Class 3 / 6 / 10 fees', [s.fee_class_3_inr_annual, s.fee_class_6_inr_annual, s.fee_class_10_inr_annual].map(inr).join(' / ')],
       ['Google rating', rating(s)],
@@ -129,7 +135,7 @@ for (const p of preschools) {
   const fee = p.fees?.annual ?? p.fees?.monthly;
   write(join(path, 'index.html'), page({
     title: `${p.preschool_name} ${p.branch_area} Ahmedabad — Preschool Fees, Ratio, Programmes | PinMySchool`,
-    desc: `${p.preschool_name} preschool in ${p.branch_area}, Ahmedabad. Programmes: ${(p.programmes || []).join(', ') || NV}. Pedagogy ${PRETIER[p.pedagogy_tier] || NV}. Fees, teacher-student ratio, daycare and contact on PinMySchool.`,
+    desc: `${p.preschool_name} preschool in ${p.branch_area}, Ahmedabad. Programmes: ${(p.programmes || []).join(', ') || NV}. Pedagogy: ${prePed(p)}. Fees, teacher-student ratio, daycare and contact on PinMySchool.`,
     path,
     jsonld: {
       '@context': 'https://schema.org', '@type': 'Preschool', name: p.preschool_name,
@@ -143,8 +149,8 @@ for (const p of preschools) {
 <p>${esc(p.branch_area)}, Ahmedabad · ${esc(p.age_groups_served || NV)}</p>
 <h2>Key facts</h2>${facts([
       ['Programmes', txt((p.programmes || []).join(', '))],
-      ['Pedagogy', txt(p.pedagogy)],
-      ['Pedagogy tier', esc(PRETIER[p.pedagogy_tier] || NV)],
+      ['Pedagogy', esc(prePed(p))],
+      ['Pedagogy detail', txt(p.pedagogy)],
       ['Fees', fee == null ? NV : inr(fee) + (p.fees?.annual ? '/year' : '/month')],
       ['Teacher-student ratio', txt(p.teacher_student_ratio)],
       ['Class strength', txt(p.class_strength)],
@@ -165,20 +171,20 @@ const landings = [
   {
     path: 'best-schools-in-ahmedabad/',
     title: 'Best Schools in Ahmedabad — 200 Schools Compared | PinMySchool',
-    desc: 'Compare 200 Ahmedabad schools by board, Class 1 fees, pedagogy tier, rating and area. Verified-or-flagged data, interactive map, board quiz.',
-    body: `<h1>Best schools in Ahmedabad</h1><p>200 schools compared on board, fees, pedagogy and admissions. Ranking surveys are perceptual; we show evidence and mark unpublished facts “${NV}”.</p><p><a href="../"><b>Filter all 200 schools on the map →</b></a></p>${schoolList(schools.slice(0, 40))}`,
+    desc: 'Compare 200 Ahmedabad schools by board, Class 1 fees, pedagogy, rating and area, with an interactive map and board quiz.',
+    body: `<h1>Best schools in Ahmedabad</h1><p>200 schools compared on board, fees, pedagogy and admissions.</p><p><a href="../"><b>Filter all 200 schools on the map →</b></a></p>${schoolList(schools.slice(0, 40))}`,
   },
   {
     path: 'best-cbse-schools-in-ahmedabad/',
     title: 'Best CBSE Schools in Ahmedabad — Fees & Admissions | PinMySchool',
-    desc: 'CBSE schools in Ahmedabad compared: Class 1 fees, ratings, areas and pedagogy tiers, with an interactive map and board guide.',
+    desc: 'CBSE schools in Ahmedabad compared: Class 1 fees, ratings, areas and pedagogy, with an interactive map and board guide.',
     body: `<h1>Best CBSE schools in Ahmedabad</h1><p><a href="../"><b>Filter CBSE schools on the map →</b></a></p>${schoolList(schools.filter(s => (s.boards || []).includes('cbse')))}`,
   },
   {
     path: 'best-preschools-in-ahmedabad/',
     title: 'Best Preschools in Ahmedabad — 198 Branches Compared | PinMySchool',
-    desc: '198 Ahmedabad preschool branches compared branch-by-branch: programmes, pedagogy, ratio, daycare, fees where published, and unique-pedagogy additions.',
-    body: `<h1>Best preschools in Ahmedabad</h1><p>198 branches, listed separately because the centre near you is the product.</p><p><a href="../#preschools"><b>Filter all 198 preschools on the map →</b></a></p><ul>${preschools.map(p => `<li><a href="../preschools/${p.slug}/">${esc(p.preschool_name)}</a> — ${esc(p.branch_area)} · ${esc(PRETIER[p.pedagogy_tier] || '')}</li>`).join('')}</ul>`,
+    desc: '198 Ahmedabad preschool branches compared: programmes, pedagogy, ratio, daycare and fees where published.',
+    body: `<h1>Best preschools in Ahmedabad</h1><p>198 branches across Ahmedabad.</p><p><a href="../#preschools"><b>Filter all 198 preschools on the map →</b></a></p><ul>${preschools.map(p => `<li><a href="../preschools/${p.slug}/">${esc(p.preschool_name)}</a> — ${esc(p.branch_area)} · ${esc(prePed(p))}</li>`).join('')}</ul>`,
   },
   {
     path: 'board-guide/',

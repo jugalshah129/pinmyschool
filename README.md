@@ -5,7 +5,7 @@ Find the right school near you.
 PinMySchool helps parents in Ahmedabad choose schools and preschools with
 structured, verified-or-flagged data:
 
-- 200 schools with home pages, fees, pedagogy tiers, admissions, management, contacts
+- 200 schools with home pages, fees, pedagogy, admissions, management, contacts
 - 198 preschools, franchise branches listed separately, plus unique-pedagogy additions
 - Board guide + quiz: GSEB, CBSE, CISCE (ICSE/ISC), Cambridge, IB, NIOS, board-switching, homeschooling
 - Interactive filter-synced maps, searchable tags, strict pedagogy classification

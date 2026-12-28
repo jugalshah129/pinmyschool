@@ -1,9 +1,18 @@
 /* PinMySchool app — data lives in data/*.json, fetched at runtime. */
 var DATA=[],PRESCHOOLS=[],QUIZ=null,BNAMES={},BRANCH_Q=null,SWITCH_QS=[],QCONSTRAINT={};
 function initApp(){
-var TIER={A:{label:'Tier A — Unique (strict)',color:'#0f7a4d'},B:{label:'Tier B — Different, not unique',color:'#1d6fb8'},C:{label:'Tier C — Mainstream',color:'#8a8378'},U:{label:'Tier U — Unverified',color:'#64748b'}};
+function cleanTierText(v){return String(v==null?'':v)
+ .replace(/\s*-\s*FLAGGED strong mainstream\s*(\([^)]*\))?/g,'')
+ .replace(/Tier [ABCU]\s*[-—:]\s*/g,'')
+ .replace(/\bnot unique\b/g,'not unique')
+ .replace(/\bTier A\b/g,'unique')
+ .replace(/\bTier [BCU]\b/g,'mainstream')
+ .replace(/\s{2,}/g,' ').replace(/\s+([,.;:)])/g,'$1').trim()}
+function schoolPedLabel(s){return s.pedagogy_audit.new_tier==='A'?'Unique pedagogy':'Mainstream'}
+function schoolPedChip(s){var u=s.pedagogy_audit.new_tier==='A';
+ return '<span class="chip '+(u?'ped-uniq':'main')+'">'+(u?'Unique pedagogy':'Mainstream')+'</span>'}
 var BOARD={intl:'Cambridge/IB',cbse:'CBSE',icse:'ICSE/CISCE',gseb:'GSEB/State',other:'Other/conflicting'};
-var GROUP={top40:'Top 40',additional:'Additional different-pedagogy (12)',expansion:'Expansion — ranking/quality (48)',expansion100:'Expansion to 200 (100)'};
+var GROUP={top40:'Top 40',additional:'',expansion:'',expansion100:''};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var ICONS={
 pin:'<path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="3"/>',
@@ -18,14 +27,27 @@ bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M
 function ico(name,cls){return '<svg class="ico '+(cls||'sm')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[name]+'</svg>'}
 function fact(icon,label,value){return '<div class="fact">'+ico(icon)+'<span><span class="fk">'+label+'</span><b>'+value+'</b></span></div>'}
 function inr(n){return n==null?'<span class="nv">Not publicly verified</span>':'₹'+Number(n).toLocaleString('en-IN')}
-function txt(s){return s?esc(s):'<span class="nv">Not publicly verified</span>'}
+function txt(s){return s?esc(cleanTierText(s)):'<span class="nv">Not publicly verified</span>'}
 function rating(s){return s.google_rating==null?'<span class="nv">No rating found</span>':'★ '+Number(s.google_rating).toFixed(2).replace(/0$/,'')+' ('+s.google_review_count+' reviews)'}
 function $(id){return document.getElementById(id)}
-function tagsOf(s){return (s.profile&&s.profile.tags)||[]}
+function tagsOf(s){return ((s.profile&&s.profile.tags)||[]).filter(function(t){return !/^tier [abcu]\b/i.test(t)&&!/tier-[abcu]/i.test(t)})}
 function normTag(t){return String(t).toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim()}
 var filtered=[],places=[],mapHandle=null,mapDead=false,selectedSchool=null,shownCount=24,currentSchool=null,lastScroll=0;
 var mode='schools';
-var PRETIER={A:{label:'Tier A — Distinctive pedagogy',color:'#0f7a4d'},B:{label:'Tier B — Named framework',color:'#1d6fb8'},C:{label:'Tier C — Generic playway',color:'#8a8378'},U:{label:'Tier U — Pedagogy unverified',color:'#64748b'}};
+var PED_RULES=[['Montessori',/montessori/i],['Reggio Emilia',/reggio/i],['Waldorf',/waldorf|steiner/i],['Finnish',/finnish/i],['HighScope',/highscope/i],['Multiple Intelligences',/multiple[ -]intelligence/i],['RIE',/\bRIE\b/],['Nature-based',/nature-based|forest|nature as classroom|nature-rooted/i],['Inclusive',/inclusive|neurodiverse/i],['EYFS',/eyfs/i],['Design thinking',/i can|design-thinking/i],['Play-based',/play-based|playway|play-way|play\/exploration|play experiential|play-centred|play centre|authentic play|play-led|play\/project|play & discovery|play blend/i]];
+var FRANCHISE_PED=[[/heureka/i,'EuroKids Heureka'],[/pentemind/i,'Kidzee Pentemind'],[/\bsprout\b/i,'Bachpan SPROUT'],[/intelli-c/i,'FirstCry Intelli-C'],[/\bbloom\b/i,'Little Millennium BLOOM'],[/kiducation/i,'Podar Kiducation'],[/\be4\b/i,'Rangoli E4'],[/3h approach|h3 3h/i,'H3 3H'],[/shemedumax/i,'Shemrock ShemEduMAX'],[/klayedge/i,'KLAY KLAYEdge'],[/ican learning/i,'Kangaroo Kids iCan'],[/joyjumperz/i,'JoyJumperz'],[/acmes/i,'Makoons ACMES'],[/i-cube/i,'Shanti Juniors I-Cube'],[/edumeta/i,'eduMETA'],[/a-s-k/i,'Little Genius A-S-K'],[/e3 pedagogical/i,'Nurtureland E3']];
+function prePedagogy(p){
+ if(p._ped)return p._ped;
+ var txt2=(p.pedagogy||'')+' '+(((p.curriculum_details||{}).curriculum_name)||'');
+ var labels=PED_RULES.filter(function(r){return r[1].test(txt2)}).map(function(r){return r[0]});
+ var fr=null;FRANCHISE_PED.forEach(function(r){if(!fr&&r[0].test(txt2))fr=r[1]});
+ var cats=labels.slice();if(fr)cats.push('Franchise curriculum');
+ if(!cats.length)cats=['Others'];
+ var chips=labels.slice(0,3);if(!chips.length&&fr)chips=[fr];if(!chips.length)chips=['Others'];
+ p._ped={labels:labels,cats:cats,chips:chips,franchise:fr};return p._ped}
+function isUniquePre(p){return !!(p.unique_pedagogy_addition||p.pedagogy_tier==='A')}
+function prePedChips(p){return prePedagogy(p).chips.map(function(c){
+ return '<span class="chip ped">'+esc(c)+'</span>'}).join('')}
 var PRESTATS=null;
 var PRE=PRESCHOOLS.map(function(p){p.isPre=true;p.id=p._id;p.school_name=p.preschool_name;p.area=p.branch_area;
  p.campus_branch=p._chain;p.lat=p.coordinates?p.coordinates.lat:null;p.lng=p.coordinates?p.coordinates.lng:null;
@@ -45,9 +67,9 @@ function applyFilters(keepShown){
  filtered=DATA.filter(function(s){
   var t=s.pedagogy_audit.new_tier;
    if(g==='top40'&&s.group!=='top40')return false;
-   if(g==='diffped'&&t!=='A'&&t!=='B')return false;
-  if(p==='A'&&t!=='A')return false; if(p==='AB'&&t!=='A'&&t!=='B')return false;
-  if(p==='B'&&t!=='B')return false; if(p==='C'&&t!=='C')return false; if(p==='U'&&t!=='U')return false;
+   if(g==='unique'&&t!=='A')return false;
+  if(p==='unique'&&t!=='A')return false;
+  if(p==='mainstream'&&t==='A')return false;
   if(b!=='all'&&s.boards.indexOf(b)<0)return false;
   if(z!=='all'&&s.zone!==z)return false;
   if(s.area_elite_score_1_to_10<sc)return false;
@@ -56,7 +78,7 @@ function applyFilters(keepShown){
   if(q&&searchText(s).indexOf(q)<0)return false;
   if(tag&&tagsOf(s).map(normTag).join(' | ').indexOf(tag)<0)return false;
   return true});
- var sort=$('sort').value,order={A:0,B:1,U:2,C:3};
+ var sort=$('sort').value,order={A:0,B:1,C:1,U:1};
  filtered.sort(function(a,c){
   if(sort==='name')return a.school_name.localeCompare(c.school_name);
   if(sort==='score')return c.area_elite_score_1_to_10-a.area_elite_score_1_to_10||a.school_name.localeCompare(c.school_name);
@@ -76,12 +98,8 @@ function fillPreCounts(){
   franchise:PRE.filter(function(p){return p._kind?p._kind==='franchise':/franchise/i.test(p.franchise_or_company_owned)}).length,
   chains:Object.keys(chains).length,
   pins:PRE.filter(function(p){return p.lat!=null}).length,
-  tierA:PRE.filter(function(p){return p.pedagogy_tier==='A'}).length,
-  tierB:PRE.filter(function(p){return p.pedagogy_tier==='B'}).length,
-  tierC:PRE.filter(function(p){return p.pedagogy_tier==='C'}).length,
-  tierU:PRE.filter(function(p){return p.pedagogy_tier==='U'}).length,
   unique:PRE.filter(function(p){return p.unique_pedagogy_addition}).length,
-  uniqueUnion:PRE.filter(function(p){return p.unique_pedagogy_addition||p.pedagogy_tier==='A'}).length,
+  uniqueUnion:PRE.filter(isUniquePre).length,
   ratio:PRE.filter(function(p){return p.teacher_student_ratio}).length,
   classStrength:PRE.filter(function(p){return p.class_strength}).length,
   fees:PRE.filter(function(p){var f=p.fees||{};return f.monthly!=null||f.annual!=null||f.admission_fee!=null}).length,
@@ -90,42 +108,27 @@ function fillPreCounts(){
  $('tab-preschools').textContent='Preschools · '+st.total;
  $('pre-total-h').textContent=st.total;
  $('pre-stat-total').textContent=st.total;
- $('pre-stat-split').textContent='preschool branches: '+(st.total-st.unique)+' base + '+st.unique+' unique-pedagogy additions above the cap · '+st.franchise+' franchise / chain + '+st.independent+' independent / local';
+ $('pre-stat-split').textContent='preschools in Ahmedabad · '+st.franchise+' franchise / chain + '+st.independent+' independent / local';
  $('pre-stat-chains').textContent=st.chains;
  var chainCounts={};PRE.forEach(function(p){if(p._kind==='franchise')chainCounts[p._chain]=(chainCounts[p._chain]||0)+1});
  var topChains=Object.keys(chainCounts).sort(function(a,b){return chainCounts[b]-chainCounts[a]||a.localeCompare(b)}).slice(0,3)
   .map(function(c){return c+' '+chainCounts[c]}).join(', ');
- $('pre-stat-chains-l').textContent='franchise / chain brands — '+topChains+', and more, branch by branch';
+ $('pre-stat-chains-l').textContent='franchise / chain brands — '+topChains;
  $('pre-stat-pins').textContent=st.pins;
- $('pre-stat-pins-l').textContent='verified map pins; '+(st.total-st.pins)+' branches have no verified coordinates and are listed without a pin';
- $('pre-stat-tiera').textContent=st.tierA;
- $('pre-stat-tierb').textContent=st.tierB;
- $('pre-stat-unique').textContent=st.unique;
- $('pre-stat-tierb-l').textContent='Tier B — named curriculum/framework; '+st.tierC+' Tier C generic playway, '+st.tierU+' Tier U unverified';
- $('pre-cov-ratio').textContent=st.ratio+' of '+st.total;
- $('pre-cov-class').textContent=st.classStrength+' of '+st.total;
- $('pre-cov-fee').textContent=st.fees+' of '+st.total;
- $('pre-cov-rating').textContent=st.ratings+' of '+st.total;
- $('pre-legend-pins').textContent=st.pins+' of '+st.total;
- Array.prototype.forEach.call(document.querySelectorAll('.pre-tier-a-n'),function(el){el.textContent=st.tierA});
- Array.prototype.forEach.call(document.querySelectorAll('.pre-tier-b-n'),function(el){el.textContent=st.tierB});
- Array.prototype.forEach.call(document.querySelectorAll('.pre-tier-c-n'),function(el){el.textContent=st.tierC});
- Array.prototype.forEach.call(document.querySelectorAll('.pre-tier-u-n'),function(el){el.textContent=st.tierU});
- Array.prototype.forEach.call(document.querySelectorAll('.pre-unique-n'),function(el){el.textContent=st.unique});
- $('preped').innerHTML='<option value="all">All pedagogy tiers</option>'
-  +'<option value="A">Tier A — distinctive ('+st.tierA+')</option>'
-  +'<option value="B">Tier B — named framework ('+st.tierB+')</option>'
-  +'<option value="C">Tier C — generic playway ('+st.tierC+')</option>'
-  +'<option value="U">Tier U — unverified ('+st.tierU+')</option>';
+ $('pre-stat-pins-l').textContent='on the map';
+ $('pre-stat-unique').textContent=st.uniqueUnion;
+ var pedCats=PED_RULES.map(function(r){return r[0]}).concat(['Franchise curriculum','Others']);
+ $('preped').innerHTML='<option value="all">All pedagogies ('+st.total+')</option>'
+  +pedCats.map(function(c){var n=PRE.filter(function(p){return prePedagogy(p).cats.indexOf(c)>=0}).length;
+   return n?'<option value="'+esc(c)+'">'+esc(c)+' ('+n+')</option>':''}).join('');
  $('preunique').innerHTML='<option value="all">All preschools ('+st.total+')</option>'
-  +'<option value="unique">Unique pedagogy — additions + Tier A ('+st.uniqueUnion+')</option>'
-  +'<option value="flagged">Unique additions only — above the '+(st.total-st.unique)+' cap ('+st.unique+')</option>';
+  +'<option value="unique">Unique learning environment ('+st.uniqueUnion+')</option>';
 }
 function preSearchText(p){
  if(p._psearch)return p._psearch;
  p._psearch=(p.preschool_name+' '+p._chain+' '+p.brand_chain+' '+p.branch_area+' '+p._zone+' '+p.zone+' '
   +p.programmes.join(' ')+' '+p.pedagogy+' '+((p.curriculum_details||{}).curriculum_name||'')+' '
-  +(p.tags||[]).join(' ')+(p._daycare?' daycare':'')+(p.unique_pedagogy_addition?' unique pedagogy addition unique-pedagogy-addition':'')+(p.pedagogy_tier==='A'?' unique pedagogy tier a':'')).toLowerCase();
+  +(p.tags||[]).join(' ')+(p._daycare?' daycare':'')+(isUniquePre(p)?' unique learning environment':'')+' '+prePedagogy(p).cats.join(' ')).toLowerCase();
  return p._psearch;
 }
 function applyPreFilters(keepShown){
@@ -134,21 +137,20 @@ function applyPreFilters(keepShown){
  filtered=PRE.filter(function(p){
   if(ch!=='all'&&p._chain!==ch)return false;
   if(prog!=='all'&&p._cats.indexOf(prog)<0)return false;
-  if(ped!=='all'&&p.pedagogy_tier!==ped)return false;
-  if(uniq==='flagged'&&!p.unique_pedagogy_addition)return false;
-  if(uniq==='unique'&&!p.unique_pedagogy_addition&&p.pedagogy_tier!=='A')return false;
+  if(ped!=='all'&&prePedagogy(p).cats.indexOf(ped)<0)return false;
+  if(uniq==='unique'&&!isUniquePre(p))return false;
   if(z!=='all'&&p._zone!==z)return false;
   if(day==='yes'&&!p._daycare)return false;
   if(q&&preSearchText(p).indexOf(q)<0)return false;
   if(tag&&(p.tags||[]).map(normTag).join(' | ').indexOf(tag)<0)return false;
   return true});
- var sort=$('presort').value,order={A:0,B:1,C:2,U:3};
+ var sort=$('presort').value;
  filtered.sort(function(a,c){
   if(sort==='name')return a.preschool_name.localeCompare(c.preschool_name);
   if(sort==='chain')return a._chain.localeCompare(c._chain)||a.branch_area.localeCompare(c.branch_area);
   if(sort==='area')return a.branch_area.localeCompare(c.branch_area)||a.preschool_name.localeCompare(c.preschool_name);
   if(sort==='rating')return (c.google_rating||0)-(a.google_rating||0);
-  return order[a.pedagogy_tier]-order[c.pedagogy_tier]||((c.unique_pedagogy_addition?1:0)-(a.unique_pedagogy_addition?1:0))||a.preschool_name.localeCompare(c.preschool_name)});
+  return ((isUniquePre(c)?1:0)-(isUniquePre(a)?1:0))||a.preschool_name.localeCompare(c.preschool_name)});
  places=filtered.filter(function(p){return p.lat!=null});
  if(!keepShown)shownCount=24;
  $('precount').textContent=filtered.length+' of '+PRE.length+' preschools match · '+places.length+' pin'+(places.length===1?'':'s')+' on the map';
@@ -171,7 +173,7 @@ function bindTagChips(root){
 }
 function evidenceBadge(s){
  var web=s.official_website||(s.profile&&s.profile.contact&&s.profile.contact.website);
- if(!web)return '<span class="chip evlow">Limited public evidence — no official website found</span>';
+ if(!web)return '<span class="chip evlow">No official website found</span>';
  return '<span class="chip evok">Official website checked</span>';
 }
 function riskFlags(s){
@@ -192,7 +194,6 @@ function riskFlags(s){
  return flags;
 }
 function preCardHTML(p,i){
- var t=p.pedagogy_tier;
  return '<article class="card" data-i="'+i+'"><h3><span class="mapdot'+(p.lat==null?' nopin-dot':'')+'" aria-hidden="true"></span>'
  +'<button type="button" class="cardtitle" data-open="'+i+'">'+esc(p.preschool_name)+'</button></h3>'
  +'<div class="meta">'+ico('pin')+esc(p._chain)+' · '+esc(p.branch_area)+'</div>'
@@ -200,10 +201,10 @@ function preCardHTML(p,i){
  +fact('clock','Programmes',esc(p.programmes.slice(0,4).join(' · '))+(p.programmes.length>4?' · +'+(p.programmes.length-4)+' more':''))
  +fact('users','Teacher–student ratio',p.teacher_student_ratio?esc(String(p.teacher_student_ratio).split('(')[0].trim()):'<span class="nv">Not publicly verified</span>')
  +fact('star','Google rating',p.google_rating!=null?rating(p):'<span class="nv">No rating found</span>')
- +fact('book','Pedagogy',esc(p.pedagogy||PRETIER[t].label))
+ +fact('book','Pedagogy',esc(cleanTierText(p.pedagogy||prePedagogy(p).chips.join(' · '))))
  +'</div>'
- +'<div class="kv"><span class="chip '+t+'">'+PRETIER[t].label+'</span>'
- +(p.unique_pedagogy_addition?'<span class="chip unique">Unique pedagogy addition</span>':'')
+ +'<div class="kv">'+prePedChips(p)
+ +(isUniquePre(p)?'<span class="chip unique">Unique learning environment</span>':'')
  +(p._daycare?'<span class="chip">Daycare listed</span>':'')+'</div>'
  +'<div class="tagrow">'+tagChips(p,3)+((p.tags||[]).length>3?'<span class="small">+'+(p.tags.length-3)+' tags</span>':'')+'</div>'
  +'<div class="cardactions"><button type="button" class="openbtn" data-open="'+i+'">View preschool '+ico('arrow')+'</button>'
@@ -211,7 +212,7 @@ function preCardHTML(p,i){
 }
 function cardHTML(s,i){
  if(s.isPre)return preCardHTML(s,i);
- var t=s.pedagogy_audit.new_tier,flags=riskFlags(s);
+ var flags=riskFlags(s);
  return '<article class="card" data-i="'+i+'"><h3><span class="mapdot'+(s.lat==null?' nopin-dot':'')+'" aria-hidden="true"></span>'
  +'<button type="button" class="cardtitle" data-open="'+i+'">'+esc(s.school_name)+'</button></h3>'
  +'<div class="meta">'+ico('pin')+esc(s.campus_branch)+' · '+esc(s.area)+'</div>'
@@ -222,7 +223,7 @@ function cardHTML(s,i){
  +fact('star','Google rating',rating(s))
  +fact('pin','Area score',s.area_elite_score_1_to_10+'/10')
  +'</div>'
- +'<div class="kv"><span class="chip '+t+'">'+TIER[t].label+'</span>'+evidenceBadge(s)+'</div>'
+ +'<div class="kv">'+schoolPedChip(s)+evidenceBadge(s)+'</div>'
  +'<div class="tagrow">'+tagChips(s,3)+(tagsOf(s).length>3?'<span class="small">+'+(tagsOf(s).length-3)+' tags</span>':'')+'</div>'
  +'<div class="cardactions"><button type="button" class="openbtn" data-open="'+i+'">View school '+ico('arrow')+'</button>'
  +(s.lat!=null?'<button type="button" class="locatebtn" data-locate="'+i+'">'+ico('pin')+'Show on map</button>':'<span class="nopin-note">No verified map point</span>')+'</div></article>';
@@ -254,9 +255,9 @@ function renderCards(){
  var noPin=filtered.filter(function(s){return s.lat==null});
  var noun=mode==='preschools'?'preschool':'school';
  $('mapnote').innerHTML=noPin.length?('<details class="nopin"><summary>'+noPin.length+' matching '+noun+(noPin.length===1?' has':'s have')
-  +' no map pin — coordinates could not be verified, so none are invented. Tap to list them.</summary><p class="small">'
+  +' no map pin. Tap to list them.</summary><p class="small">'
   +noPin.map(function(s){return esc(s.school_name)+' ('+esc(s.area)+')'}).join(' · ')
-  +'</p><p class="small">Each remains in the list with an “Open in maps” link on its home page.</p></details>'):'';
+  +'</p></details>'):'';
 }
 var panTimer=null,cardScrollTimer=null,mapZoomed=false;
 function highlight(s,opts){
@@ -278,18 +279,9 @@ function highlight(s,opts){
  }
 }
 function highlightFromMap(s){
- var ci=filtered.indexOf(s);
- if(ci>=shownCount){shownCount=ci+1;renderCards()}
+ /* Hovering a point only highlights: the name label shows on the map and
+    the card is outlined in place if rendered. Never scroll the list. */
  highlight(s,{fromMap:true});
- clearTimeout(cardScrollTimer);
- cardScrollTimer=setTimeout(function(){
-  if(selectedSchool!==s)return;
-  var el=$('cards').querySelector('.card[data-i="'+ci+'"]');
-  if(!el||!el.offsetParent)return;
-  var r=el.getBoundingClientRect();
-  if(r.top<80||r.bottom>window.innerHeight)
-   el.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- },450);
 }
 function inMobileMapView(){
  return window.matchMedia('(max-width:900px)').matches&&document.body.dataset.view==='map';
@@ -529,11 +521,11 @@ function fbZoom(factor,cx,cy){
 })();
 function srcLink(url,label){return url?' <a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||'source')+'</a>':''}
 function trunc(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s}
-function bullets(arr,cls){arr=(arr||[]).filter(Boolean);return arr.length?'<ul class="'+(cls||'tight')+'">'+arr.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p class="nv">Not publicly verified</p>'}
+function bullets(arr,cls){arr=(arr||[]).filter(Boolean);return arr.length?'<ul class="'+(cls||'tight')+'">'+arr.map(function(x){return '<li>'+esc(cleanTierText(x))+'</li>'}).join('')+'</ul>':'<p class="nv">Not publicly verified</p>'}
 function feeChart(s){
  var cls=[1,3,6,10],vals=cls.map(function(c){return s['fee_class_'+c+'_inr_annual']});
  var pts=vals.map(function(v,i){return v==null?null:{c:cls[i],v:v,i:i}}).filter(Boolean);
- if(pts.length<2)return '<p class="small">Fee chart needs at least two verified class fees — this school has '+pts.length+', so no progression is drawn (missing fees are never interpolated).</p>';
+ if(pts.length<2)return '';
  var W=560,H=210,L=64,R=18,T=26,B=36,max=Math.max.apply(null,pts.map(function(p){return p.v}))*1.18;
  function X(i){return L+(W-L-R)*i/3} function Y(v){return H-B-(H-T-B)*v/max}
  var seg='';
@@ -545,7 +537,7 @@ function feeChart(s){
  return '<svg class="feechart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Fee progression chart plotting only verified fees: '+pts.map(function(p){return 'Class '+p.c+' ₹'+p.v.toLocaleString('en-IN')}).join(', ')+'">'
   +'<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="var(--line)"/>'
   +'<text x="6" y="'+(T+4)+'" font-size="12" fill="var(--mut)">₹'+Math.round(max/1000)+'k</text>'+seg+dots+axis+'</svg>'
-  +'<p class="small">Only verified fees are plotted; a missing class breaks the line — no interpolation.</p>';
+  ;
 }
 function statRows(s){
  var k=s.key_stats||{};
@@ -564,7 +556,7 @@ function statRows(s){
 function derived(s){
  if(s.highlights)return {highlights:s.highlights,pros:s.pros,cons:s.cons_or_watchouts,best:s.best_for,verify:s.verify_before_admission};
  var a=s.pedagogy_audit;
- var hl=[a.pedagogy_label+' ('+TIER[a.new_tier].label+')',
+ var hl=[cleanTierText(a.pedagogy_label)+' ('+schoolPedLabel(s)+')',
   'Board: '+trunc(s.board_affiliation,150)+' · Classes: '+trunc(s.classes_offered,80),
   s.area+' · area score '+s.area_elite_score_1_to_10+'/10'+(s.google_rating!=null?' · ★ '+s.google_rating+' from '+s.google_review_count+' reviews':' · no rating found'),
   s.fee_class_1_inr_annual!=null?'Class 1 fee ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+' ('+(s.fee_academic_year||'year as sourced')+')':'Class 1 fee not publicly verified — ask for the written fee card'];
@@ -577,8 +569,7 @@ function derived(s){
         a.why_not_unique_or_caveat?('Pedagogy caveat: '+trunc(a.why_not_unique_or_caveat,200)):null,
         s.data_gaps?('Data gaps: '+trunc(s.data_gaps,200)):null].filter(Boolean),
   best:'Inference: families near '+s.area+' wanting '+(s.boards.map(function(b){return BOARD[b]}).join(' / '))+' schooling'
-    +(a.new_tier==='A'?' with a genuinely distinctive pedagogy':a.new_tier==='B'?' with a different framework/ethos (not unique)':' in a mainstream model')
-    +' — confirm fit on a campus visit; this line is derived from the fields above, not a school claim.',
+    +(a.new_tier==='A'?' with a unique pedagogy':' in a mainstream model')+'.',
   verify:['Written current Class 1 fee card with all inclusions/exclusions and refund terms',
     'Board affiliation/authorisation for the exact pathway your child would join',
     'Class 1 class size, play-area time and teacher stability on a visit',
@@ -597,7 +588,7 @@ function schoolPageHTML(s){
  return '<div class="hero"><p class="crumb"><button type="button" class="ghost backbtn">← PinMySchool · All 200 schools</button></p>'
  +'<h1>'+esc(s.school_name)+'</h1>'
  +'<p class="herometa">'+ico('pin')+esc(s.campus_branch)+' · '+esc(s.area)+' · '+esc(s.zone)+' zone</p>'
- +'<p><span class="chip '+t+'">'+TIER[t].label+'</span><span class="chip add">'+GROUP[s.group]+'</span>'
+ +'<p>'+schoolPedChip(s)
  +s.boards.map(function(b){return '<span class="chip">'+BOARD[b]+'</span>'}).join('')+evidenceBadge(s)+'</p>'
  +'<div class="bigstats"><div><div class="n">'+(s.google_rating==null?'—':'★ '+Number(s.google_rating).toFixed(2).replace(/0$/,''))+'</div><div class="l">'+(s.google_rating==null?'No Google/Places rating found':s.google_review_count+' reviews')+'</div></div>'
  +'<div><div class="n">'+(s.fee_class_1_inr_annual==null?'—':'₹'+Math.round(s.fee_class_1_inr_annual/1000)+'k')+'</div><div class="l">Class 1 fee '+(s.fee_class_1_inr_annual==null?'not publicly verified':'per year, '+(s.fee_academic_year||'year as sourced'))+'</div></div>'
@@ -624,9 +615,8 @@ function schoolPageHTML(s){
  +row('Trust / group',txt(m.trust_or_group))+row('Chairman / founder',txt(m.chairman_or_founder))
  +row('Principal',txt(m.principal))+row('Director / CEO',txt(m.director_or_ceo))
  +row('Management notes',txt(m.management_notes))+'</table>'
- +'<p class="small">Principal names conflict across sources for many schools (official site vs CBSE SARAS vs disclosure). Where sources disagreed, the note above says so — verify who is principal today before relying on it.</p></details>'
+ +'</details>'
  +'<details id="sec-admissions" open><summary>Admissions — next year, including nursery</summary>'
- +'<p class="small">The academic year below is shown <b>only where the school itself states it</b> (a mix of 2027–28 and 2026–27 across the 200). Where it says “Not publicly verified”, the school has not published next-year admission details that could be retrieved — use the admission contact and ask directly. Nothing here is estimated.</p>'
  +'<table>'
  +row('Academic year (as stated by school)',txt(ad.academic_year))
  +row('Admission status',txt(ad.status_note))
@@ -647,9 +637,8 @@ function schoolPageHTML(s){
  +'<br><b>Confidence:</b> '+txt(s.fee_confidence)+srcLink(s.fee_source_url,'fee source')
  +(s.fee_trend_note?'<br><b>Fee note:</b> '+esc(s.fee_trend_note):'')+'</p></details>'
  +'<details id="sec-pedagogy"><summary>Curriculum &amp; pedagogy</summary><p>'+txt(s.curriculum_pedagogy)+'</p>'
- +'<div class="alert"><b>'+esc(a.pedagogy_label)+' — '+TIER[t].label+'</b><br>'+esc(a.evidence_summary)
- +'<br><b>Caveat:</b> '+esc(a.why_not_unique_or_caveat)
- +'<br><span class="small">Evidence strength: '+esc(a.evidence_strength||'—')+'</span></div></details>'
+ +'<div class="alert"><b>'+esc(cleanTierText(a.pedagogy_label))+' — '+schoolPedLabel(s)+'</b><br>'+esc(cleanTierText(a.evidence_summary))
+ +(a.why_not_unique_or_caveat?'<br><b>Note:</b> '+esc(cleanTierText(a.why_not_unique_or_caveat)):'')+'</div></details>'
  +'<details id="sec-facilities"><summary>Facilities</summary><table>'
  +row('Play area',txt(s.play_area_availability))+row('Sports facilities',txt(s.sports_facilities))
  +row('Infrastructure evidence',txt(s.infrastructure_quality_evidence))+'</table></details>'
@@ -657,7 +646,7 @@ function schoolPageHTML(s){
  +row('Award / ranking',txt(s.awards_or_rankings))+row('Awarding authority',txt(s.awarding_authority))
  +row('Year',txt(s.award_year))
  +row('Source',s.award_source_url?'<a href="'+esc(s.award_source_url)+'" target="_blank" rel="noopener">'+esc(s.award_source_url)+'</a>':'<span class="nv">Not publicly verified</span>')
- +'</table><p class="small">EducationWorld/Cfore/Times rankings are perceptual surveys, not government accreditation or measured learning outcomes.</p>'
+ +'</table>'
  +'</details>'
  +'<details id="sec-feedback"><summary>Teachers, parents &amp; fit</summary>'
  +'<p><b>Teacher feedback:</b> '+txt(s.teacher_feedback_summary)+srcLink(s.teacher_feedback_source_url,'source')
@@ -672,9 +661,7 @@ function schoolPageHTML(s){
  +row('Address',esc(ct.address||s.full_address))
  +row('Map',searchUrl?'<a href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps</a> · <a href="'+esc(dirUrl)+'" target="_blank" rel="noopener">Directions</a>':'<span class="nv">Not publicly verified</span>')
  +'</table><p class="small">'+esc(s.pin_note||'')+'</p></details>'
- +'<details id="sec-sources"><summary>Data gaps, confidence &amp; sources</summary>'
- +'<p><b>Gaps:</b> '+txt(Array.isArray(s.data_gaps)?s.data_gaps.join('; '):s.data_gaps)
- +'<br><b>Confidence notes:</b> '+txt(s.confidence_notes)+'</p>'
+ +'<details id="sec-sources"><summary>Sources</summary>'
  +'<h3>All sources</h3><ul class="src">'+sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>'
  +'<p><button type="button" class="ghost backbtn">← Back to all 200 schools</button></p></details>';
 }
@@ -685,7 +672,7 @@ function listOrText(v){
  return '<p class="nv">Not publicly verified</p>';
 }
 function prePageHTML(p){
- var t=p.pedagogy_tier,cd=p.curriculum_details||{},f=p.fees||{},fac=p.facilities||{},
+ var cd=p.curriculum_details||{},f=p.fees||{},fac=p.facilities||{},
      mg=p.management||{},ad=p.admissions||{};
  var place={label:p.preschool_name,address:p.address,locality:/gandhinagar/i.test(p.branch_area+' '+p.address)?'Gandhinagar':'Ahmedabad',lat:p.lat,lng:p.lng};
  var searchUrl=window.MapHelpers?MapHelpers.mapsSearchUrl(place):null;
@@ -697,11 +684,11 @@ function prePageHTML(p){
  return '<div class="hero"><p class="crumb"><button type="button" class="ghost backbtn">← PinMySchool · All '+PRE.length+' preschools</button></p>'
  +'<h1>'+esc(p.preschool_name)+'</h1>'
  +'<p class="herometa">'+ico('pin')+esc(p._chain)+' · '+esc(p.branch_area)+' · '+esc(p._zone)+' zone</p>'
- +'<p><span class="chip '+t+'">'+PRETIER[t].label+'</span>'
- +(p.unique_pedagogy_addition?'<span class="chip unique">Unique pedagogy addition — above the 170 cap</span>':'')
+ +'<p>'+prePedChips(p)
+ +(isUniquePre(p)?'<span class="chip unique">Unique learning environment</span>':'')
  +'<span class="chip add">'+esc(p.franchise_or_company_owned)+'</span>'
  +(p._daycare?'<span class="chip">Daycare listed</span>':'')+'</p>'
- +'<div class="bigstats"><div><div class="n">'+(p.google_rating==null?'—':'★ '+Number(p.google_rating).toFixed(2).replace(/0$/,''))+'</div><div class="l">'+(p.google_rating==null?'No Google rating found (only '+PRESTATS.ratings+' of '+PRESTATS.total+' have one)':p.google_review_count+' reviews')+'</div></div>'
+ +'<div class="bigstats"><div><div class="n">'+(p.google_rating==null?'—':'★ '+Number(p.google_rating).toFixed(2).replace(/0$/,''))+'</div><div class="l">'+(p.google_rating==null?'No Google rating found':p.google_review_count+' reviews')+'</div></div>'
  +'<div><div class="n">'+(ratioShort?esc(ratioShort):'—')+'</div><div class="l">Teacher–student ratio · '+esc(ratioKind)+'</div></div>'
  +'<div><div class="n">'+(p.class_strength?esc(String(p.class_strength).split('(')[0].trim()):'—')+'</div><div class="l">Class strength '+(p.class_strength?'as published':'not publicly verified')+'</div></div>'
  +'<div><div class="n">'+p.area_elite_score+'/10</div><div class="l">Area elite score (affluence, not quality)</div></div></div>'
@@ -713,9 +700,6 @@ function prePageHTML(p){
  +'<nav class="subnav sans" aria-label="Preschool page sections">'
  +[['Overview','sec-pre-programmes'],['Pedagogy','sec-pre-pedagogy'],['Class & ratio','sec-pre-ratio'],['Fees','sec-pre-fees'],['Admissions','sec-pre-admissions'],['Timings & safety','sec-pre-facilities'],['Class 1 pathway','sec-pre-pathway'],['Management','sec-pre-management'],['Contact','sec-pre-contact'],['Sources','sec-pre-sources']].map(function(x){
    return '<button type="button" class="subnavbtn" data-sec="'+x[1]+'">'+x[0]+'</button>'}).join('')+'</nav>'
- +(p.unique_pedagogy_addition?'<div class="alert"><b>Unique pedagogy addition.</b> This preschool was added above the 170-preschool base list because its pedagogy or learning environment is genuinely distinctive'
- +(t==='A'?' (Tier A, evidenced in daily practice).':' — exceptionally strong Tier B, not Tier A: read the caveat in Pedagogy &amp; curriculum below before treating it as fully “unique”.')
- +'</div>':'')
  +'<section class="summarysec"><h2>Overview</h2>'+bullets(p.highlights)
  +'<p><b>Best for:</b> '+esc(p.best_for)+'</p>'
  +'<div class="proscons"><div class="pc-good"><h4>Strengths</h4>'+bullets(p.pros)+'</div>'
@@ -726,7 +710,7 @@ function prePageHTML(p){
  +row('Admission age criteria',txt(p.admission_age_criteria))+'</table>'
  +'<h3>Programmes</h3>'+bullets(p.programmes)+'</details>'
  +'<details id="sec-pre-pedagogy"><summary>Pedagogy &amp; curriculum</summary>'
- +'<div class="alert"><b>'+esc(p.pedagogy)+' — '+PRETIER[t].label+'</b><br>'+esc(p.pedagogy_evidence)+'</div><table>'
+ +'<div class="alert"><b>'+esc(cleanTierText(p.pedagogy))+'</b><br>'+esc(cleanTierText(p.pedagogy_evidence))+'</div><table>'
  +row('Curriculum name',txt(cd.curriculum_name))
  +row('Focus areas',(cd.focus_areas&&cd.focus_areas.length)?esc(cd.focus_areas.join(' · ')):'<span class="nv">Not publicly verified</span>')
  +row('Language of instruction',txt(cd.language_of_instruction))
@@ -736,7 +720,7 @@ function prePageHTML(p){
  +row('Teacher–student ratio',p.teacher_student_ratio?esc(p.teacher_student_ratio)+' <span class="chip">'+esc(ratioKind)+'</span>':'<span class="nv">Not publicly verified</span>')
  +row('Teacher qualification',txt(p.teacher_qualification))
  +row('Total capacity',txt(p.total_capacity))+'</table>'
- +'<p class="small">Across the '+PRESTATS.total+' preschools, ratio is published for '+PRESTATS.ratio+' (mostly chain claims) and class strength for just '+PRESTATS.classStrength+'. Count children and adults in the actual classroom on your visit — that is the real ratio.</p></details>'
+ +'</details>'
  +'<details id="sec-pre-facilities"><summary>Timings, daycare, facilities &amp; safety</summary><table>'
  +row('Session timings',txt(p.session_timings))
  +row('Daycare hours',txt(p.daycare_hours))
@@ -755,7 +739,7 @@ function prePageHTML(p){
  +row('Fee year',txt(f.year))
  +row('Inclusions',txt(f.inclusions))+'</table>'
  +(f.notes?'<p><b>Fee note:</b> '+esc(f.notes)+'</p>':'')
- +'<p class="small">Only '+PRESTATS.fees+' of the '+PRESTATS.total+' preschools have a published fee figure; directory ranges were rejected as generic. Ask for the written fee card with inclusions, refund terms and annual escalation.</p></details>'
+ +'<p class="small">Ask for the written fee card with inclusions, refund terms and annual escalation.</p></details>'
  +'<details id="sec-pre-admissions" open><summary>Admissions &amp; trial class</summary>'
  +'<h3>Admission steps</h3>'+listOrText(ad.steps)
  +'<h3>Documents required</h3>'+listOrText(ad.documents)
@@ -775,10 +759,8 @@ function prePageHTML(p){
  +row('Email',p.email?'<a href="mailto:'+esc(p.email)+'">'+esc(p.email)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Website',p.website?'<a href="'+esc(p.website)+'" target="_blank" rel="noopener">'+esc(p.website)+'</a>':'<span class="nv">Not publicly verified</span>')
  +'</table></details>'
- +'<details id="sec-pre-sources"><summary>Sources &amp; data gaps</summary>'
+ +'<details id="sec-pre-sources"><summary>Sources</summary>'
  +'<h3>Sources</h3>'+((p.sources&&p.sources.length)?'<ul class="tight">'+p.sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>':'<p class="nv">Not publicly verified</p>')
- +'<h3>Data gaps</h3>'+bullets(p.data_gaps)
- +(p.confidence_notes?'<p class="small"><b>Confidence note:</b> '+esc(p.confidence_notes)+'</p>':'')
  +'</details>';
 }
 function openSchool(s,push){
@@ -830,15 +812,16 @@ function barRows(pairs,colors){
 }
 function renderCharts(){
  var n=filtered.length;
- $('chartnote').textContent='These graphs follow your filters — currently '+n+' of '+DATA.length+' schools. Only verified values are plotted; sample sizes are shown on each graph.';
+ $('chartnote').textContent='Showing '+n+' of '+DATA.length+' schools.';
  var boardPairs=Object.keys(BOARD).map(function(b){return [BOARD[b],filtered.filter(function(s){return s.boards.indexOf(b)>=0}).length]});
- var tierPairs=['A','B','C','U'].map(function(t){return [TIER[t].label.replace(' — ',' '),filtered.filter(function(s){return s.pedagogy_audit.new_tier===t}).length]});
+ var uniqN=filtered.filter(function(s){return s.pedagogy_audit.new_tier==='A'}).length;
+ var pedPairs=[['Unique pedagogy',uniqN],['Mainstream',n-uniqN]];
  var fees=filtered.filter(function(s){return s.fee_class_1_inr_annual!=null});
  var bins=[['Under ₹50k',0,50000],['₹50–75k',50000,75000],['₹75k–1L',75000,100000],['₹1–1.5L',100000,150000],['₹1.5–2L',150000,200000],['₹2L+',200000,Infinity]];
  var binPairs=bins.map(function(b){return [b[0],fees.filter(function(s){return s.fee_class_1_inr_annual>=b[1]&&s.fee_class_1_inr_annual<b[2]}).length]});
  var both=filtered.filter(function(s){return s.fee_class_1_inr_annual!=null&&s.google_rating!=null});
  var scatter;
- if(both.length<2){scatter='<p class="small">Only '+both.length+' filtered school(s) have both a verified Class 1 fee and a rating — too few to plot honestly.</p>'}
+ if(both.length<2){scatter='<p class="small">Not enough schools with both a fee and a rating to plot.</p>'}
  else{
   var W=520,H=250,L=44,R=14,T=14,B=38;
   var fmax=Math.max.apply(null,both.map(function(s){return s.fee_class_1_inr_annual}))*1.08;
@@ -846,20 +829,18 @@ function renderCharts(){
   scatter='<svg class="feechart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Scatter of Google rating against Class 1 fee for '+both.length+' schools">'
    +[3.5,4,4.5,5].map(function(r){return '<line x1="'+L+'" y1="'+Y(r)+'" x2="'+(W-R)+'" y2="'+Y(r)+'" stroke="var(--line)"/><text x="4" y="'+(Y(r)+4)+'" font-size="12" fill="var(--mut)">'+r.toFixed(1)+'</text>'}).join('')
    +both.map(function(s){var small=(s.google_review_count||0)<20;
-     return '<circle cx="'+X(s.fee_class_1_inr_annual)+'" cy="'+Y(Math.min(5,Math.max(3.4,s.google_rating)))+'" r="'+(small?4:6)+'" fill="'+TIER[s.pedagogy_audit.new_tier].color+'" fill-opacity="'+(small?0.45:0.85)+'"><title>'+esc(s.school_name)+' — ★'+s.google_rating+' ('+s.google_review_count+' reviews), Class 1 ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+'</title></circle>'}).join('')
+     return '<circle cx="'+X(s.fee_class_1_inr_annual)+'" cy="'+Y(Math.min(5,Math.max(3.4,s.google_rating)))+'" r="'+(small?4:6)+'" fill="'+(s.pedagogy_audit.new_tier==='A'?'#0f7a4d':'#8a8378')+'" fill-opacity="'+(small?0.45:0.85)+'"><title>'+esc(s.school_name)+' — ★'+s.google_rating+' ('+s.google_review_count+' reviews), Class 1 ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+'</title></circle>'}).join('')
    +'<text x="'+L+'" y="'+(H-10)+'" font-size="12" fill="var(--mut)">Class 1 fee → (max ₹'+Math.round(fmax/1000)+'k)</text>'
    +'<text x="'+(W-R)+'" y="'+(H-10)+'" text-anchor="end" font-size="12" fill="var(--mut)">★ rating</text></svg>'
-   +'<p class="small">Faded small dots rest on fewer than 20 reviews — treat 5.0s on tiny samples as noise, not quality. Hover/tap a dot for the school.</p>';
+   +'<p class="small">Faded dots rest on fewer than 20 reviews.</p>';
  }
  $('chartgrid').innerHTML=
-  '<div class="chartcard"><h3>Board mix</h3>'+barRows(boardPairs)
-  +'<p class="small">A school with two pathways counts under both boards, so bars can sum to more than '+n+'.</p></div>'
-  +'<div class="chartcard"><h3>Pedagogy tier mix</h3>'+barRows(tierPairs,['#0f7a4d','#1d6fb8','#8a8378','#64748b'])
-  +'<p class="small">Tier A is the only “unique” label; Tier B is different-but-not-unique.</p></div>'
+  '<div class="chartcard"><h3>Board mix</h3>'+barRows(boardPairs)+'</div>'
+  +'<div class="chartcard"><h3>Pedagogy mix</h3>'+barRows(pedPairs,['#0f7a4d','#8a8378'])+'</div>'
   +'<div class="chartcard"><h3>Class 1 fee distribution</h3>'+barRows(binPairs)
-  +'<p class="small">Based on '+fees.length+' of '+n+' filtered schools with a verified Class 1 fee. Years and inclusions vary — check each home page before comparing.</p></div>'
+  +'<p class="small">'+fees.length+' of '+n+' schools with a published Class 1 fee.</p></div>'
   +'<div class="chartcard"><h3>Rating vs Class 1 fee</h3>'+scatter
-  +'<p class="small">Based on '+both.length+' of '+n+' filtered schools with both values.</p></div>';
+  +'<p class="small">'+both.length+' of '+n+' schools with both values.</p></div>';
 }
 ['q','tagq','group','ped','board','zone','score','fee','rating','sort','incfee','incrating'].forEach(function(id){
  $(id).addEventListener('input',function(){applyFilters()});$(id).addEventListener('change',function(){applyFilters()})});
@@ -887,7 +868,7 @@ $('prereset').addEventListener('click',function(){
   +Object.keys(zones).sort().map(function(z){return '<option value="'+esc(z)+'">'+esc(z)+' ('+zones[z]+')</option>'}).join('');
  var top=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]});
  $('pretaglist').innerHTML=top.slice(0,120).map(function(t){return '<option value="'+esc(t)+'">'}).join('');
- var picks=['unique-pedagogy-addition','daycare','montessori','waldorf','franchise','playgroup','nursery','cctv','transport','meals','eurokids','kidzee'];
+ var picks=['daycare','montessori','waldorf','franchise','playgroup','nursery','cctv','transport','meals','eurokids','kidzee'];
  $('prepopulartags').innerHTML='<span class="small">Popular tags:</span> '+picks.filter(function(t){return tc[normTag(t)]}).map(function(t){
   return '<button type="button" class="tagchip" data-tag="'+esc(t)+'">'+esc(t)+' ('+tc[normTag(t)]+')</button>'}).join('');
  bindTagChips($('prepopulartags'));
@@ -905,19 +886,17 @@ $('prereset').addEventListener('click',function(){
 })();
 function uqCard(s){
  var a=s.pedagogy_audit;
- return '<article class="card"><h3><button type="button" class="cardtitle">'+esc(s.school_name)+'</button></h3><div class="meta">'+esc(s.area)+' · '+GROUP[s.group]+'</div>'
- +'<p style="margin:8px 0 4px"><b>'+esc(a.pedagogy_label)+'</b></p><p class="small" style="margin:0">'+esc(a.evidence_summary)+'</p>'
+ return '<article class="card"><h3><button type="button" class="cardtitle">'+esc(s.school_name)+'</button></h3><div class="meta">'+esc(s.area)+'</div>'
+ +'<p style="margin:8px 0 4px"><b>'+esc(cleanTierText(a.pedagogy_label))+'</b></p><p class="small" style="margin:0">'+esc(cleanTierText(a.evidence_summary))+'</p>'
  +riskFlags(s).map(function(f){return '<p class="alert" style="margin:8px 0 0"><b>⚠ '+esc(f)+'</b></p>'}).join('')
  +'</article>';
 }
-['A','B'].forEach(function(t){
- var list=DATA.filter(function(s){return s.pedagogy_audit.new_tier===t});
- var el=$(t==='A'?'tierA':'tierB');
- var show=t==='A'?list:list.slice(0,12);
- el.innerHTML=show.map(uqCard).join('')
-  +(t==='B'?'<p class="small">Showing 12 of '+list.length+' Tier B schools here — use the Pedagogy filter above (“Tier B only”) to see all '+list.length+' on the map and list.</p>':'');
- Array.prototype.forEach.call(el.querySelectorAll('.cardtitle'),function(c,i){c.addEventListener('click',function(){openSchool(show[i])})});
-});
+(function(){
+ var list=DATA.filter(function(s){return s.pedagogy_audit.new_tier==='A'});
+ var el=$('unique-schools');
+ el.innerHTML=list.map(uqCard).join('');
+ Array.prototype.forEach.call(el.querySelectorAll('.cardtitle'),function(c,i){c.addEventListener('click',function(){openSchool(list[i])})});
+})();
 applyFilters();
 routeFromHash();
 
@@ -947,11 +926,19 @@ $('tab-board').addEventListener('click',function(){setTab('board');history.pushS
 function selectBoard(id){
  Array.prototype.forEach.call(document.querySelectorAll('.selcard'),function(el){
   var on=el.dataset.board===id;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on?'true':'false')});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-boardchip]'),function(el){
+  var on=el.dataset.boardchip===id;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on?'true':'false');
+  if(on&&el.scrollIntoView)el.scrollIntoView({block:'nearest',inline:'nearest'})});
  Array.prototype.forEach.call(document.querySelectorAll('[data-profile]'),function(el){
   el.hidden=el.dataset.profile!==id});}
+function goBoardProfile(id){
+ selectBoard(id);
+ var p=$('board-'+id);
+ if(p)p.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 Array.prototype.forEach.call(document.querySelectorAll('.selcard'),function(el){
- el.addEventListener('click',function(){selectBoard(el.dataset.board);
-  var p=$('board-'+el.dataset.board);if(p)p.scrollIntoView({block:'start'})})});
+ el.addEventListener('click',function(){goBoardProfile(el.dataset.board)})});
+Array.prototype.forEach.call(document.querySelectorAll('[data-boardchip]'),function(el){
+ el.addEventListener('click',function(){goBoardProfile(el.dataset.boardchip)})});
 Array.prototype.forEach.call(document.querySelectorAll('.dimchip'),function(el){
  el.addEventListener('click',function(){
   Array.prototype.forEach.call(document.querySelectorAll('.dimchip'),function(c){
@@ -1340,7 +1327,7 @@ quizRender();
  var tierA=DATA.filter(function(s){return s.pedagogy_audit.new_tier==='A'});
  $('hub-unique').innerHTML=tierA.map(function(s,i){
   return '<button type="button" data-uq="'+i+'"><span class="um-dot"></span><span><span class="um-t">'
-   +esc(s.school_name)+'</span><br><span class="um-s">'+esc(s.pedagogy_audit.pedagogy_label)+' · '+esc(s.area)
+   +esc(s.school_name)+'</span><br><span class="um-s">'+esc(cleanTierText(s.pedagogy_audit.pedagogy_label))+' · '+esc(s.area)
    +'</span></span>'+ico('arrow')+'</button>'}).join('');
  Array.prototype.forEach.call($('hub-unique').querySelectorAll('[data-uq]'),function(el){
   el.addEventListener('click',function(){openSchool(tierA[+el.dataset.uq])})});
@@ -1360,7 +1347,7 @@ quizRender();
   ['board','Board','all'],['zone','Zone','all'],['score','Area score ≥','0'],['fee','Class 1 fee ≤','0'],
   ['rating','Rating ≥','0']];
  var PRE_F=[['preq','Search',''],['pretag','Tag',''],['prechain','Chain','all'],['preprog','Programme','all'],
-  ['preped','Pedagogy','all'],['preunique','Unique','all'],['prezone','Zone','all'],['preday','Daycare','all']];
+  ['preped','Pedagogy','all'],['preunique','Environment','all'],['prezone','Zone','all'],['preday','Daycare','all']];
  function chipLabel(id,label){
   var el=$(id);
   if(el.tagName==='SELECT'){var o=el.options[el.selectedIndex];return label+': '+(o?o.textContent:el.value)}
