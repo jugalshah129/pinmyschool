@@ -23,6 +23,7 @@ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
 alert:'<path d="M12 3 2.5 20h19z"/><path d="M12 9.5V14M12 17.2h.01"/>',
 arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
 bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8.5" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/>'};
 function ico(name,cls){return '<svg class="ico '+(cls||'sm')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[name]+'</svg>'}
 function fact(icon,label,value){return '<div class="fact">'+ico(icon)+'<span><span class="fk">'+label+'</span><b>'+value+'</b></span></div>'}
@@ -176,6 +177,22 @@ function evidenceBadge(s){
  if(!web)return '<span class="chip evlow">No official website found</span>';
  return '<span class="chip evok">Official website checked</span>';
 }
+function instagramOf(rec){
+ var c=(rec.profile&&rec.profile.contact)||rec.contact||{},soc=rec.social||{};
+ var v=rec.instagram||rec.instagram_url||rec.instagram_handle||soc.instagram||soc.instagram_url||c.instagram||c.instagram_url||c.instagram_handle;
+ if(!v){var urls=[].concat(rec.all_source_urls||[],rec.sources||[]);
+  var nm=String(rec.school_name||rec.preschool_name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  for(var i=0;i<urls.length;i++){var m=String(urls[i]).match(/instagram\.com\/([A-Za-z0-9_.]+)/i);
+   if(m&&!/^(explore|p|reel|reels|stories|accounts)$/i.test(m[1])){
+    var core=m[1].toLowerCase().replace(/[^a-z0-9]/g,'').replace(/(preschool|school|ahmedabad|official)+$/,'');
+    if(core.length>=5&&(nm.indexOf(core)>=0||core.indexOf(nm.slice(0,8))>=0)){v=m[1];break}}}}
+ if(!v)return null;
+ var h=String(v).trim().replace(/^@/,'');
+ var mm=h.match(/instagram\.com\/([A-Za-z0-9_.]+)/i);if(mm)h=mm[1];
+ if(!/^[A-Za-z0-9_.]+$/.test(h))return null;
+ return {handle:h,url:'https://www.instagram.com/'+h+'/'}}
+function instaRow(rec){var ig=instagramOf(rec);if(!ig)return '';
+ return '<tr><th>Instagram</th><td>'+ico('insta')+' <a href="'+esc(ig.url)+'" target="_blank" rel="noopener">@'+esc(ig.handle)+'</a></td></tr>'}
 function riskFlags(s){
  var flags=[],name=s.school_name,campus=s.campus_branch||'';
  var blob=((s.confidence_notes||'')+' '+(s.board_affiliation||'')+' '+(s.infrastructure_quality_evidence||'')).toLowerCase();
@@ -655,6 +672,7 @@ function schoolPageHTML(s){
  +'<h3>Best for</h3><p>'+esc(d.best)+'</p></details>'
  +'<details id="sec-contact" open><summary>Contact</summary><table>'
  +row('Website',website?'<a href="'+esc(website)+'" target="_blank" rel="noopener">'+esc(website)+'</a>':'<span class="nv">Not publicly verified</span>')
+ +instaRow(s)
  +row('Email',ct.email?'<a href="mailto:'+esc(ct.email)+'">'+esc(ct.email)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Phone',ct.phone?'<a href="tel:'+esc(String(ct.phone).replace(/[^+\d]/g,''))+'">'+esc(ct.phone)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Alternate phone',txt(ct.alternate_phone))
@@ -758,6 +776,7 @@ function prePageHTML(p){
  +row('Phone',p.phone?'<a href="tel:'+esc(String(p.phone).replace(/[^+\d]/g,''))+'">'+esc(p.phone)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Email',p.email?'<a href="mailto:'+esc(p.email)+'">'+esc(p.email)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Website',p.website?'<a href="'+esc(p.website)+'" target="_blank" rel="noopener">'+esc(p.website)+'</a>':'<span class="nv">Not publicly verified</span>')
+ +instaRow(p)
  +'</table></details>'
  +'<details id="sec-pre-sources"><summary>Sources</summary>'
  +'<h3>Sources</h3>'+((p.sources&&p.sources.length)?'<ul class="tight">'+p.sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>':'<p class="nv">Not publicly verified</p>')
