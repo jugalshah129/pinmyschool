@@ -1682,6 +1682,660 @@ quizRender();
 })();
 
 
+/* Ask / Help chat: one panel, two modes.
+   Ask = plain-English search parsed in the browser over DATA + PRE (no external service).
+   Help / Report = email-first correction / request-a-school / suggestion flow.
+   This is a static page, so Help hands the finished message to the visitor's own
+   email app (mailto) and offers Copy as a fallback. Nothing is sent by the page. */
+(function(){
+"use strict";
+/* CONFIGURE: set this to the PinMySchool inbox that should receive reports,
+   e.g. 'hello@example.com'. While it is empty the email app opens with the
+   subject and message ready and the recipient left for the sender to fill in. */
+var PINMYSCHOOL_HELP_EMAIL='';
+function $(id){return document.getElementById(id)}
+var chat=$('pms-chat'),body=$('pms-body'),foot=$('pms-foot');
+if(!chat||typeof DATA==='undefined'||typeof PRE==='undefined')return;
+var mode='ask',lastFocus=null,askStarted=false,helpStarted=false;
+var askHTML='',helpHTML='';
+var resultReg={},resultSeq=0,lastCriteria=null,lastQuery='';
+
+/* ---------------- shared helpers ---------------- */
+function norm(s){return String(s==null?'':s).toLowerCase()
+ .replace(/ghatlodiya/g,'ghatlodia').replace(/prahlad nagar/g,'prahladnagar')
+ .replace(/chand kheda/g,'chandkheda').replace(/bodak dev/g,'bodakdev')
+ .replace(/navrang pura/g,'navrangpura').replace(/manek baug/g,'manekbaug')
+ .replace(/[^a-z0-9₹.+ ]+/g,' ').replace(/\s+/g,' ').trim()}
+function inrFmt(n){return '₹'+Number(n).toLocaleString('en-IN')}
+function scrollBody(){body.scrollTop=body.scrollHeight}
+function botMsg(html){return '<div class="pms-msg bot">'+html+'</div>'}
+function userMsg(text){return '<div class="pms-msg user">'+esc(text)+'</div>'}
+function suggBtns(list){return '<div class="pms-sugg">'+list.map(function(s){
+ return '<button type="button" data-sugg="'+esc(s.q)+'">'+esc(s.label)+'</button>'}).join('')+'</div>'}
+var EXAMPLES=[
+ {label:'CBSE schools in Bopal under 1 lakh',q:'CBSE schools in Bopal under 1 lakh'},
+ {label:'Montessori preschools near Satellite with daycare',q:'Montessori preschools near Satellite with daycare'},
+ {label:'Unique pedagogy schools',q:'unique pedagogy schools'},
+ {label:'ICSE schools rated above 4.5',q:'ICSE schools rated above 4.5'},
+ {label:'Preschools in Maninagar with daycare',q:'preschools in Maninagar with daycare'}];
+
+/* ---------------- Ask: plain-English parser ---------------- */
+var AREA_ALIAS={'south bopal':'bopal','sterling city':'bopal','science city':'sola'};
+var AREAS=['prahladnagar','chandkheda','bodakdev','navrangpura','maninagar','ghatlodia',
+ 'ambawadi','memnagar','naranpura','shahibaug','bapunagar','juhapura','vejalpur','kubernagar',
+ 'sardarnagar','amraiwadi','danilimda','gomtipur','hathijan','khokhra','kankaria','satellite',
+ 'thaltej','bopal','gota','nikol','vastral','naroda','motera','sabarmati','isanpur','vatva',
+ 'odhav','makarba','ambli','ghuma','shela','sola','jagatpur','chharodi','tragad','kudasan',
+ 'gandhinagar','adalaj','hansol','jodhpur','anandnagar','shilaj','sarkhej','vasna','ellisbridge',
+ 'mithakhali','gurukul','usmanpura','wadaj','dariyapur','kalupur','behrampura','ramol','narol',
+ 'lambha','chiloda','zundal','vaishnodevi','koba','raysan','sargasan','paldi','ranip','new ranip',
+ 'sg highway','cg road','ashram road','drive in road','science city','south bopal','hebatpur',
+ 'godhavi','bhadaj','ambapur','karnavati','shyamal','shivranjani','prernatirth','jivraj park',
+ 'manekbaug','nana chiloda','new naroda','chandlodiya','sola science city','isanpur maninagar'];
+/* Extend with area segments actually present in the data, longest first. */
+(function(){
+ var seen={},stop={'ahmedabad':1,'gujarat':1,'india':1,'east':1,'west':1,'north':1,'central':1,
+  'south':1,'area to confirm':1,'near':1,'off':1,'edge':1,'corridor':1,'side':1,'ward':1};
+ AREAS.forEach(function(a){seen[a]=1});
+ function add(raw){String(raw||'').split(/[/(),\-–]/).forEach(function(seg){
+  seg=norm(seg).replace(/\b(near|off|behind|opposite|via|road|nagar road)\b/g,'').replace(/\s+/g,' ').trim();
+  if(seg.length>=5&&seg.length<=26&&!/^\d/.test(seg)&&!stop[seg]&&!seen[seg]){seen[seg]=1;AREAS.push(seg)}})}
+ DATA.forEach(function(s){add(s.area)});
+ PRE.forEach(function(p){add(p.branch_area)});
+ AREAS.sort(function(a,b){return b.length-a.length});
+})();
+var PEDS=[
+ ['Montessori',/montessori/],['Reggio Emilia',/reggio/],['Waldorf',/waldorf|steiner/],
+ ['Finnish',/finnish/],['HighScope',/highscope/],['Play-based',/play[ -]?based|playway/],
+ ['Nature-based',/nature[ -]?based|forest school/],['Inclusive',/inclusive|special needs|neurodiverse/],
+ ['EYFS',/\beyfs\b/],['Multiple Intelligences',/multiple intelligence/]];
+var CHAINS=[];
+PRE.forEach(function(p){var c=norm(p._chain);if(c&&c.length>3&&CHAINS.indexOf(c)<0)CHAINS.push(c)});
+CHAINS.sort(function(a,b){return b.length-a.length});
+
+function amount(num,unit){
+ var n=parseFloat(String(num).replace(/,/g,''));
+ if(!isFinite(n))return null;
+ if(/lakh|lac|^l$/.test(unit||''))return Math.round(n*100000);
+ if(/crore/.test(unit||''))return Math.round(n*10000000);
+ if(/k|thousand/.test(unit||''))return Math.round(n*1000);
+ if(n>0&&n<=300)return Math.round(n*1000); /* "under 80" means ₹80,000 */
+ return Math.round(n);
+}
+function parseQuery(raw){
+ var q=' '+norm(raw)+' ',c={raw:raw,kind:null,boards:[],area:null,zone:null,feeMax:null,
+  feeMin:null,ratingMin:null,pedagogy:null,unique:false,mainstream:false,daycare:false,
+  programme:null,chain:null,sort:null,neighbourhood:null,transport:false};
+ if(/pre ?school|play ?school|kindergarten|\bkg\b|toddler|day ?care|child ?care|creche|crèche/.test(q))c.kind='preschools';
+ else if(/\bnursery\b/.test(q)&&!/nursery (admission|class) (in|at)/.test(q))c.kind='preschools';
+ else if(/class ?1|grade ?1|primary school|secondary|high school|\bschools?\b/.test(q))c.kind='schools';
+ if(/cambridge|igcse|a levels?/.test(q))c.boards.push('cambridge');
+ if(/\bib\b|international baccalaureate|\bpyp\b|\bmyp\b/.test(q))c.boards.push('ib');
+ if(/\bcbse\b/.test(q))c.boards.push('cbse');
+ if(/\bicse\b|\bcisce\b|\bisc\b/.test(q))c.boards.push('icse');
+ if(/\bgseb\b|state board|gujarat board/.test(q))c.boards.push('gseb');
+ if(/\bnios\b|open schooling/.test(q))c.boards.push('nios');
+ if(!c.boards.length&&/international (school|board|curriculum)/.test(q))c.boards.push('intl');
+ var zm=q.match(/\b(east|west|north|central)(ern)? (ahmedabad|zone|side)\b/)||q.match(/\bin the (east|west|north|central)\b/);
+ if(zm)c.zone=zm[1].charAt(0).toUpperCase()+zm[1].slice(1);
+ if(/outskirts/.test(q))c.zone='Outskirts';
+ for(var i=0;i<AREAS.length;i++){
+  if(q.indexOf(' '+AREAS[i]+' ')>=0||q.indexOf(' '+AREAS[i]+'s ')>=0){c.area=AREAS[i];break}
+ }
+ if(c.area&&AREA_ALIAS[c.area])c.area=AREA_ALIAS[c.area];
+ if(c.area==='gandhinagar'&&c.zone==='Outskirts')c.zone=null;
+ var range=q.match(/between ₹? ?([\d,]+(?:\.\d+)?) ?(lakh|lac|l|k|thousand)? and ₹? ?([\d,]+(?:\.\d+)?) ?(lakh|lac|l|k|thousand)?/);
+ if(range){c.feeMin=amount(range[1],range[2]||range[4]);c.feeMax=amount(range[3],range[4]||range[2])}
+ else{
+  var cap=q.match(/(?:under|below|less than|up ?to|max(?:imum)?|within|not more than|budget of|fees? of|<=?) ₹? ?([\d,]+(?:\.\d+)?) ?(lakh|lac|l|k|thousand|crore)?\b/);
+  if(cap&&!/above|over|at least/.test(q.slice(Math.max(0,cap.index-14),cap.index)))c.feeMax=amount(cap[1],cap[2]);
+  else{var bud=q.match(/₹? ?([\d,]+(?:\.\d+)?) ?(lakh|lac|k|thousand) (budget|fees?)\b/);
+   if(bud)c.feeMax=amount(bud[1],bud[2])}
+ }
+ var rat=q.match(/(?:above|over|at least|minimum|min|rated|rating of|>=?) ?([0-5](?:\.\d)?)\b/)
+  ||q.match(/\b([0-5]\.\d) ?\+? ?(rating|stars?|rated)\b/);
+ if(rat)c.ratingMin=parseFloat(rat[1]);
+ if(/top rated|best rated|highest rated|highly rated|best schools?|top schools?/.test(q))c.sort='rating';
+ if(/cheap|affordable|low fees?|lowest fees?|budget friendly|value for money/.test(q))c.sort='fee';
+ PEDS.forEach(function(p){if(!c.pedagogy&&p[1].test(q))c.pedagogy=p[0]});
+ if(/unique|different pedagogy|alternative (school|education)|experimental/.test(q))c.unique=true;
+ if(/mainstream/.test(q))c.mainstream=true;
+ if(/day ?care|child ?care|creche|crèche|after ?school care/.test(q)){c.daycare=true;c.kind='preschools'}
+ if(/play ?group/.test(q))c.programme='playgroup';
+ else if(/jr ?kg|junior kg|\blkg\b/.test(q))c.programme='jrkg';
+ else if(/sr ?kg|senior kg|\bukg\b/.test(q))c.programme='srkg';
+ else if(/\bnursery\b/.test(q)&&c.kind==='preschools')c.programme='nursery';
+ for(var j=0;j<CHAINS.length;j++){if(q.indexOf(' '+CHAINS[j]+' ')>=0){c.chain=CHAINS[j];c.kind='preschools';break}}
+ if(/premium (area|neighbourhood|neighborhood|locality)/.test(q))c.neighbourhood='Premium neighbourhood';
+ if(/\btransport\b|school bus/.test(q))c.transport=true;
+ if(!c.kind)c.kind=(c.boards.length||c.unique||c.feeMax)?'schools':'schools';
+ c.hasCriteria=!!(c.boards.length||c.area||c.zone||c.feeMax||c.ratingMin||c.pedagogy||c.unique||
+  c.mainstream||c.daycare||c.programme||c.chain||c.neighbourhood||c.transport||c.sort||
+  /pre ?school|play ?school|kindergarten|day ?care/.test(q));
+ return c;
+}
+function boardLabel(b){return {cbse:'CBSE',icse:'ICSE / CISCE',gseb:'GSEB / State',cambridge:'Cambridge',
+ ib:'IB',nios:'NIOS',intl:'Cambridge / IB'}[b]||b}
+function boardMatch(s,b){
+ var aff=(s.board_affiliation||'')+' '+(s.curriculum_pedagogy||'');
+ if(b==='cambridge')return /cambridge|igcse/i.test(aff);
+ if(b==='ib')return /\bIB\b|international baccalaureate/i.test(aff);
+ if(b==='nios')return /\bNIOS\b/i.test(aff);
+ if(b==='intl')return s.boards.indexOf('intl')>=0;
+ return s.boards.indexOf(b)>=0;
+}
+function recHay(r){return norm(r.school_name+' '+r.area)}
+function feeOf(r){
+ if(r.isPre){var f=r.fees||{};if(f.annual!=null)return f.annual;
+  if(f.monthly!=null)return f.monthly*12;return null}
+ return r.fee_class_1_inr_annual;
+}
+function pedMatch(r,label){
+ var re=null;PEDS.forEach(function(p){if(p[0]===label)re=p[1]});
+ if(!re)return false;
+ var text=r.isPre?((r.pedagogy||'')+' '+prePedagogy(r).cats.join(' ')+' '+(r.tags||[]).join(' '))
+  :((r.curriculum_pedagogy||'')+' '+((r.pedagogy_audit||{}).pedagogy_label||'')+' '+tagsOf(r).join(' '));
+ return re.test(norm(text));
+}
+function runCriteria(c){
+ var list=(c.kind==='preschools'?PRE:DATA).slice();
+ var feeExcluded=0,ratingExcluded=0;
+ if(c.chain)list=list.filter(function(r){return norm(r._chain)===c.chain});
+ if(c.boards.length&&c.kind==='schools')
+  list=list.filter(function(r){return c.boards.some(function(b){return boardMatch(r,b)})});
+ if(c.area){
+  var exact=list.filter(function(r){return recHay(r).indexOf(c.area)>=0});
+  if(!exact.length&&c.area.indexOf(' ')>=0){
+   var last=c.area.split(' ').pop();
+   exact=list.filter(function(r){return recHay(r).indexOf(last)>=0});
+  }
+  list=exact;
+ }
+ if(c.zone)list=list.filter(function(r){return r.zone===c.zone});
+ if(c.unique)list=list.filter(function(r){return r.isPre?isUniquePre(r):r.pedagogy_audit.new_tier==='A'});
+ if(c.mainstream&&c.kind==='schools')list=list.filter(function(r){return r.pedagogy_audit.new_tier!=='A'});
+ if(c.pedagogy)list=list.filter(function(r){return pedMatch(r,c.pedagogy)});
+ if(c.daycare)list=list.filter(function(r){return !!r._daycare});
+ if(c.programme)list=list.filter(function(r){return (r._cats||[]).indexOf(c.programme)>=0});
+ if(c.neighbourhood)list=list.filter(function(r){return areaCat(r)===c.neighbourhood});
+ if(c.transport)list=list.filter(function(r){
+  var t=r.isPre?((r.tags||[]).join(' ')+' '+JSON.stringify(r.facilities||''))
+   :(tagsOf(r).join(' ')+' '+(r.sports_facilities||''));
+  return /transport|school bus/i.test(t)});
+ if(c.feeMax!=null||c.feeMin!=null){
+  list=list.filter(function(r){var f=feeOf(r);
+   if(f==null){feeExcluded++;return false}
+   if(c.feeMax!=null&&f>c.feeMax)return false;
+   if(c.feeMin!=null&&f<c.feeMin)return false;
+   return true});
+ }
+ if(c.ratingMin!=null){
+  list=list.filter(function(r){
+   if(r.google_rating==null){ratingExcluded++;return false}
+   return r.google_rating>=c.ratingMin});
+ }
+ list.sort(function(a,b){
+  if(c.sort==='fee'){var fa=feeOf(a),fb=feeOf(b);
+   return (fa==null?1e12:fa)-(fb==null?1e12:fb)||(b.google_rating||0)-(a.google_rating||0)}
+  var ua=a.isPre?isUniquePre(a):a.pedagogy_audit.new_tier==='A';
+  var ub=b.isPre?isUniquePre(b):b.pedagogy_audit.new_tier==='A';
+  if(c.unique&&ua!==ub)return ua?-1:1;
+  return (b.google_rating||0)-(a.google_rating||0)
+   ||(b.google_review_count||0)-(a.google_review_count||0)
+   ||a.school_name.localeCompare(b.school_name)});
+ return {list:list,feeExcluded:feeExcluded,ratingExcluded:ratingExcluded};
+}
+function criteriaChips(c){
+ var chips=[c.kind==='preschools'?'Preschools':'Schools'];
+ c.boards.forEach(function(b){chips.push(boardLabel(b))});
+ if(c.chain)chips.push(c.chain.replace(/\b\w/g,function(m){return m.toUpperCase()}));
+ if(c.area)chips.push('In / near '+c.area.replace(/\b\w/g,function(m){return m.toUpperCase()}));
+ if(c.zone)chips.push(c.zone+' Ahmedabad');
+ if(c.pedagogy)chips.push(c.pedagogy);
+ if(c.unique)chips.push(c.kind==='preschools'?'Unique learning environment':'Unique pedagogy');
+ if(c.mainstream)chips.push('Mainstream');
+ if(c.daycare)chips.push('Daycare listed');
+ if(c.programme)chips.push({playgroup:'Playgroup',nursery:'Nursery',jrkg:'Jr KG / LKG',srkg:'Sr KG / UKG'}[c.programme]);
+ if(c.feeMax!=null)chips.push((c.feeMin!=null?inrFmt(c.feeMin)+' – ':'Fee up to ')+inrFmt(c.feeMax));
+ if(c.ratingMin!=null)chips.push('Rated '+c.ratingMin+'+');
+ if(c.neighbourhood)chips.push(c.neighbourhood);
+ if(c.transport)chips.push('Transport');
+ if(c.sort==='fee'&&c.feeMax==null)chips.push('Lowest published fees first');
+ return chips;
+}
+function describeQuery(c,over){
+ var d={};for(var k in c)d[k]=c[k];if(over)for(var k2 in over)d[k2]=over[k2];
+ var parts=[];
+ if(d.pedagogy)parts.push(d.pedagogy);
+ if(d.unique)parts.push('unique pedagogy');
+ d.boards.forEach(function(b){parts.push(boardLabel(b))});
+ parts.push(d.kind==='preschools'?'preschools':'schools');
+ if(d.area)parts.push('in '+d.area);
+ if(d.zone)parts.push('in '+d.zone+' Ahmedabad');
+ if(d.daycare)parts.push('with daycare');
+ if(d.feeMax!=null)parts.push('under '+inrFmt(d.feeMax));
+ if(d.ratingMin!=null)parts.push('rated above '+d.ratingMin);
+ return parts.join(' ');
+}
+function resultCard(r){
+ var key='r'+(++resultSeq);resultReg[key]=r;
+ var fee=feeOf(r),facts=[];
+ if(r.isPre){
+  facts.push(esc(prePedagogy(r).chips.join(' · ')));
+  if(r._daycare)facts.push('Daycare listed');
+  facts.push(fee!=null?'Fee '+inrFmt(fee)+' / year':'Fee not publicly verified');
+ }else{
+  facts.push(esc(r.boards.map(function(b){return BOARD[b]}).join(' / ')));
+  facts.push(fee!=null?'Class 1 fee '+inrFmt(fee)+' / year':'Class 1 fee not publicly verified');
+  if(r.pedagogy_audit.new_tier==='A')facts.push('Unique pedagogy');
+ }
+ facts.push(r.google_rating!=null?'★ '+Number(r.google_rating).toFixed(1).replace(/\.0$/,'')
+  +' ('+(r.google_review_count||0)+' reviews)':'No Google rating found');
+ return '<button type="button" class="pms-result" data-result="'+key+'">'
+  +'<span class="pr-name">'+esc(r.school_name)+'</span>'
+  +'<span class="pr-meta">'+esc(r.isPre?(r._chain+' · '+r.area):((r.campus_branch||'').length>42?r.area:r.campus_branch+' · '+r.area))+'</span>'
+  +'<span class="pr-facts">'+facts.join(' · ')+'</span>'
+  +'<span class="pr-go">View '+(r.isPre?'preschool':'school')+' →</span></button>';
+}
+function followUps(c){
+ var out=[];
+ if(c.kind==='preschools'&&!c.daycare)out.push({label:'Only with daycare',q:describeQuery(c,{daycare:true})});
+ if(!c.unique)out.push({label:c.kind==='preschools'?'Unique environments only':'Unique pedagogy only',q:describeQuery(c,{unique:true})});
+ if(c.kind==='schools'&&c.feeMax==null)out.push({label:'Under ₹1 lakh',q:describeQuery(c,{feeMax:100000})});
+ if(c.ratingMin==null)out.push({label:'Rated 4.5+',q:describeQuery(c,{ratingMin:4.5})});
+ if(c.kind==='schools')out.push({label:'Show preschools instead',q:describeQuery(c,{kind:'preschools',boards:[]})});
+ else out.push({label:'Show schools instead',q:describeQuery(c,{kind:'schools',daycare:false,programme:null})});
+ return out.slice(0,4);
+}
+function nameLookup(raw){
+ var stop={'school':1,'schools':1,'preschool':1,'preschools':1,'the':1,'in':1,'of':1,'what':1,
+  'is':1,'fee':1,'fees':1,'rating':1,'contact':1,'phone':1,'address':1,'about':1,'tell':1,
+  'me':1,'ahmedabad':1,'class':1,'admission':1,'admissions':1,'and':1,'for':1,'near':1};
+ var toks=norm(raw).split(' ').filter(function(t){return t.length>=4&&!stop[t]});
+ if(!toks.length)return [];
+ var scored=DATA.concat(PRE).map(function(r){
+  var name=norm(r.school_name),score=0;
+  toks.forEach(function(t){if(name.indexOf(t)>=0)score+=t.length});
+  return {r:r,score:score}}).filter(function(x){return x.score>=5});
+ scored.sort(function(a,b){return b.score-a.score});
+ if(!scored.length)return [];
+ var top=scored[0].score;
+ return scored.filter(function(x){return x.score>=top-2}).slice(0,5).map(function(x){return x.r});
+}
+function answerHTML(raw){
+ var q=norm(raw);
+ if(/^(hi|hello|hey|namaste)\b/.test(q)&&q.length<24)
+  return botMsg('<p>Hello! Tell me what you are looking for — board, area, budget, pedagogy — and I will search the 200 schools and 198 preschools for you.</p>'+suggBtns(EXAMPLES));
+ if(/report|correction|correct (the|this)|add (a |my )?(school|preschool)|wrong (info|information|fee|number)/.test(q))
+  return botMsg('<p>That belongs in <b>Help / Report</b> — tap the tab above and I will take your email, then the correction or the school you want added.</p>'
+   +'<div class="pms-sugg"><button type="button" data-goto="help">Open Help / Report</button></div>');
+ var c=parseQuery(raw);lastCriteria=c;lastQuery=raw;
+ if(/which board|best board|board (is|for)|neet|jee|foreign|abroad|homeschool/.test(q)&&!c.area&&!c.feeMax)
+  return botMsg('<p>That is a board-choice question rather than a school search. <b>Choose Board</b> compares GSEB, CBSE, CISCE, Cambridge, IB and NIOS on fees, NEET/JEE fit and studying abroad after Class 12 — and the 2-minute quiz scores them for your child.</p>'
+   +'<div class="pms-sugg"><button type="button" data-goto="board">Open Choose Board</button>'
+   +'<button type="button" data-goto="quiz">Take the board quiz</button></div>'
+   +'<p class="pms-note">Or ask me to search, for example:</p>'+suggBtns(EXAMPLES.slice(0,3)));
+ if(!c.hasCriteria){
+  var named=nameLookup(raw);
+  if(named.length)
+   return botMsg('<p>Here is what matches that name. Tap one for fees, admissions and contact.</p>'
+    +'<div class="pms-results">'+named.map(resultCard).join('')+'</div>');
+  return botMsg('<p>I could not pick out a board, area, budget or pedagogy from that. Try naming one or two of those, like these:</p>'
+   +suggBtns(EXAMPLES));
+ }
+ var res=runCriteria(c),noun=c.kind==='preschools'?'preschool':'school';
+ var chips='<div class="pms-chips">'+criteriaChips(c).map(function(x){
+  return '<span class="pms-chip">'+esc(x)+'</span>'}).join('')+'</div>';
+ if(!res.list.length){
+  var drops=[['daycare',{daycare:false},'without the daycare condition'],
+   ['feeMax',{feeMax:null,feeMin:null},'without the fee cap'],
+   ['ratingMin',{ratingMin:null},'without the rating floor'],
+   ['pedagogy',{pedagogy:null},'without the pedagogy condition'],
+   ['unique',{unique:false},'including mainstream options'],
+   ['area',{area:null},'across Ahmedabad'],
+   ['boards',{boards:[]},'across all boards']];
+  var alts=[];
+  drops.forEach(function(d){
+   var active=d[0]==='boards'?c.boards.length:!!c[d[0]];
+   if(!active)return;
+   var c2={};for(var k in c)c2[k]=c[k];for(var k2 in d[1])c2[k2]=d[1][k2];
+   var r2=runCriteria(c2);
+   if(r2.list.length)alts.push({label:d[2],c:c2,list:r2.list})});
+  var html='<p><b>No '+noun+'s match all of that together.</b></p>'+chips;
+  if(c.feeMax!=null&&res.feeExcluded)
+   html+='<p class="pms-note">'+res.feeExcluded+' otherwise-matching '+noun
+    +(res.feeExcluded===1?' has':'s have')+' no published fee, so a fee cap cannot include '
+    +(res.feeExcluded===1?'it':'them')+'.</p>';
+  if(alts.length){
+   var best=alts[0];
+   html+='<p style="margin-top:10px">Closest match — <b>'+best.list.length+' '+noun
+    +(best.list.length===1?'':'s')+' '+best.label+'</b>:</p>'
+    +'<div class="pms-results">'+best.list.slice(0,5).map(resultCard).join('')+'</div>'
+    +suggBtns(alts.slice(1,4).map(function(a){
+      return {label:'Try '+a.label+' ('+a.list.length+')',q:describeQuery(a.c)}}));
+  }else html+='<p style="margin-top:10px">Try a wider area or fewer conditions:</p>'+suggBtns(EXAMPLES);
+  return botMsg(html);
+ }
+ var top=res.list.slice(0,5);
+ var sortNote=c.sort==='fee'?'lowest published fee first':'highest Google rating first';
+ var html2='<p>I found <b>'+res.list.length+' '+noun+(res.list.length===1?'':'s')
+  +'</b> matching that'+(res.list.length>5?'. Here are the top 5, '+sortNote:'')+'.</p>'+chips;
+ if(c.boards.length&&c.kind==='preschools')
+  html2+='<p class="pms-note">Preschools do not run a board themselves, so I searched preschools and left the board for Class 1.</p>';
+ if(c.feeMax!=null&&res.feeExcluded)
+  html2+='<p class="pms-note">Counted only '+noun+'s with a published '
+   +(c.kind==='preschools'?'fee':'Class 1 fee')+' within your budget — '+res.feeExcluded
+   +' more match otherwise but publish no fee.</p>';
+ if(c.ratingMin!=null&&res.ratingExcluded)
+  html2+='<p class="pms-note">'+res.ratingExcluded+' more match otherwise but have no Google rating, so they are left out.</p>';
+ html2+='<div class="pms-results">'+top.map(resultCard).join('')+'</div>'+suggBtns(followUps(c));
+ return botMsg(html2);
+}
+
+/* ---------------- Help / Report flow ---------------- */
+var help={step:1,email:'',type:null,fields:{},sent:false};
+var HELP_TYPES={
+ correction:{label:'School info edit / correction',sub:'A fee, phone number, board, address or anything else that is wrong or missing.'},
+ request:{label:'Request a school',sub:'A school or preschool that should be on PinMySchool but is not.'},
+ suggestion:{label:'Help / suggestion',sub:'A question, an issue with the site, or an idea to make it better.'}};
+function helpTranscript(){
+ var h=botMsg('<p>Hi! I can take a correction, a request to add a school, or any help or suggestion.</p>'
+  +'<p>First, what is your <b>email address</b>? It is how we reply, and it goes in the message you send.</p>');
+ if(help.step>1)h+=userMsg(help.email);
+ if(help.step>2&&help.type){
+  h+=botMsg('<p>Thanks. What would you like to report?</p>')+userMsg(HELP_TYPES[help.type].label);
+ }
+ if(help.step===3){
+  var ask={correction:'<p>Which school or preschool is it, what needs correcting, and what is the correct information? A source link helps us verify it faster.</p>',
+   request:'<p>Tell me about the school you want added — its name and area are enough to start.</p>',
+   suggestion:'<p>Go ahead — what do you need help with, or what should we improve?</p>'}[help.type];
+  if(help.type==='correction'&&typeof currentSchool!=='undefined'&&currentSchool)
+   ask+='<p class="pms-note">You are viewing '+esc(currentSchool.school_name)+' ('+esc(currentSchool.area)
+    +'), so I have filled that in — change it if you meant another one.</p>';
+  h+=botMsg(ask);
+ }
+ if(help.step>=4){
+  h+=botMsg('<p>Here is your message. Check it, then send it from your email app — '
+   +'this page cannot send mail itself, so nothing is submitted until you press Send there.</p>');
+  h+='<div class="pms-review">'+esc(helpBodyText())+'</div>';
+  if(help.sent)h+=botMsg('<p><b>Your email app should have opened</b> with this message ready. '
+   +'Press Send there and we will reply to '+esc(help.email)+'.</p>'
+   +'<p class="pms-note">If it did not open, use Copy message and paste it into any email'
+   +(PINMYSCHOOL_HELP_EMAIL?' to '+esc(PINMYSCHOOL_HELP_EMAIL):'')+'.</p>');
+ }
+ return h;
+}
+function helpSubject(){
+ if(help.type==='correction')return '[PinMySchool] Correction: '+(help.fields.school||'school info');
+ if(help.type==='request')return '[PinMySchool] Request a school: '+(help.fields.school||'new school');
+ return '[PinMySchool] Help / suggestion';
+}
+function helpBodyText(){
+ var f=help.fields,lines=[];
+ lines.push(HELP_TYPES[help.type]?HELP_TYPES[help.type].label:'Help / Report');
+ lines.push('From: '+help.email);lines.push('');
+ if(help.type==='correction'){
+  lines.push('School / preschool: '+(f.school||''));
+  lines.push('What needs correcting: '+(f.field||''));
+  lines.push('Correct information: '+(f.info||''));
+  if(f.source)lines.push('Source link: '+f.source);
+ }else if(help.type==='request'){
+  lines.push('School / preschool name: '+(f.school||''));
+  lines.push('Area: '+(f.area||''));
+  if(f.board)lines.push('Board / type: '+f.board);
+  if(f.link)lines.push('Website or link: '+f.link);
+  if(f.note)lines.push('Note: '+f.note);
+ }else lines.push(f.message||'');
+ if(typeof currentSchool!=='undefined'&&currentSchool)
+  lines.push('','Page being viewed: '+currentSchool.school_name+' ('+currentSchool.area+')');
+ lines.push('','Sent from the PinMySchool Help chat.');
+ return lines.join('\n');
+}
+function fieldHTML(id,label,inner,err){
+ return '<label for="'+id+'">'+label+inner
+  +(err?'<span class="pms-err" role="alert">'+esc(err)+'</span>':'')+'</label>';
+}
+function renderHelpFoot(errs){
+ errs=errs||{};
+ if(help.step===1){
+  foot.innerHTML='<form class="pms-form" id="pms-help-form" novalidate>'
+   +'<p class="pms-step">Step 1 of 4 · Your email</p>'
+   +fieldHTML('pms-email','Email address',
+     '<input id="pms-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" value="'+esc(help.email)+'">',errs.email)
+   +'<div class="pms-actions"><button type="submit" class="qbtn">Continue →</button></div></form>';
+  $('pms-help-form').addEventListener('submit',function(e){e.preventDefault();
+   var v=$('pms-email').value.trim();
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){help.email=v;renderHelp({email:'That email address does not look complete — check it and try again.'});return}
+   help.email=v;help.step=2;renderHelp()});
+  setTimeout(function(){var el=$('pms-email');if(el)el.focus()},60);
+ }else if(help.step===2){
+  foot.innerHTML='<p class="pms-step">Step 2 of 4 · What would you like to report?</p><div class="pms-opts">'
+   +Object.keys(HELP_TYPES).map(function(k){
+     return '<button type="button" class="pms-opt" data-help-type="'+k+'">'
+      +'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+      +'<span><b>'+HELP_TYPES[k].label+'</b><span>'+HELP_TYPES[k].sub+'</span></span></button>'}).join('')
+   +'</div><div class="pms-actions" style="margin-top:12px"><button type="button" class="qbtn ghost2" id="pms-help-back">← Change email</button></div>';
+  Array.prototype.forEach.call(foot.querySelectorAll('[data-help-type]'),function(el){
+   el.addEventListener('click',function(){
+    help.type=el.dataset.helpType;help.step=3;
+    if(help.type==='correction'&&!help.fields.school
+     &&typeof currentSchool!=='undefined'&&currentSchool)
+     help.fields.school=currentSchool.school_name+' — '+currentSchool.area;
+    renderHelp()})});
+  $('pms-help-back').addEventListener('click',function(){help.step=1;renderHelp()});
+ }else if(help.step===3){
+  var f=help.fields,inner='';
+  if(help.type==='correction'){
+   inner=fieldHTML('pms-f-school','School or preschool name',
+     '<input id="pms-f-school" list="pms-schools-list" autocomplete="off" placeholder="Start typing to search 200 schools + 198 preschools" value="'+esc(f.school||'')+'">'
+     +'<datalist id="pms-schools-list"></datalist>',errs.school)
+    +fieldHTML('pms-f-field','What needs correcting?',
+     '<select id="pms-f-field">'+['Fees','Board / affiliation','Phone / email / contact',
+       'Address / map pin','Admissions / age criteria','Pedagogy / programmes','Google rating',
+       'Website / Instagram','Timings / daycare','Something else'].map(function(o){
+       return '<option'+(f.field===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select>')
+    +fieldHTML('pms-f-info','Correct information',
+     '<textarea id="pms-f-info" placeholder="What should it say instead?">'+esc(f.info||'')+'</textarea>',errs.info)
+    +fieldHTML('pms-f-source','Source link (optional)',
+     '<input id="pms-f-source" type="url" inputmode="url" placeholder="https://…" value="'+esc(f.source||'')+'">',errs.source);
+  }else if(help.type==='request'){
+   inner=fieldHTML('pms-f-school','School or preschool name',
+     '<input id="pms-f-school" autocomplete="off" placeholder="e.g. Sunrise Public School" value="'+esc(f.school||'')+'">',errs.school)
+    +fieldHTML('pms-f-area','Area',
+     '<input id="pms-f-area" autocomplete="off" placeholder="e.g. Shela, Bopal" value="'+esc(f.area||'')+'">',errs.area)
+    +fieldHTML('pms-f-board','Board / type (optional)',
+     '<select id="pms-f-board">'+['Not sure','Preschool','CBSE','ICSE / CISCE','GSEB / State',
+       'Cambridge','IB','NIOS'].map(function(o){
+       return '<option'+(f.board===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select>')
+    +fieldHTML('pms-f-link','Website or link (optional)',
+     '<input id="pms-f-link" type="url" inputmode="url" placeholder="https://…" value="'+esc(f.link||'')+'">',errs.link)
+    +fieldHTML('pms-f-note','Anything else? (optional)',
+     '<textarea id="pms-f-note" placeholder="Fees, phone, why it should be listed…">'+esc(f.note||'')+'</textarea>');
+  }else{
+   inner=fieldHTML('pms-f-message','Your message',
+     '<textarea id="pms-f-message" placeholder="What do you need help with, or what should we improve?">'+esc(f.message||'')+'</textarea>',errs.message);
+  }
+  foot.innerHTML='<form class="pms-form" id="pms-help-form" novalidate>'
+   +'<p class="pms-step">Step 3 of 4 · '+esc(HELP_TYPES[help.type].label)+'</p>'+inner
+   +'<div class="pms-actions"><button type="button" class="qbtn ghost2" id="pms-help-back">← Back</button>'
+   +'<button type="submit" class="qbtn">Review message →</button></div></form>';
+  var dl=$('pms-schools-list');
+  if(dl)dl.innerHTML=DATA.concat(PRE).map(function(r){
+   return '<option value="'+esc(r.school_name+' — '+r.area)+'">'}).join('');
+  $('pms-help-back').addEventListener('click',function(){saveHelpFields();help.step=2;renderHelp()});
+  $('pms-help-form').addEventListener('submit',function(e){e.preventDefault();saveHelpFields();
+   var er={},ff=help.fields;
+   if(help.type==='correction'){
+    if(!ff.school)er.school='Which school or preschool is this about?';
+    if(!ff.info)er.info='Tell us the correct information.';
+    if(ff.source&&!/^https?:\/\/\S+\.\S+/.test(ff.source))er.source='That link does not look complete — it should start with https://';
+   }else if(help.type==='request'){
+    if(!ff.school)er.school='What is the school called?';
+    if(!ff.area)er.area='Which area is it in?';
+    if(ff.link&&!/^https?:\/\/\S+\.\S+/.test(ff.link))er.link='That link does not look complete — it should start with https://';
+   }else if(!ff.message)er.message='Write your message first.';
+   if(Object.keys(er).length){renderHelp(er);return}
+   help.step=4;help.sent=false;renderHelp()});
+  setTimeout(function(){var el=foot.querySelector('input,textarea');if(el)el.focus()},60);
+ }else{
+  var mailto='mailto:'+encodeURIComponent(PINMYSCHOOL_HELP_EMAIL)
+   +'?subject='+encodeURIComponent(helpSubject())
+   +'&body='+encodeURIComponent(helpBodyText());
+  foot.innerHTML='<p class="pms-step">Step 4 of 4 · Review and send'
+   +(PINMYSCHOOL_HELP_EMAIL?' · To: '+esc(PINMYSCHOOL_HELP_EMAIL)
+     :' · Add the PinMySchool team address as the recipient in your email app')+'</p>'
+   +'<div class="pms-actions">'
+   +'<a class="qbtn" id="pms-mailto" href="'+mailto+'" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Open email app to send</a>'
+   +'<button type="button" class="qbtn ghost2" id="pms-copy">Copy message</button></div>'
+   +'<div class="pms-actions" style="margin-top:9px">'
+   +'<button type="button" class="qbtn ghost2" id="pms-help-back">← Edit</button>'
+   +(help.sent?'<button type="button" class="qbtn ghost2" id="pms-help-again">Start another</button>'
+              +'<button type="button" class="qbtn" id="pms-help-done">Done</button>':'')
+   +'</div><p class="pms-step" id="pms-copy-note" role="status" style="margin:10px 0 0"></p>';
+  $('pms-mailto').addEventListener('click',function(){
+   setTimeout(function(){help.sent=true;renderHelp()},350)});
+  $('pms-copy').addEventListener('click',function(){
+   var text=helpSubject()+'\n\n'+helpBodyText(),note=$('pms-copy-note');
+   function done(){note.textContent='Copied — paste it into any email to send it.'}
+   if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+   else fallback();
+   function fallback(){var ta=document.createElement('textarea');ta.value=text;
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done()}
+    catch(e){note.textContent='Copy did not work here — the message above can be selected and copied manually.'}
+    document.body.removeChild(ta)}});
+  $('pms-help-back').addEventListener('click',function(){help.step=3;help.sent=false;renderHelp()});
+  var again=$('pms-help-again'),doneBtn=$('pms-help-done');
+  if(again)again.addEventListener('click',function(){
+   help={step:2,email:help.email,type:null,fields:{},sent:false};renderHelp()});
+  if(doneBtn)doneBtn.addEventListener('click',closeChat);
+ }
+}
+function saveHelpFields(){
+ var map={school:'pms-f-school',field:'pms-f-field',info:'pms-f-info',source:'pms-f-source',
+  area:'pms-f-area',board:'pms-f-board',link:'pms-f-link',note:'pms-f-note',message:'pms-f-message'};
+ Object.keys(map).forEach(function(k){var el=$(map[k]);if(el)help.fields[k]=el.value.trim()});
+}
+function renderHelp(errs){
+ body.innerHTML=helpTranscript();helpHTML=body.innerHTML;
+ renderHelpFoot(errs);scrollBody();
+}
+
+/* ---------------- Ask rendering ---------------- */
+function renderAskFoot(){
+ foot.innerHTML='<form class="pms-composer" id="pms-ask-form">'
+  +'<textarea id="pms-ask-input" rows="1" placeholder="e.g. CBSE in Bopal under ₹1 lakh" aria-label="Ask in plain English"></textarea>'
+  +'<button type="submit" class="pms-send" aria-label="Send question">'
+  +'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>';
+ var input=$('pms-ask-input');
+ input.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('pms-ask-form').requestSubmit
+   ?$('pms-ask-form').requestSubmit():askQuery(input.value)}});
+ $('pms-ask-form').addEventListener('submit',function(e){e.preventDefault();
+  var v=input.value.trim();if(!v)return;input.value='';askQuery(v)});
+}
+function askQuery(q){
+ q=String(q||'').trim();if(!q)return;
+ if(mode!=='ask')setMode('ask');
+ body.innerHTML+=userMsg(q)+answerHTML(q);
+ askHTML=body.innerHTML;
+ var msgs=body.querySelectorAll('.pms-msg.user'),last=msgs[msgs.length-1];
+ if(last)body.scrollTop+=last.getBoundingClientRect().top-body.getBoundingClientRect().top-14;
+ else scrollBody();
+ var input=$('pms-ask-input');if(input)input.focus();
+}
+function startAsk(){
+ askStarted=true;
+ body.innerHTML=botMsg('<p>Ask me in plain English and I will search for you — no filters to set. '
+  +'Mention a <b>board</b>, an <b>area</b>, a <b>budget</b>, a <b>pedagogy</b> or <b>daycare</b>, in any combination.</p>'
+  +suggBtns(EXAMPLES));
+ askHTML=body.innerHTML;
+}
+
+/* ---------------- panel shell ---------------- */
+function setMode(next){
+ if(mode==='ask'&&askStarted)askHTML=body.innerHTML;
+ if(mode==='help'&&helpStarted)helpHTML=body.innerHTML;
+ mode=next;
+ $('pms-tab-ask').setAttribute('aria-selected',mode==='ask'?'true':'false');
+ $('pms-tab-help').setAttribute('aria-selected',mode==='help'?'true':'false');
+ $('pms-title').textContent=mode==='ask'?'Ask PinMySchool':'Help / Report';
+ $('pms-sub').textContent=mode==='ask'
+  ?'Ask in plain English — search 200 schools and 198 preschools without touching a filter.'
+  :'Correct school info, request a school, or ask for help.';
+ if(mode==='ask'){
+  if(!askStarted)startAsk();else body.innerHTML=askHTML;
+  renderAskFoot();
+  setTimeout(function(){var el=$('pms-ask-input');if(el)el.focus()},60);
+ }else{
+  helpStarted=true;renderHelp();
+ }
+ scrollBody();
+}
+function openChat(next,query){
+ lastFocus=document.activeElement;
+ chat.hidden=false;document.body.style.overflow='hidden';
+ setMode(next==='help'?'help':'ask');
+ if(query)askQuery(query);
+}
+function closeChat(){
+ if(mode==='ask')askHTML=body.innerHTML;else helpHTML=body.innerHTML;
+ chat.hidden=true;document.body.style.overflow='';
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$('pms-tab-ask').addEventListener('click',function(){setMode('ask')});
+$('pms-tab-help').addEventListener('click',function(){setMode('help')});
+$('pms-close').addEventListener('click',closeChat);
+$('pms-scrim').addEventListener('click',closeChat);
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&!chat.hidden)closeChat()});
+Array.prototype.forEach.call(document.querySelectorAll('[data-open-chat]'),function(el){
+ el.addEventListener('click',function(){openChat(el.dataset.openChat)})});
+body.addEventListener('click',function(e){
+ var t=e.target.closest?e.target.closest('[data-result],[data-sugg],[data-goto]'):null;
+ if(!t)return;
+ if(t.dataset.result){var r=resultReg[t.dataset.result];
+  if(r){closeChat();openSchool(r)}}
+ else if(t.dataset.sugg)askQuery(t.dataset.sugg);
+ else if(t.dataset.goto==='help')setMode('help');
+ else if(t.dataset.goto==='board'){closeChat();var b=$('bn-board')||$('tab-board');if(b)b.click()}
+ else if(t.dataset.goto==='quiz'){closeChat();var qb=$('bn-quiz')||$('tab-quiz');if(qb)qb.click()}
+});
+
+/* Plain-English questions typed into the normal search bars open Ask instead
+   of failing as a literal text filter. Simple searches (a name, an area) are
+   left exactly as they were. */
+function looksLikeQuestion(q){
+ var s=norm(q);
+ if(!s||s.split(' ').length<3)return false;
+ if(/which board|best board|neet|jee/.test(s))return true;
+ if(/(under|below|less than|up to|within) ₹? ?[\d]/.test(s))return true;
+ if(/rated above|rating above|above [0-5]\.\d|top rated|best rated/.test(s))return true;
+ if(/unique pedagogy|montessori|reggio|waldorf/.test(s)&&/school|preschool|near|in /.test(s))return true;
+ if(/day ?care/.test(s)&&/preschool|near|in /.test(s))return true;
+ if(/\b(cbse|icse|cisce|gseb|cambridge|ib)\b/.test(s)&&/\b(in|near|under|below)\b/.test(s))return true;
+ if(/^(show|find|list|give me|i want|looking for)\b/.test(s))return true;
+ if(/(schools|preschools) (in|near)\b/.test(s))return true;
+ return false;
+}
+['hubsearch','topsearch','mhomeform','msearchform'].forEach(function(id){
+ var form=$(id);if(!form)return;
+ form.addEventListener('submit',function(e){
+  var input=form.querySelector('input[type="search"]');
+  var q=input?input.value.trim():'';
+  if(!looksLikeQuestion(q))return;
+  e.preventDefault();e.stopPropagation();
+  if(id==='msearchform'){input.value='';var mq=$('mqclear');if(mq)mq.hidden=true;
+   if($('q'))$('q').value='';if($('preq'))$('preq').value='';
+   if(typeof applyFilters==='function')applyFilters();
+   if(typeof renderActiveChips==='function')renderActiveChips()}
+  openChat('ask',q);
+ },true);
+});
+window.PinMySchoolChat={open:openChat,close:closeChat,parse:parseQuery,ask:askQuery,
+ run:function(q){return runCriteria(parseQuery(q))}};
+})();
 }
 /* Bootstrap: load JSON data, then start the app. Works from repo root and dist/. */
 (function(){

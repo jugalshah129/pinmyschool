@@ -34,7 +34,7 @@
 <input type="search" id="mhomeq" placeholder="Search school or area" aria-label="Search school, area or board" autocomplete="off">
 <button type="submit">Search</button>
 </form>
-<div class="quickchips"><span>Popular:</span>
+<div class="quickchips"><span>Popular:</span><button type="button" class="qchip askchip" data-open-chat="ask"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Ask in plain English</button>
 <button type="button" class="qchip" data-quick="Bopal">Bopal</button>
 <button type="button" class="qchip" data-quick-board="cbse">CBSE</button>
 <button type="button" class="qchip" data-quick="Montessori">Montessori</button>
@@ -48,7 +48,7 @@
 <form class="msearch-row" id="msearchform" role="search">
 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
 <input type="search" id="mq" placeholder="Search school, area or board" aria-label="Search school, area or board" autocomplete="off">
-<button type="button" class="mclear" id="mqclear" aria-label="Clear search" hidden>✕</button>
+<button type="button" class="mclear" id="mqclear" aria-label="Clear search" hidden>✕</button><button type="button" class="msearch-ask" data-open-chat="ask" aria-label="Ask in plain English" title="Ask in plain English"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></button>
 </form>
 <div class="mseg" role="tablist" aria-label="Schools, preschools or choose board">
 <button type="button" id="mseg-schools" role="tab" aria-selected="true">Schools</button>
@@ -86,7 +86,7 @@
 <input type="search" id="hubq" placeholder="Search school, area or board" aria-label="Search school, area or board">
 <button type="submit">Search</button>
 </form>
-<div class="quickchips"><span>Popular:</span>
+<div class="quickchips"><span>Popular:</span><button type="button" class="qchip askchip" data-open-chat="ask"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Ask in plain English</button>
 <button type="button" class="qchip" data-quick="Bopal">Bopal</button>
 <button type="button" class="qchip" data-quick-board="cbse">CBSE</button>
 <button type="button" class="qchip" data-quick="Montessori">Montessori</button>
@@ -271,6 +271,25 @@
 <div class="fs-foot"><button type="button" class="qbtn ghost2" id="fs-reset">Reset</button>
 <button type="button" class="qbtn" id="fs-show">Show schools</button></div>
 </div></div>
+<div id="pms-fab" role="group" aria-label="Ask or get help">
+<button type="button" data-open-chat="ask" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>Ask</button>
+<span class="pms-fab-sep" aria-hidden="true"></span>
+<button type="button" data-open-chat="help" aria-haspopup="dialog">Help</button>
+</div>
+<div id="pms-chat" hidden>
+<div class="pms-scrim" id="pms-scrim"></div>
+<section class="pms-panel" role="dialog" aria-modal="true" aria-labelledby="pms-title">
+<div class="pms-head">
+<div class="pms-head-row"><div><h2 id="pms-title">Ask PinMySchool</h2>
+<p class="pms-sub" id="pms-sub">Ask in plain English — search 200 schools and 198 preschools without touching a filter.</p></div>
+<button type="button" class="pms-close" id="pms-close" aria-label="Close chat">✕</button></div>
+<div class="pms-tabs" role="tablist" aria-label="Chat mode">
+<button type="button" id="pms-tab-ask" role="tab" aria-selected="true">Ask</button>
+<button type="button" id="pms-tab-help" role="tab" aria-selected="false">Help / Report</button>
+</div></div>
+<div class="pms-body" id="pms-body" aria-live="polite"></div>
+<div class="pms-foot" id="pms-foot"></div>
+</section></div>
 <nav class="bottomnav" aria-label="PinMySchool">
 <button type="button" id="bn-search" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search</button>
 <button type="button" id="bn-map" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg>Map</button>
