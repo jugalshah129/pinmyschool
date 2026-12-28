@@ -130,7 +130,11 @@
    ]
   },
   "id": "the-riverside-school-cantonment",
-  "slug": "the-riverside-school-cantonment"
+  "slug": "the-riverside-school-cantonment",
+  "instagram_url": "https://www.instagram.com/schoolriverside/",
+  "instagram_handle": "schoolriverside",
+  "instagram_source": "IG profile evidence: profile name exact; business email/address Cantonment Ahmedabad. Profile https://www.instagram.com/schoolriverside/ ; official website https://schoolriverside.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Ahmedabad International School",
@@ -262,7 +266,11 @@
    ]
   },
   "id": "ahmedabad-international-school-bodakdev",
-  "slug": "ahmedabad-international-school-bodakdev"
+  "slug": "ahmedabad-international-school-bodakdev",
+  "instagram_url": "https://www.instagram.com/aischoolindia/",
+  "instagram_handle": "aischoolindia",
+  "instagram_source": "IG profile evidence: bio link aischool.net/admission-form (official domain). Profile https://www.instagram.com/aischoolindia/ ; official website https://www.aischool.net/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Mahatma Gandhi International School",
@@ -394,7 +402,11 @@
    ]
   },
   "id": "mahatma-gandhi-international-school-navrangpura-ellisbridge-mithakali",
-  "slug": "mahatma-gandhi-international-school-navrangpura-ellisbridge-mithakali"
+  "slug": "mahatma-gandhi-international-school-navrangpura-ellisbridge-mithakali",
+  "instagram_url": "https://www.instagram.com/lifeatmgis/",
+  "instagram_handle": "lifeatmgis",
+  "instagram_source": "IG profile evidence: bio 'official handle...Ahmedabad'; link mgis.in. Profile https://www.instagram.com/lifeatmgis/ ; official website https://www.mgis.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Calorx Olive International School",
@@ -533,7 +545,11 @@
    ]
   },
   "id": "calorx-olive-international-school-sola-science-city-bhadaj-ranchhodpura",
-  "slug": "calorx-olive-international-school-sola-science-city-bhadaj-ranchhodpura"
+  "slug": "calorx-olive-international-school-sola-science-city-bhadaj-ranchhodpura",
+  "instagram_url": "https://www.instagram.com/kalorex_group/",
+  "instagram_handle": "kalorex_group",
+  "instagram_source": "IG profile evidence: COIS branch handle linked on cois.edu.in was unavailable on IG; Kalorex is COIS parent group, bio link kalorex.org. Profile https://www.instagram.com/kalorex_group/ ; official website https://cois.edu.in/",
+  "instagram_scope": "parent"
  },
  {
   "school_name": "Adani International School",
@@ -673,7 +689,11 @@
    ]
   },
   "id": "adani-international-school-shantigram-sg-highway",
-  "slug": "adani-international-school-shantigram-sg-highway"
+  "slug": "adani-international-school-shantigram-sg-highway",
+  "instagram_url": "https://www.instagram.com/adaniintschool/",
+  "instagram_handle": "adaniintschool",
+  "instagram_source": "IG profile evidence: name exact; IB & Cambridge bio; posts AARAMBH/ISSO as Adani School. Profile https://www.instagram.com/adaniintschool/ ; official website https://www.adaniinternationalschool.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Geneva Liberal School",
@@ -805,7 +825,11 @@
    ]
   },
   "id": "geneva-liberal-school-s-p-ring-road-listed-as-vastrapur-in-brief-official-addres",
-  "slug": "geneva-liberal-school-s-p-ring-road-listed-as-vastrapur-in-brief-official-addres"
+  "slug": "geneva-liberal-school-s-p-ring-road-listed-as-vastrapur-in-brief-official-addres",
+  "instagram_url": "https://www.instagram.com/genevaliberal_school/",
+  "instagram_handle": "genevaliberal_school",
+  "instagram_source": "IG profile evidence: address S.P. Ring Road opp Apple Township matches official; name exact. Profile https://www.instagram.com/genevaliberal_school/ ; official website https://genevaliberalschool.com/gls-ib",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "JG International School",
@@ -942,7 +966,11 @@
    ]
   },
   "id": "jg-international-school-jg-campus-of-excellence-sola",
-  "slug": "jg-international-school-jg-campus-of-excellence-sola"
+  "slug": "jg-international-school-jg-campus-of-excellence-sola",
+  "instagram_url": "https://www.instagram.com/jg_international_school/",
+  "instagram_handle": "jg_international_school",
+  "instagram_source": "IG profile evidence: bio link jginternationalschool.in; JGIS Ahmedabad. Profile https://www.instagram.com/jg_international_school/ ; official website https://jginternationalschool.in/programmes/igcse/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Global Indian International School Ahmedabad",
@@ -1053,11 +1081,12 @@
    },
    "contact": {
     "website": "https://globalindianschool.org/ahmedabad/",
-    "email": null,
+    "email": "admissions.ahmedabad@globalindianschool.org",
     "phone": "1800 5722 810",
     "alternate_phone": null,
     "address": "Godrej Garden City, Behind Nirma University, Off S.G. Highway, Jagatpur, Ahmedabad, Gujarat 382470",
-    "google_maps_query": "Global Indian International School Ahmedabad Jagatpur"
+    "google_maps_query": "Global Indian International School Ahmedabad Jagatpur",
+    "contact_source": "parent organisation; branch contact not published; source: https://globalschools.com/campus/india/school/curriculum/"
    },
    "tags": [
     "CBSE",
@@ -1081,7 +1110,11 @@
    ]
   },
   "id": "global-indian-international-school-ahmedabad-ahmedabad-godrej-garden-city-jagatp",
-  "slug": "global-indian-international-school-ahmedabad-ahmedabad-godrej-garden-city-jagatp"
+  "slug": "global-indian-international-school-ahmedabad-ahmedabad-godrej-garden-city-jagatp",
+  "instagram_url": "https://www.instagram.com/giis.ahmd/",
+  "instagram_handle": "giis.ahmd",
+  "instagram_source": "IG profile evidence: bio link globalindianschool.org/ahmedabad. Profile https://www.instagram.com/giis.ahmd/ ; official website https://globalindianschool.org/ahmedabad/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Eklavya School",
@@ -1215,7 +1248,11 @@
    ]
   },
   "id": "eklavya-school-sanathal-sanand-ahmedabad",
-  "slug": "eklavya-school-sanathal-sanand-ahmedabad"
+  "slug": "eklavya-school-sanathal-sanand-ahmedabad",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Shreyas Foundation / Shreyas School",
@@ -1349,7 +1386,11 @@
    ]
   },
   "id": "shreyas-foundation-shreyas-school-shreyas-hills-ambawadi",
-  "slug": "shreyas-foundation-shreyas-school-shreyas-hills-ambawadi"
+  "slug": "shreyas-foundation-shreyas-school-shreyas-hills-ambawadi",
+  "instagram_url": "https://www.instagram.com/shreyasfoundationofficial/",
+  "instagram_handle": "shreyasfoundationofficial",
+  "instagram_source": "IG profile evidence: verified; bio link shreyasfoundation.in; foundation (parent) account, no separate school handle found. Profile https://www.instagram.com/shreyasfoundationofficial/ ; official website https://www.shreyasfoundation.in/",
+  "instagram_scope": "parent"
  },
  {
   "all_source_urls": [
@@ -1483,7 +1524,11 @@
    ]
   },
   "id": "redbricks-school-santej-main-campus-class-1-12-early-years-nursery-senior-kg-is",
-  "slug": "redbricks-school-santej-main-campus-class-1-12-early-years-nursery-senior-kg-is"
+  "slug": "redbricks-school-santej-main-campus-class-1-12-early-years-nursery-senior-kg-is",
+  "instagram_url": "https://www.instagram.com/redbricksedufoundation/",
+  "instagram_handle": "redbricksedufoundation",
+  "instagram_source": "IG profile evidence: email counselor.santej@redbrickseducation.org; Ahmedabad Preschool-Class12; foundation covers Santej+Satellite. Profile https://www.instagram.com/redbricksedufoundation/ ; official website https://www.redbrickseducation.org",
+  "instagram_scope": "parent"
  },
  {
   "all_source_urls": [
@@ -1618,7 +1663,11 @@
    ]
   },
   "id": "the-new-tulip-international-school-bopal-campus-sterling-city-not-satellite-some",
-  "slug": "the-new-tulip-international-school-bopal-campus-sterling-city-not-satellite-some"
+  "slug": "the-new-tulip-international-school-bopal-campus-sterling-city-not-satellite-some",
+  "instagram_url": "https://www.instagram.com/thenewtulipinternational/",
+  "instagram_handle": "thenewtulipinternational",
+  "instagram_source": "IG profile evidence: bio link thenewtulipinternationalschool.com. Profile https://www.instagram.com/thenewtulipinternational/ ; official website https://www.thenewtulipinternationalschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -1748,7 +1797,11 @@
    ]
   },
   "id": "delhi-public-school-bopal-bopal-campus",
-  "slug": "delhi-public-school-bopal-bopal-campus"
+  "slug": "delhi-public-school-bopal-bopal-campus",
+  "instagram_url": "https://www.instagram.com/dpsbopalofficial/",
+  "instagram_handle": "dpsbopalofficial",
+  "instagram_source": "IG profile evidence: name exact; posts explicitly Delhi Public School, Bopal. Profile https://www.instagram.com/dpsbopalofficial/ ; official website https://dpsbopal-ahd.edu.in/",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -1879,7 +1932,11 @@
    ]
   },
   "id": "udgam-school-for-children-thaltej-campus",
-  "slug": "udgam-school-for-children-thaltej-campus"
+  "slug": "udgam-school-for-children-thaltej-campus",
+  "instagram_url": "https://www.instagram.com/udgamschool/",
+  "instagram_handle": "udgamschool",
+  "instagram_source": "IG profile evidence: verified; bio link udgamschool.com, email info@udgamschool.com. Profile https://www.instagram.com/udgamschool/ ; official website https://www.udgamschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -2016,7 +2073,11 @@
    ]
   },
   "id": "anand-niketan-school-satellite-campus",
-  "slug": "anand-niketan-school-satellite-campus"
+  "slug": "anand-niketan-school-satellite-campus",
+  "instagram_url": "https://www.instagram.com/anandniketan_satellite/",
+  "instagram_handle": "anandniketan_satellite",
+  "instagram_source": "IG profile evidence: name Satellite Campus; link anandniketansatellite.edu.in. Profile https://www.instagram.com/anandniketan_satellite/ ; official website https://www.anandniketansatellite.edu.in/",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -2154,7 +2215,11 @@
    ]
   },
   "id": "anand-niketan-school-maninagar-campus-badodara-jashodanagar",
-  "slug": "anand-niketan-school-maninagar-campus-badodara-jashodanagar"
+  "slug": "anand-niketan-school-maninagar-campus-badodara-jashodanagar",
+  "instagram_url": "https://www.instagram.com/anandniketanmaninagar/",
+  "instagram_handle": "anandniketanmaninagar",
+  "instagram_source": "IG profile evidence: link anandniketanmaninagar.org; address Badodra/Jashodanagar Maninagar. Profile https://www.instagram.com/anandniketanmaninagar/ ; official website https://anandniketanmaninagar.org/",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -2289,7 +2354,11 @@
    ]
   },
   "id": "zebar-school-for-children-thaltej-single-campus",
-  "slug": "zebar-school-for-children-thaltej-single-campus"
+  "slug": "zebar-school-for-children-thaltej-single-campus",
+  "instagram_url": "https://www.instagram.com/zebarschool/",
+  "instagram_handle": "zebarschool",
+  "instagram_source": "IG profile evidence: verified; bio 'Official Instagram account'; link zebarschool.com. Profile https://www.instagram.com/zebarschool/ ; official website https://www.zebarschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -2422,7 +2491,11 @@
    ]
   },
   "id": "zydus-school-for-excellence-godhavi-cbse-campus-vejalpur-campus-is-icse-and-sepa",
-  "slug": "zydus-school-for-excellence-godhavi-cbse-campus-vejalpur-campus-is-icse-and-sepa"
+  "slug": "zydus-school-for-excellence-godhavi-cbse-campus-vejalpur-campus-is-icse-and-sepa",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "all_source_urls": [
@@ -2518,11 +2591,12 @@
    },
    "contact": {
     "website": "https://www.nirmavidyavihar.co.in/nirmavidyavihar-chharodi/user/innerIndex.jsp?forward=aboutSchool1",
-    "email": null,
+    "email": "contact@nirmauni.ac.in",
     "phone": "+91 2717 242300",
     "alternate_phone": null,
     "address": "Chharodi Campus, Opp. Balaji Temple, S.G. Highway, Chharodi, Ahmedabad, Gujarat 382481",
-    "google_maps_query": "Nirma Vidyavihar Chharodi Ahmedabad"
+    "google_maps_query": "Nirma Vidyavihar Chharodi Ahmedabad",
+    "contact_source": "parent organisation; branch contact not published; source: https://nirmauni.ac.in/"
    },
    "tags": [
     "CBSE",
@@ -2545,7 +2619,11 @@
    ]
   },
   "id": "nirma-vidyavihar-chharodi-campus-bodakdev-campus-is-separate",
-  "slug": "nirma-vidyavihar-chharodi-campus-bodakdev-campus-is-separate"
+  "slug": "nirma-vidyavihar-chharodi-campus-bodakdev-campus-is-separate",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "all_source_urls": [
@@ -2672,7 +2750,11 @@
    ]
   },
   "id": "maharaja-agrasen-vidyalaya-memnagar-single-campus-also-spelled-maharaja-agrasan",
-  "slug": "maharaja-agrasen-vidyalaya-memnagar-single-campus-also-spelled-maharaja-agrasan"
+  "slug": "maharaja-agrasen-vidyalaya-memnagar-single-campus-also-spelled-maharaja-agrasan",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "all_source_urls": [
@@ -2804,7 +2886,11 @@
    ]
   },
   "id": "prakash-higher-secondary-school-bodakdev-campus-cbse-sr-sec-affiliation-430001-v",
-  "slug": "prakash-higher-secondary-school-bodakdev-campus-cbse-sr-sec-affiliation-430001-v"
+  "slug": "prakash-higher-secondary-school-bodakdev-campus-cbse-sr-sec-affiliation-430001-v",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "all_source_urls": [
@@ -2932,7 +3018,11 @@
    ]
   },
   "id": "rachana-school-shahibaug-campus-single-campus-identified",
-  "slug": "rachana-school-shahibaug-campus-single-campus-identified"
+  "slug": "rachana-school-shahibaug-campus-single-campus-identified",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "all_source_urls": [
@@ -3060,7 +3150,11 @@
    ]
   },
   "id": "st-kabir-school-drive-in-road-campus-cbse-affiliation-430125-a-and-b-blocks-sepa",
-  "slug": "st-kabir-school-drive-in-road-campus-cbse-affiliation-430125-a-and-b-blocks-sepa"
+  "slug": "st-kabir-school-drive-in-road-campus-cbse-affiliation-430125-a-and-b-blocks-sepa",
+  "instagram_url": "https://www.instagram.com/saintkabirschool/",
+  "instagram_handle": "saintkabirschool",
+  "instagram_source": "IG profile evidence: bio link stkabir.com (Drive-In official site). Profile https://www.instagram.com/saintkabirschool/ ; official website https://stkabir.com",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -3192,7 +3286,11 @@
    ]
   },
   "id": "som-lalit-school-navrangpura-campus-single-school-campus-college-is-separate",
-  "slug": "som-lalit-school-navrangpura-campus-single-school-campus-college-is-separate"
+  "slug": "som-lalit-school-navrangpura-campus-single-school-campus-college-is-separate",
+  "instagram_url": "https://www.instagram.com/somlalitschool/",
+  "instagram_handle": "somlalitschool",
+  "instagram_source": "IG profile evidence: link somlalitschool.org; name Ahmedabad. Profile https://www.instagram.com/somlalitschool/ ; official website https://somlalitschool.org",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -3333,7 +3431,11 @@
    ]
   },
   "id": "sgvp-international-school-chharodi-campus-sg-highway-boys-only-day-cum-boarding",
-  "slug": "sgvp-international-school-chharodi-campus-sg-highway-boys-only-day-cum-boarding"
+  "slug": "sgvp-international-school-chharodi-campus-sg-highway-boys-only-day-cum-boarding",
+  "instagram_url": "https://www.instagram.com/sgvpis/",
+  "instagram_handle": "sgvpis",
+  "instagram_source": "IG profile evidence: name exact; posts SGVP Ahmedabad, boys/residential. Profile https://www.instagram.com/sgvpis/ ; official website https://www.sgvp.org",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Shanti Asiatic School",
@@ -3460,7 +3562,11 @@
    ]
   },
   "id": "shanti-asiatic-school-shela-bopal",
-  "slug": "shanti-asiatic-school-shela-bopal"
+  "slug": "shanti-asiatic-school-shela-bopal",
+  "instagram_url": "https://www.instagram.com/shanti_asiatic_school/",
+  "instagram_handle": "shanti_asiatic_school",
+  "instagram_source": "IG profile evidence: verified; link shantiasiaticahmedabad.com; Bopal. Profile https://www.instagram.com/shanti_asiatic_school/ ; official website https://www.shantiasiaticahmedabad.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Apollo International School",
@@ -3582,7 +3688,11 @@
    ]
   },
   "id": "apollo-international-school-gota-ais-gota",
-  "slug": "apollo-international-school-gota-ais-gota"
+  "slug": "apollo-international-school-gota-ais-gota",
+  "instagram_url": "https://www.instagram.com/ais_gota/",
+  "instagram_handle": "ais_gota",
+  "instagram_source": "IG profile evidence: name Apollo International School Gota; posts Apollo Juniors Gota. Profile https://www.instagram.com/ais_gota/ ; official website https://aisahmedabad.online/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Vedant International School",
@@ -3720,7 +3830,11 @@
    ]
   },
   "id": "vedant-international-school-isanpur-near-maninagar",
-  "slug": "vedant-international-school-isanpur-near-maninagar"
+  "slug": "vedant-international-school-isanpur-near-maninagar",
+  "instagram_url": "https://www.instagram.com/vedantintschool.maninagar/",
+  "instagram_handle": "vedantintschool.maninagar",
+  "instagram_source": "IG profile evidence: business address Jay Krishna Society, Isanpur matches branch. Profile https://www.instagram.com/vedantintschool.maninagar/ ; official website https://www.vedantinternationalschool.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Ananda Global School",
@@ -3846,7 +3960,11 @@
    ]
   },
   "id": "ananda-global-school-vejalpur-listed-as-thaltej-in-brief-verified-address-is-vej",
-  "slug": "ananda-global-school-vejalpur-listed-as-thaltej-in-brief-verified-address-is-vej"
+  "slug": "ananda-global-school-vejalpur-listed-as-thaltej-in-brief-verified-address-is-vej",
+  "instagram_url": "https://www.instagram.com/ananda_global_school/",
+  "instagram_handle": "ananda_global_school",
+  "instagram_source": "IG profile evidence: link anandaschool.in; Ahmedabad CBSE. Profile https://www.instagram.com/ananda_global_school/ ; official website https://www.anandaschool.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Shivashish World School",
@@ -3983,7 +4101,11 @@
    ]
   },
   "id": "shivashish-world-school-bopal-shiv-ashish-school-shiv-ashish-world-school-sterli",
-  "slug": "shivashish-world-school-bopal-shiv-ashish-school-shiv-ashish-world-school-sterli"
+  "slug": "shivashish-world-school-bopal-shiv-ashish-school-shiv-ashish-world-school-sterli",
+  "instagram_url": "https://www.instagram.com/sws_ahmedabad/",
+  "instagram_handle": "sws_ahmedabad",
+  "instagram_source": "IG profile evidence: name Shivashish World School; Ahmedabad handle. Profile https://www.instagram.com/sws_ahmedabad/ ; official website https://www.shivashish.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Podar International School",
@@ -4126,7 +4248,11 @@
    ]
   },
   "id": "podar-international-school-chandkheda-ahmedabad",
-  "slug": "podar-international-school-chandkheda-ahmedabad"
+  "slug": "podar-international-school-chandkheda-ahmedabad",
+  "instagram_url": "https://www.instagram.com/podar_cbse_ahmedabad/",
+  "instagram_handle": "podar_cbse_ahmedabad",
+  "instagram_source": "IG profile evidence: Podar-Ahmedabad_Official; posts Podar International School Ahmedabad CBSE (Chandkheda campus; Vastral has separate handle). Profile https://www.instagram.com/podar_cbse_ahmedabad/ ; official website https://www.podareducation.org/school/ahmedabad",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "DAV International School",
@@ -4257,7 +4383,11 @@
    ]
   },
   "id": "dav-international-school-ahmedabad-makarba",
-  "slug": "dav-international-school-ahmedabad-makarba"
+  "slug": "dav-international-school-ahmedabad-makarba",
+  "instagram_url": "https://www.instagram.com/dav_ahmedabad/",
+  "instagram_handle": "dav_ahmedabad",
+  "instagram_source": "IG profile evidence: address DAV International School Makarba, Prahladnagar. Profile https://www.instagram.com/dav_ahmedabad/ ; official website https://davahmedabad.net/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Kalorex Future School",
@@ -4391,7 +4521,11 @@
    ]
   },
   "id": "kalorex-future-school-ghatlodia",
-  "slug": "kalorex-future-school-ghatlodia"
+  "slug": "kalorex-future-school-ghatlodia",
+  "instagram_url": "https://www.instagram.com/kalorexfutureschoolghatlodia/",
+  "instagram_handle": "kalorexfutureschoolghatlodia",
+  "instagram_source": "IG profile evidence: name exact Ghatlodia; active school posts. Profile https://www.instagram.com/kalorexfutureschoolghatlodia/ ; official website https://kfsghatlodia.edu.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Mount Carmel High School",
@@ -4518,7 +4652,11 @@
    ]
   },
   "id": "mount-carmel-high-school-ashram-road-navrangpura-girls-only",
-  "slug": "mount-carmel-high-school-ashram-road-navrangpura-girls-only"
+  "slug": "mount-carmel-high-school-ashram-road-navrangpura-girls-only",
+  "instagram_url": "https://www.instagram.com/mount_carmelahmedabad/",
+  "instagram_handle": "mount_carmelahmedabad",
+  "instagram_source": "IG profile evidence: link mountcarmelahmedabad.com. Profile https://www.instagram.com/mount_carmelahmedabad/ ; official website https://mountcarmelahmedabad.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "St. Xavier's High School, Loyola Hall",
@@ -4641,7 +4779,11 @@
    ]
   },
   "id": "st-xavier-s-high-school-loyola-hall-loyola-hall-memnagar-naranpura",
-  "slug": "st-xavier-s-high-school-loyola-hall-loyola-hall-memnagar-naranpura"
+  "slug": "st-xavier-s-high-school-loyola-hall-loyola-hall-memnagar-naranpura",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Kendriya Vidyalaya SAC",
@@ -4768,7 +4910,11 @@
    ]
   },
   "id": "kendriya-vidyalaya-sac-sac-vastrapur-kv-code-1001",
-  "slug": "kendriya-vidyalaya-sac-sac-vastrapur-kv-code-1001"
+  "slug": "kendriya-vidyalaya-sac-sac-vastrapur-kv-code-1001",
+  "instagram_url": "https://www.instagram.com/kvsacvastrapur2/",
+  "instagram_handle": "kvsacvastrapur2",
+  "instagram_source": "IG profile evidence: name Kendriya Vidyalaya SAC, handle Vastrapur; small account, school sports posts. Profile https://www.instagram.com/kvsacvastrapur2/ ; official website https://sacahmedabad.kvs.ac.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Army Public School",
@@ -4893,7 +5039,11 @@
    ]
   },
   "id": "army-public-school-ahmedabad-cantonment-shahibaug",
-  "slug": "army-public-school-ahmedabad-cantonment-shahibaug"
+  "slug": "army-public-school-ahmedabad-cantonment-shahibaug",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Delhi Public School East Ahmedabad",
@@ -4995,11 +5145,12 @@
    },
    "contact": {
     "website": "https://kfseast.edu.in/",
-    "email": null,
+    "email": "admin@kalorex.org",
     "phone": "+91 9953073080",
     "alternate_phone": "9099128000 (secondary listing)",
     "address": "Maninagar-Mehmedabad Road, Hirapur Cross Roads, Hirapur, Ahmedabad 382435, Gujarat",
-    "google_maps_query": "Kalorex Future School East Hirapur Ahmedabad"
+    "google_maps_query": "Kalorex Future School East Hirapur Ahmedabad",
+    "contact_source": "parent organisation (Kalorex Group); branch contact not published; source: https://kalorex.org/"
    },
    "tags": [
     "GSEB",
@@ -5022,7 +5173,11 @@
    ]
   },
   "id": "delhi-public-school-east-ahmedabad-hirapur-now-operating-as-kalorex-future-schoo",
-  "slug": "delhi-public-school-east-ahmedabad-hirapur-now-operating-as-kalorex-future-schoo"
+  "slug": "delhi-public-school-east-ahmedabad-hirapur-now-operating-as-kalorex-future-schoo",
+  "instagram_url": "https://www.instagram.com/kfs_east_ahmedabad/",
+  "instagram_handle": "kfs_east_ahmedabad",
+  "instagram_source": "IG profile evidence: bio 'KFS East Ahmedabad Official (formerly DPS East)' Hirapur; link kfseast.edu.in. Profile https://www.instagram.com/kfs_east_ahmedabad/ ; official website https://kfseast.edu.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Vidyanagar High School",
@@ -5154,7 +5309,11 @@
    ]
   },
   "id": "vidyanagar-high-school-shree-vidyanagar-school-shree-vidyanagar-english-medium-s",
-  "slug": "vidyanagar-high-school-shree-vidyanagar-school-shree-vidyanagar-english-medium-s"
+  "slug": "vidyanagar-high-school-shree-vidyanagar-school-shree-vidyanagar-english-medium-s",
+  "instagram_url": "https://www.instagram.com/shreevidyanagarschool/",
+  "instagram_handle": "shreevidyanagarschool",
+  "instagram_source": "IG profile evidence: link shreevidyanagarschool.org; address Usmanpura Ashram Road. Profile https://www.instagram.com/shreevidyanagarschool/ ; official website https://www.shreevidyanagarschool.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "St. Mary High School",
@@ -5190,7 +5349,7 @@
   "parent_review_positive_paraphrase": "Places rating 4.52/75 suggests generally positive satisfaction; review text themes not retrieved.",
   "parent_review_concern_paraphrase": "No concern themes retrieved; places record flags the listing permanently closed, which conflicts with award coverage and must be checked - may be a stale/wrong listing rather than school closure.",
   "parent_review_source_url": "https://www.instagram.com/explore/locations/188777391164633",
-  "official_website": null,
+  "official_website": "https://directory.mosc.in/dioceses/",
   "all_source_urls": [
    "https://www.icbse.com/schools/st-marys-higher-secondary-school-24071202048-p3dky2",
    "https://timesofindia.indiatimes.com/city/ahmedabad/six-schools-from-ahmedabad-district-among-74-selected-as-gujarats-best/amp_articleshow/127646810.cms",
@@ -5248,12 +5407,13 @@
     "status_note": "nursery_available=true rests on a pre-primary section in government-derived records plus aggregator Nursery listings; confirm current Nursery intake, age cut-off and admission dates directly with the school. Alternate email info@stmaryschoolnaroda.com appears on an aggregator mirror and is unverified."
    },
    "contact": {
-    "website": null,
+    "website": "https://directory.mosc.in/dioceses/",
     "email": "stmaryschool418@gmail.com",
     "phone": "+91 79 22811354",
     "alternate_phone": "info@stmaryschoolnaroda.com (unverified aggregator listing)",
     "address": "Near Adishwarnagar, Naroda-Nikol Road, Ahmedabad 382330, Gujarat",
-    "google_maps_query": "St Mary's Higher Secondary School Naroda Nikol Road Ahmedabad"
+    "google_maps_query": "St Mary's Higher Secondary School Naroda Nikol Road Ahmedabad",
+    "contact_source": "parent organisation; branch contact not published; source: https://directory.mosc.in/dioceses/"
    },
    "tags": [
     "GSEB",
@@ -5276,7 +5436,11 @@
    ]
   },
   "id": "st-mary-high-school-st-mary-s-higher-secondary-school-naroda-nikol-road-rakhial",
-  "slug": "st-mary-high-school-st-mary-s-higher-secondary-school-naroda-nikol-road-rakhial"
+  "slug": "st-mary-high-school-st-mary-s-higher-secondary-school-naroda-nikol-road-rakhial",
+  "instagram_url": "https://www.instagram.com/stmaryschoolnaroda/",
+  "instagram_handle": "stmaryschoolnaroda",
+  "instagram_source": "IG profile evidence: posts St Mary's School, Naroda, Ahmedabad. Profile https://www.instagram.com/stmaryschoolnaroda/ ; official website https://directory.mosc.in/dioceses/",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -5403,7 +5567,11 @@
    ]
   },
   "id": "shining-spiral-a-waldorf-inspired-school-vejalpur-bakeri-city",
-  "slug": "shining-spiral-a-waldorf-inspired-school-vejalpur-bakeri-city"
+  "slug": "shining-spiral-a-waldorf-inspired-school-vejalpur-bakeri-city",
+  "instagram_url": "https://www.instagram.com/shiningspiral/",
+  "instagram_handle": "shiningspiral",
+  "instagram_source": "IG profile evidence: link shiningspiral.org; Gujarat Waldorf microschool. Profile https://www.instagram.com/shiningspiral/ ; official website https://shiningspiral.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Amrita Vidyalayam",
@@ -5527,7 +5695,11 @@
    ]
   },
   "id": "amrita-vidyalayam-ghatlodia",
-  "slug": "amrita-vidyalayam-ghatlodia"
+  "slug": "amrita-vidyalayam-ghatlodia",
+  "instagram_url": "https://www.instagram.com/avahmedabad/",
+  "instagram_handle": "avahmedabad",
+  "instagram_source": "IG profile evidence: name Amrita Vidyalayam Ahmedabad; link amritavidyalayam.co.in; Ghatlodia address. Profile https://www.instagram.com/avahmedabad/ ; official website https://amritavidyalayam.co.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Apple Global School",
@@ -5646,7 +5818,11 @@
    ]
   },
   "id": "apple-global-school-telav-sanand",
-  "slug": "apple-global-school-telav-sanand"
+  "slug": "apple-global-school-telav-sanand",
+  "instagram_url": "https://www.instagram.com/appleglobalschool/",
+  "instagram_handle": "appleglobalschool",
+  "instagram_source": "IG profile evidence: name exact; CBSE & IGCSE green school bio matches Telav school. Profile https://www.instagram.com/appleglobalschool/ ; official website https://appleglobal.in",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "DV Montessori School",
@@ -5775,7 +5951,11 @@
    ]
   },
   "id": "dv-montessori-school-chandkheda",
-  "slug": "dv-montessori-school-chandkheda"
+  "slug": "dv-montessori-school-chandkheda",
+  "instagram_url": "https://www.instagram.com/dv_montessori_school/",
+  "instagram_handle": "dv_montessori_school",
+  "instagram_source": "IG profile evidence: bio Chandkheda + Palanpur campuses; link dvms.co.in — multi-campus account. Profile https://www.instagram.com/dv_montessori_school/ ; official website https://www.dvms.co.in/",
+  "instagram_scope": "parent"
  },
  {
   "school_name": "GEMS Genesis International School (GGIS)",
@@ -5896,7 +6076,11 @@
    ]
   },
   "id": "gems-genesis-international-school-ggis-khodiyar-vaishnodevi-circle",
-  "slug": "gems-genesis-international-school-ggis-khodiyar-vaishnodevi-circle"
+  "slug": "gems-genesis-international-school-ggis-khodiyar-vaishnodevi-circle",
+  "instagram_url": "https://www.instagram.com/theggis_ahd/",
+  "instagram_handle": "theggis_ahd",
+  "instagram_source": "IG profile evidence: verified GGIS; Cambridge Nursery-12; Ahmedabad handle. Profile https://www.instagram.com/theggis_ahd/ ; official website https://www.theggis.com",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "New LDR International School",
@@ -6025,7 +6209,11 @@
    ]
   },
   "id": "new-ldr-international-school-south-bopal-ghuma",
-  "slug": "new-ldr-international-school-south-bopal-ghuma"
+  "slug": "new-ldr-international-school-south-bopal-ghuma",
+  "instagram_url": "https://www.instagram.com/ldrinternationalschool/",
+  "instagram_handle": "ldrinternationalschool",
+  "instagram_source": "IG profile evidence: posts explicitly New LDR International School; link ldrschool.org. Profile https://www.instagram.com/ldrinternationalschool/ ; official website https://newldrschool.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Shree Swaminarayan Gurukul International School",
@@ -6141,7 +6329,11 @@
    ]
   },
   "id": "shree-swaminarayan-gurukul-international-school-nikol-distinct-from-shantigram",
-  "slug": "shree-swaminarayan-gurukul-international-school-nikol-distinct-from-shantigram"
+  "slug": "shree-swaminarayan-gurukul-international-school-nikol-distinct-from-shantigram",
+  "instagram_url": "https://www.instagram.com/gurukul_ahmedabad/",
+  "instagram_handle": "gurukul_ahmedabad",
+  "instagram_source": "IG profile evidence: name Nikol; link gurukul.org/ahmedabad. Profile https://www.instagram.com/gurukul_ahmedabad/ ; official website https://gurukul.org/ahmedabad/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Shree Swaminarayan Gurukul International School",
@@ -6251,11 +6443,12 @@
    },
    "contact": {
     "website": "https://cbse.shantigramgurukul.org",
-    "email": null,
+    "email": "ahmedabad@sgrs.org",
     "phone": "+91 75758 04423",
     "alternate_phone": "+91 75758 04477 (campus office)",
     "address": "Shree Swaminarayan Gurukul, Shantigram, S.G. Highway, Nr. Narmada Canal, Ahmedabad, Gujarat 382423",
-    "google_maps_query": "Shree Swaminarayan Gurukul Shantigram Ahmedabad"
+    "google_maps_query": "Shree Swaminarayan Gurukul Shantigram Ahmedabad",
+    "contact_source": "parent organisation; branch contact not published; source: https://shantigramgurukul.org/about"
    },
    "tags": [
     "CBSE",
@@ -6279,7 +6472,11 @@
    ]
   },
   "id": "shree-swaminarayan-gurukul-international-school-shantigram-cbse",
-  "slug": "shree-swaminarayan-gurukul-international-school-shantigram-cbse"
+  "slug": "shree-swaminarayan-gurukul-international-school-shantigram-cbse",
+  "instagram_url": "https://www.instagram.com/sgis__shantigram/",
+  "instagram_handle": "sgis__shantigram",
+  "instagram_source": "IG profile evidence: bio Adani Shantigram Ahmedabad; link shantigramgurukul.org. Profile https://www.instagram.com/sgis__shantigram/ ; official website https://cbse.shantigramgurukul.org",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -6401,7 +6598,11 @@
    ]
   },
   "id": "sri-sri-ravishankar-vidya-mandir-ssrvm-godhavi-bopal-manipur-road-sanand-taluka",
-  "slug": "sri-sri-ravishankar-vidya-mandir-ssrvm-godhavi-bopal-manipur-road-sanand-taluka"
+  "slug": "sri-sri-ravishankar-vidya-mandir-ssrvm-godhavi-bopal-manipur-road-sanand-taluka",
+  "instagram_url": "https://www.instagram.com/ssrvm_godhavi/",
+  "instagram_handle": "ssrvm_godhavi",
+  "instagram_source": "IG profile evidence: name SSRVM Godhavi; Art of Living initiative bio. Profile https://www.instagram.com/ssrvm_godhavi/ ; official website https://godhavi.ssrvm.org/",
+  "instagram_scope": "branch"
  },
  {
   "all_source_urls": [
@@ -6523,7 +6724,11 @@
    ]
   },
   "id": "sri-sri-ravishankar-vidya-mandir-ssrvm-satellite",
-  "slug": "sri-sri-ravishankar-vidya-mandir-ssrvm-satellite"
+  "slug": "sri-sri-ravishankar-vidya-mandir-ssrvm-satellite",
+  "instagram_url": "https://www.instagram.com/ssrvm_satellite/",
+  "instagram_handle": "ssrvm_satellite",
+  "instagram_source": "IG profile evidence: name SSRVM Satellite; link satellite.ssrvm.org. Profile https://www.instagram.com/ssrvm_satellite/ ; official website https://satellite.ssrvm.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Swarrnim International School",
@@ -6647,7 +6852,11 @@
    ]
   },
   "id": "swarrnim-international-school-uvarsad-cross-road-adalaj-sg-highway",
-  "slug": "swarrnim-international-school-uvarsad-cross-road-adalaj-sg-highway"
+  "slug": "swarrnim-international-school-uvarsad-cross-road-adalaj-sg-highway",
+  "instagram_url": "https://www.instagram.com/swarrnim_international_school/",
+  "instagram_handle": "swarrnim_international_school",
+  "instagram_source": "IG profile evidence: bio Adalaj Gandhinagar; link swarrnimschool.edu.in. Profile https://www.instagram.com/swarrnim_international_school/ ; official website https://www.swarrnimschool.edu.in",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Unitedworld International School (UIS)",
@@ -6771,7 +6980,11 @@
    ]
   },
   "id": "unitedworld-international-school-uis-adalaj-koba-adalaj-road",
-  "slug": "unitedworld-international-school-uis-adalaj-koba-adalaj-road"
+  "slug": "unitedworld-international-school-uis-adalaj-koba-adalaj-road",
+  "instagram_url": "https://www.instagram.com/uisedu.in/",
+  "instagram_handle": "uisedu.in",
+  "instagram_source": "IG profile evidence: link uisedu.in; name exact. Profile https://www.instagram.com/uisedu.in/ ; official website https://uisedu.in",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "A-One School",
@@ -6928,7 +7141,11 @@
    ]
   },
   "id": "a-one-school-satellite",
-  "slug": "a-one-school-satellite"
+  "slug": "a-one-school-satellite",
+  "instagram_url": "https://www.instagram.com/aoneschool_satellite/",
+  "instagram_handle": "aoneschool_satellite",
+  "instagram_source": "IG profile evidence: name A-One Satellite GSEB Ahmedabad; posts Satellite. Profile https://www.instagram.com/aoneschool_satellite/ ; official website https://a-oneschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Asia English School",
@@ -7086,7 +7303,11 @@
    ]
   },
   "id": "asia-english-school-drive-in-road-thaltej",
-  "slug": "asia-english-school-drive-in-road-thaltej"
+  "slug": "asia-english-school-drive-in-road-thaltej",
+  "instagram_url": "https://www.instagram.com/asiaenglishschool/",
+  "instagram_handle": "asiaenglishschool",
+  "instagram_source": "IG profile evidence: bio Drive-In Road Ahmedabad; link asiaenglishschool.org. Profile https://www.instagram.com/asiaenglishschool/ ; official website https://asiaenglishschool.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Best High School (Best Higher Secondary School)",
@@ -7237,7 +7458,11 @@
    ]
   },
   "id": "best-high-school-best-higher-secondary-school-maninagar",
-  "slug": "best-high-school-best-higher-secondary-school-maninagar"
+  "slug": "best-high-school-best-higher-secondary-school-maninagar",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Diwan Ballubhai School (Divan-Ballubhai)",
@@ -7392,7 +7617,11 @@
    ]
   },
   "id": "diwan-ballubhai-school-divan-ballubhai-paldi-primary-english-and-gujarati-medium",
-  "slug": "diwan-ballubhai-school-divan-ballubhai-paldi-primary-english-and-gujarati-medium"
+  "slug": "diwan-ballubhai-school-divan-ballubhai-paldi-primary-english-and-gujarati-medium",
+  "instagram_url": "https://www.instagram.com/divanballubhai.paldi/",
+  "instagram_handle": "divanballubhai.paldi",
+  "instagram_source": "IG profile evidence: name DivanBallubhai Paldi; foundation-day school posts. Profile https://www.instagram.com/divanballubhai.paldi/ ; official website https://divanballubhai.edu.in/paldi/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Sheth C.N. Vidyalaya / Sheth C N Vidyavihar (Class 1 via Shishuvihar-Vishist Varg into Sheth C N English Medium School)",
@@ -7554,7 +7783,11 @@
    ]
   },
   "id": "sheth-c-n-vidyalaya-sheth-c-n-vidyavihar-class-1-via-shishuvihar-vishist-varg-in",
-  "slug": "sheth-c-n-vidyalaya-sheth-c-n-vidyavihar-class-1-via-shishuvihar-vishist-varg-in"
+  "slug": "sheth-c-n-vidyalaya-sheth-c-n-vidyavihar-class-1-via-shishuvihar-vishist-varg-in",
+  "instagram_url": "https://www.instagram.com/shethcnvidyavihar/",
+  "instagram_handle": "shethcnvidyavihar",
+  "instagram_source": "IG profile evidence: bio 'Official Instagram of Sheth C N Vidyavihar' Ahmedabad — parent vidyavihar account. Profile https://www.instagram.com/shethcnvidyavihar/ ; official website https://cnvidyavihar.edu.in/",
+  "instagram_scope": "parent"
  },
  {
   "school_name": "Ankur School",
@@ -7708,7 +7941,11 @@
    ]
   },
   "id": "ankur-school-paldi-fatehpura",
-  "slug": "ankur-school-paldi-fatehpura"
+  "slug": "ankur-school-paldi-fatehpura",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Kenalily School for Children (formerly EuroSchool Ahmedabad)",
@@ -7876,7 +8113,11 @@
    ]
   },
   "id": "kenalily-school-for-children-formerly-euroschool-ahmedabad-hebatpur-thaltej-scie",
-  "slug": "kenalily-school-for-children-formerly-euroschool-ahmedabad-hebatpur-thaltej-scie"
+  "slug": "kenalily-school-for-children-formerly-euroschool-ahmedabad-hebatpur-thaltej-scie",
+  "instagram_url": "https://www.instagram.com/kenalilyschoolforchildren/",
+  "instagram_handle": "kenalilyschoolforchildren",
+  "instagram_source": "IG profile evidence: link kenalilyschool.com/admission. Profile https://www.instagram.com/kenalilyschoolforchildren/ ; official website https://kenalilyschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Delhi Public School Gandhinagar",
@@ -8045,7 +8286,11 @@
    ]
   },
   "id": "delhi-public-school-gandhinagar-ambapur-koba-adalaj-gandhinagar-honestly-labelle",
-  "slug": "delhi-public-school-gandhinagar-ambapur-koba-adalaj-gandhinagar-honestly-labelle"
+  "slug": "delhi-public-school-gandhinagar-ambapur-koba-adalaj-gandhinagar-honestly-labelle",
+  "instagram_url": "https://www.instagram.com/dpsgandhinagar_/",
+  "instagram_handle": "dpsgandhinagar_",
+  "instagram_source": "IG profile evidence: verified; link dps-gandhinagar.com. Profile https://www.instagram.com/dpsgandhinagar_/ ; official website https://www.dps-gandhinagar.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Divine Child International School",
@@ -8212,7 +8457,11 @@
    ]
   },
   "id": "divine-child-international-school-adalaj-gandhinagar-district-ahmedabad-gandhina",
-  "slug": "divine-child-international-school-adalaj-gandhinagar-district-ahmedabad-gandhina"
+  "slug": "divine-child-international-school-adalaj-gandhinagar-district-ahmedabad-gandhina",
+  "instagram_url": "https://www.instagram.com/dcis_adalaj/",
+  "instagram_handle": "dcis_adalaj",
+  "instagram_source": "IG profile evidence: bio Adalaj address; link dcis.edu.in. Profile https://www.instagram.com/dcis_adalaj/ ; official website https://dcis.edu.in/ahmedabad/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Divya Jyot School",
@@ -8375,7 +8624,11 @@
    ]
   },
   "id": "divya-jyot-school-shilaj-campus-s-p-ring-road",
-  "slug": "divya-jyot-school-shilaj-campus-s-p-ring-road"
+  "slug": "divya-jyot-school-shilaj-campus-s-p-ring-road",
+  "instagram_url": "https://www.instagram.com/divyajyotschools/",
+  "instagram_handle": "divyajyotschools",
+  "instagram_source": "IG profile evidence: bio Shilaj + Tragad campuses — multi-campus account; link divyajyot.edu.in. Profile https://www.instagram.com/divyajyotschools/ ; official website https://www.divyajyot.edu.in/shilaj/",
+  "instagram_scope": "parent"
  },
  {
   "school_name": "Satyameva Jayate International School",
@@ -8547,7 +8800,11 @@
    ]
   },
   "id": "satyameva-jayate-international-school-sterling-city-bopal",
-  "slug": "satyameva-jayate-international-school-sterling-city-bopal"
+  "slug": "satyameva-jayate-international-school-sterling-city-bopal",
+  "instagram_url": "https://www.instagram.com/sjisbopal/",
+  "instagram_handle": "sjisbopal",
+  "instagram_source": "IG profile evidence: address Sterling City Bopal; link satyamevajayate.co.in. Profile https://www.instagram.com/sjisbopal/ ; official website https://www.satyamevajayate.co.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Cosmos Castle International School",
@@ -8713,7 +8970,11 @@
    ]
   },
   "id": "cosmos-castle-international-school-green-campus-godhavi-separate-from-sg-road-ma",
-  "slug": "cosmos-castle-international-school-green-campus-godhavi-separate-from-sg-road-ma"
+  "slug": "cosmos-castle-international-school-green-campus-godhavi-separate-from-sg-road-ma",
+  "instagram_url": "https://www.instagram.com/ccis_greencampus/",
+  "instagram_handle": "ccis_greencampus",
+  "instagram_source": "IG profile evidence: name Green Campus; bio Bopal Godhavi; link ccis.edu.in. Profile https://www.instagram.com/ccis_greencampus/ ; official website https://ccis.edu.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Zydus School for Excellence",
@@ -8883,7 +9144,11 @@
    ]
   },
   "id": "zydus-school-for-excellence-vejalpur-icse-campus-distinct-from-godhavi-cbse-camp",
-  "slug": "zydus-school-for-excellence-vejalpur-icse-campus-distinct-from-godhavi-cbse-camp"
+  "slug": "zydus-school-for-excellence-vejalpur-icse-campus-distinct-from-godhavi-cbse-camp",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Anand Niketan School",
@@ -9051,7 +9316,11 @@
    ]
   },
   "id": "anand-niketan-school-shilaj-campus-first-anand-niketan-branch-distinct-from-sate",
-  "slug": "anand-niketan-school-shilaj-campus-first-anand-niketan-branch-distinct-from-sate"
+  "slug": "anand-niketan-school-shilaj-campus-first-anand-niketan-branch-distinct-from-sate",
+  "instagram_url": "https://www.instagram.com/anandniketan_shilaj/",
+  "instagram_handle": "anandniketan_shilaj",
+  "instagram_source": "IG profile evidence: name Shilaj Campus; link anandniketanshilaj.org. Profile https://www.instagram.com/anandniketan_shilaj/ ; official website https://www.anandniketanshilaj.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Lalji Mehrotra Lions School (LML School)",
@@ -9229,7 +9498,11 @@
    ]
   },
   "id": "lalji-mehrotra-lions-school-lml-school-ognaj-single-campus",
-  "slug": "lalji-mehrotra-lions-school-lml-school-ognaj-single-campus"
+  "slug": "lalji-mehrotra-lions-school-lml-school-ognaj-single-campus",
+  "instagram_url": "https://www.instagram.com/lml_school/",
+  "instagram_handle": "lml_school",
+  "instagram_source": "IG profile evidence: official site lmlschool.com footer links instagram.com/lml_school. Profile https://www.instagram.com/lml_school/ ; official website https://www.lmlschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Nirma Vidyavihar",
@@ -9363,11 +9636,12 @@
    },
    "contact": {
     "website": "https://www.nirmavidyavihar.co.in/nirmavidyavihar-bodakdev/user/innerIndex.jsp?forward=aboutSchool",
-    "email": null,
+    "email": "contact@nirmauni.ac.in",
     "phone": "+91 79 2685 8901 (places listing, not confirmed on official site)",
     "alternate_phone": null,
     "address": "Plot No. 390, Beside Galaxy Tower, Bodakdev, Ahmedabad, Gujarat 380054",
-    "google_maps_query": "Nirma Vidyavihar Bodakdev Ahmedabad"
+    "google_maps_query": "Nirma Vidyavihar Bodakdev Ahmedabad",
+    "contact_source": "parent organisation; branch contact not published; source: https://nirmauni.ac.in/"
    },
    "tags": [
     "CBSE",
@@ -9388,7 +9662,11 @@
    ]
   },
   "id": "nirma-vidyavihar-bodakdev-campus-distinct-from-chharodi-campus-already-included",
-  "slug": "nirma-vidyavihar-bodakdev-campus-distinct-from-chharodi-campus-already-included"
+  "slug": "nirma-vidyavihar-bodakdev-campus-distinct-from-chharodi-campus-already-included",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "The H.B. Kapadia New High School",
@@ -9553,7 +9831,11 @@
    ]
   },
   "id": "the-h-b-kapadia-new-high-school-memnagar-campus-cbse-english-medium-group-also-h",
-  "slug": "the-h-b-kapadia-new-high-school-memnagar-campus-cbse-english-medium-group-also-h"
+  "slug": "the-h-b-kapadia-new-high-school-memnagar-campus-cbse-english-medium-group-also-h",
+  "instagram_url": "https://www.instagram.com/hbk_school/",
+  "instagram_handle": "hbk_school",
+  "instagram_source": "IG profile evidence: link hbkapadiaschool.com; address Shahibaug/Memnagar/Prernatirth — covers all campuses incl Memnagar. Profile https://www.instagram.com/hbk_school/ ; official website https://hbkapadiaschool.com",
+  "instagram_scope": "parent"
  },
  {
   "school_name": "Anand Niketan School",
@@ -9717,7 +9999,11 @@
    ]
   },
   "id": "anand-niketan-school-bhadaj-campus-distinct-from-satellite-maninagar-shilaj",
-  "slug": "anand-niketan-school-bhadaj-campus-distinct-from-satellite-maninagar-shilaj"
+  "slug": "anand-niketan-school-bhadaj-campus-distinct-from-satellite-maninagar-shilaj",
+  "instagram_url": "https://www.instagram.com/anandniketanbhadajcampus/",
+  "instagram_handle": "anandniketanbhadajcampus",
+  "instagram_source": "IG profile evidence: name Bhadaj Campus; link bhadajcampusanandniketan.org. Profile https://www.instagram.com/anandniketanbhadajcampus/ ; official website https://bhadajcampusanandniketan.org/",
+  "instagram_scope": "branch"
  },
  {
   "google_rating": null,
@@ -9877,7 +10163,11 @@
    ]
   },
   "id": "idp-school-south-bopal-campus-udgamverse-distinct-from-idp-motera",
-  "slug": "idp-school-south-bopal-campus-udgamverse-distinct-from-idp-motera"
+  "slug": "idp-school-south-bopal-campus-udgamverse-distinct-from-idp-motera",
+  "instagram_url": "https://www.instagram.com/idpschool_/",
+  "instagram_handle": "idpschool_",
+  "instagram_source": "IG profile evidence: verified; bio South Bopal; link idpschool.com. Profile https://www.instagram.com/idpschool_/ ; official website https://idpschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Podar International School",
@@ -10050,7 +10340,11 @@
    ]
   },
   "id": "podar-international-school-vastral-distinct-from-podar-chandkheda-already-includ",
-  "slug": "podar-international-school-vastral-distinct-from-podar-chandkheda-already-includ"
+  "slug": "podar-international-school-vastral-distinct-from-podar-chandkheda-already-includ",
+  "instagram_url": "https://www.instagram.com/pis_cbse_vastral/",
+  "instagram_handle": "pis_cbse_vastral",
+  "instagram_source": "IG profile evidence: name Podar International School Vastral; link podareducation.org. Profile https://www.instagram.com/pis_cbse_vastral/ ; official website https://www.podareducation.org/school/vastral/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Doon Blossom Academy",
@@ -10218,7 +10512,11 @@
    ]
   },
   "id": "doon-blossom-academy-chandkheda-new-cg-road-single-campus",
-  "slug": "doon-blossom-academy-chandkheda-new-cg-road-single-campus"
+  "slug": "doon-blossom-academy-chandkheda-new-cg-road-single-campus",
+  "instagram_url": "https://www.instagram.com/doonblossommacademy/",
+  "instagram_handle": "doonblossommacademy",
+  "instagram_source": "IG profile evidence: link doonblossomacademy.com; Ahmedabad. Profile https://www.instagram.com/doonblossommacademy/ ; official website https://doonblossomacademy.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Ahmedabad Public School International",
@@ -10380,7 +10678,11 @@
    ]
   },
   "id": "ahmedabad-public-school-international-bhat-indira-bridge-gandhinagar-road-gandhi",
-  "slug": "ahmedabad-public-school-international-bhat-indira-bridge-gandhinagar-road-gandhi"
+  "slug": "ahmedabad-public-school-international-bhat-indira-bridge-gandhinagar-road-gandhi",
+  "instagram_url": "https://www.instagram.com/aps.international/",
+  "instagram_handle": "aps.international",
+  "instagram_source": "IG profile evidence: name Ahmedabad Public School; posts APS Ahmedabad/Annual Innovista. Profile https://www.instagram.com/aps.international/ ; official website https://www.apsinternational.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Firdaus Amrut Centre School",
@@ -10548,7 +10850,11 @@
    ]
   },
   "id": "firdaus-amrut-centre-school-shahibaug-cantonment-cbse-vertical-amrut-school-gseb",
-  "slug": "firdaus-amrut-centre-school-shahibaug-cantonment-cbse-vertical-amrut-school-gseb"
+  "slug": "firdaus-amrut-centre-school-shahibaug-cantonment-cbse-vertical-amrut-school-gseb",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "St. Kabir School",
@@ -10707,7 +11013,11 @@
    ]
   },
   "id": "st-kabir-school-navrangpura-st-kabir-high-school-distinct-from-drive-in-cbse-cam",
-  "slug": "st-kabir-school-navrangpura-st-kabir-high-school-distinct-from-drive-in-cbse-cam"
+  "slug": "st-kabir-school-navrangpura-st-kabir-high-school-distinct-from-drive-in-cbse-cam",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "GyanHills International School",
@@ -10862,7 +11172,11 @@
    ]
   },
   "id": "gyanhills-international-school-nana-chiloda-new-shahibaug",
-  "slug": "gyanhills-international-school-nana-chiloda-new-shahibaug"
+  "slug": "gyanhills-international-school-nana-chiloda-new-shahibaug",
+  "instagram_url": "https://www.instagram.com/gyanhills/",
+  "instagram_handle": "gyanhills",
+  "instagram_source": "IG profile evidence: bio New Shahibaug; link gyanhills.com. Profile https://www.instagram.com/gyanhills/ ; official website https://www.gyanhills.com/cbse-school-in-ahmedabad",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "IDP School",
@@ -11030,7 +11344,11 @@
    ]
   },
   "id": "idp-school-motera",
-  "slug": "idp-school-motera"
+  "slug": "idp-school-motera",
+  "instagram_url": "https://www.instagram.com/idpschoolmotera/",
+  "instagram_handle": "idpschoolmotera",
+  "instagram_source": "IG profile evidence: bio Motera Ahmedabad; link idpmotera.com. Profile https://www.instagram.com/idpschoolmotera/ ; official website https://idpmotera.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Sakar English School",
@@ -11188,7 +11506,11 @@
    ]
   },
   "id": "sakar-english-school-chandkheda",
-  "slug": "sakar-english-school-chandkheda"
+  "slug": "sakar-english-school-chandkheda",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Devasya International Public School",
@@ -11342,7 +11664,11 @@
    ]
   },
   "id": "devasya-international-public-school-nikol",
-  "slug": "devasya-international-public-school-nikol"
+  "slug": "devasya-international-public-school-nikol",
+  "instagram_url": "https://www.instagram.com/dipsnikol/",
+  "instagram_handle": "dipsnikol",
+  "instagram_source": "IG profile evidence: name Devasya Nikol Naroda; handle matches official domain dipsnikol.org; low-activity account. Profile https://www.instagram.com/dipsnikol/ ; official website https://dipsnikol.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Divyapath School",
@@ -11501,7 +11827,11 @@
    ]
   },
   "id": "divyapath-school-memnagar",
-  "slug": "divyapath-school-memnagar"
+  "slug": "divyapath-school-memnagar",
+  "instagram_url": "https://www.instagram.com/divyapathschool/",
+  "instagram_handle": "divyapathschool",
+  "instagram_source": "IG profile evidence: verified; link divyapathcampus.in. Profile https://www.instagram.com/divyapathschool/ ; official website https://divyapathcampus.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Tripada English School",
@@ -11671,7 +12001,11 @@
    ]
   },
   "id": "tripada-english-school-ghatlodia",
-  "slug": "tripada-english-school-ghatlodia"
+  "slug": "tripada-english-school-ghatlodia",
+  "instagram_url": "https://www.instagram.com/tripada.english.school/",
+  "instagram_handle": "tripada.english.school",
+  "instagram_source": "IG profile evidence: link tis.tripada.org. Profile https://www.instagram.com/tripada.english.school/ ; official website https://tis.tripada.org/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Shree Narayana Central School",
@@ -11828,7 +12162,11 @@
    ]
   },
   "id": "shree-narayana-central-school-satellite-ramdevnagar-jodhpur-tekra",
-  "slug": "shree-narayana-central-school-satellite-ramdevnagar-jodhpur-tekra"
+  "slug": "shree-narayana-central-school-satellite-ramdevnagar-jodhpur-tekra",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Apollo International School",
@@ -11982,7 +12320,11 @@
    ]
   },
   "id": "apollo-international-school-tragad-distinct-from-apollo-gota-already-included",
-  "slug": "apollo-international-school-tragad-distinct-from-apollo-gota-already-included"
+  "slug": "apollo-international-school-tragad-distinct-from-apollo-gota-already-included",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Academic Heights Public School",
@@ -12136,7 +12478,11 @@
    ]
   },
   "id": "academic-heights-public-school-ghodasar",
-  "slug": "academic-heights-public-school-ghodasar"
+  "slug": "academic-heights-public-school-ghodasar",
+  "instagram_url": "https://www.instagram.com/academicheights/",
+  "instagram_handle": "academicheights",
+  "instagram_source": "IG profile evidence: chain official AHPS (110+ schools); no Ghodasar branch handle found. Profile https://www.instagram.com/academicheights/ ; official website https://ghodasar.academicheights.in/",
+  "instagram_scope": "parent"
  },
  {
   "school_name": "Airport School",
@@ -12297,7 +12643,11 @@
    ]
   },
   "id": "airport-school-sardarnagar-aai-residential-quarters",
-  "slug": "airport-school-sardarnagar-aai-residential-quarters"
+  "slug": "airport-school-sardarnagar-aai-residential-quarters",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Advait School for Children",
@@ -12450,7 +12800,11 @@
    ]
   },
   "id": "advait-school-for-children-new-maninagar-ramol-udgamverse",
-  "slug": "advait-school-for-children-new-maninagar-ramol-udgamverse"
+  "slug": "advait-school-for-children-new-maninagar-ramol-udgamverse",
+  "instagram_url": "https://www.instagram.com/advait_school_for_children/",
+  "instagram_handle": "advait_school_for_children",
+  "instagram_source": "IG profile evidence: bio Ramol Ahmedabad Udgamverse; link advaitschoolforchildren.com. Profile https://www.instagram.com/advait_school_for_children/ ; official website https://www.advaitschoolforchildren.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Amrutam International School",
@@ -12615,7 +12969,11 @@
    ]
   },
   "id": "amrutam-international-school-nana-chiloda-naroda-new-shahibaug",
-  "slug": "amrutam-international-school-nana-chiloda-naroda-new-shahibaug"
+  "slug": "amrutam-international-school-nana-chiloda-naroda-new-shahibaug",
+  "instagram_url": "https://www.instagram.com/amrutam_cbse_udgamverse_school/",
+  "instagram_handle": "amrutam_cbse_udgamverse_school",
+  "instagram_source": "IG profile evidence: bio Nana Chiloda Ahmedabad CBSE; link amrutaminternationalschool.com. Profile https://www.instagram.com/amrutam_cbse_udgamverse_school/ ; official website https://amrutaminternationalschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Cosmos Castle International School",
@@ -12776,7 +13134,11 @@
    ]
   },
   "id": "cosmos-castle-international-school-sg-road-makarba-campus-distinct-from-green-ca",
-  "slug": "cosmos-castle-international-school-sg-road-makarba-campus-distinct-from-green-ca"
+  "slug": "cosmos-castle-international-school-sg-road-makarba-campus-distinct-from-green-ca",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Khyati World School",
@@ -12907,11 +13269,12 @@
    },
    "contact": {
     "website": "https://www.kwsschool.com/",
-    "email": null,
+    "email": "admin@khyatifoundation.com",
     "phone": "+91 90992 73000",
     "alternate_phone": null,
     "address": "Thaltej-Shilaj-Rancharda Road Nr. Nandoli Bus Stand, Rancharda, Gujarat 382115",
-    "google_maps_query": "Khyati World School Rancharda Ahmedabad"
+    "google_maps_query": "Khyati World School Rancharda Ahmedabad",
+    "contact_source": "parent organisation; branch contact not published; source: https://www.khyatifoundation.com/about-us/"
    },
    "tags": [
     "CBSE",
@@ -12934,7 +13297,11 @@
    ]
   },
   "id": "khyati-world-school-shilaj-rancharda-road-nandoli-rancharda",
-  "slug": "khyati-world-school-shilaj-rancharda-road-nandoli-rancharda"
+  "slug": "khyati-world-school-shilaj-rancharda-road-nandoli-rancharda",
+  "instagram_url": "https://www.instagram.com/kws_school/",
+  "instagram_handle": "kws_school",
+  "instagram_source": "IG profile evidence: bio Shilaj-Rancharda Road; name Khyati World School. Profile https://www.instagram.com/kws_school/ ; official website https://www.kwsschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Sattva Vikas School",
@@ -13093,7 +13460,11 @@
    ]
   },
   "id": "sattva-vikas-school-sindhu-bhavan-road-thaltej",
-  "slug": "sattva-vikas-school-sindhu-bhavan-road-thaltej"
+  "slug": "sattva-vikas-school-sindhu-bhavan-road-thaltej",
+  "instagram_url": "https://www.instagram.com/sattvavikasschool/",
+  "instagram_handle": "sattvavikasschool",
+  "instagram_source": "IG profile evidence: link sattvavikas.com; address Thaltej. Profile https://www.instagram.com/sattvavikasschool/ ; official website https://www.sattvavikas.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Kendriya Vidyalaya ONGC Chandkheda",
@@ -13262,7 +13633,11 @@
    ]
   },
   "id": "kendriya-vidyalaya-ongc-chandkheda-ongc-campus-chandkheda-project-sector-kv-kv-c",
-  "slug": "kendriya-vidyalaya-ongc-chandkheda-ongc-campus-chandkheda-project-sector-kv-kv-c"
+  "slug": "kendriya-vidyalaya-ongc-chandkheda-ongc-campus-chandkheda-project-sector-kv-kv-c",
+  "instagram_url": "https://www.instagram.com/kvongcchandkheda/",
+  "instagram_handle": "kvongcchandkheda",
+  "instagram_source": "IG profile evidence: posts explicitly KV ONGC Chandkheda. Profile https://www.instagram.com/kvongcchandkheda/ ; official website https://ongcchandkheda.kvs.ac.in/en/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Hillwoods School (Hill Woods School)",
@@ -13395,11 +13770,12 @@
    },
    "contact": {
     "website": "https://www.hillwoodsschool.com/",
-    "email": null,
+    "email": "hillwoodsdelhi@gmail.com",
     "phone": "9157174151",
     "alternate_phone": "079-23287174",
     "address": "101, K Road, GIDC Electronic Estate, Sector 25, Gandhinagar - 382044",
-    "google_maps_query": "Hillwoods School Sector 25 Gandhinagar"
+    "google_maps_query": "Hillwoods School Sector 25 Gandhinagar",
+    "contact_source": "parent organisation; branch contact not published; source: http://www.hillwoodsacademy.in/"
    },
    "tags": [
     "CBSE",
@@ -13423,7 +13799,11 @@
    ]
   },
   "id": "hillwoods-school-hill-woods-school-sector-25-electronic-estate-gandhinagar-alter",
-  "slug": "hillwoods-school-hill-woods-school-sector-25-electronic-estate-gandhinagar-alter"
+  "slug": "hillwoods-school-hill-woods-school-sector-25-electronic-estate-gandhinagar-alter",
+  "instagram_url": "https://www.instagram.com/hillwoodsgandhinagar/",
+  "instagram_handle": "hillwoodsgandhinagar",
+  "instagram_source": "IG profile evidence: name Hillwoods Gandhinagar; school posts. Profile https://www.instagram.com/hillwoodsgandhinagar/ ; official website https://www.hillwoodsschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "PM SHRI Kendriya Vidyalaya Sabarmati",
@@ -13590,7 +13970,11 @@
    ]
   },
   "id": "pm-shri-kendriya-vidyalaya-sabarmati-sabarmati-new-railway-colony-kv-code-1005",
-  "slug": "pm-shri-kendriya-vidyalaya-sabarmati-sabarmati-new-railway-colony-kv-code-1005"
+  "slug": "pm-shri-kendriya-vidyalaya-sabarmati-sabarmati-new-railway-colony-kv-code-1005",
+  "instagram_url": "https://www.instagram.com/kvsabarmati/",
+  "instagram_handle": "kvsabarmati",
+  "instagram_source": "IG profile evidence: bio PM Shri KV Sabarmati Ahmedabad est 1987 KVS; small account. Profile https://www.instagram.com/kvsabarmati/ ; official website https://sabarmati.kvs.ac.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "PM SHRI Kendriya Vidyalaya No. 1 Shahibaug",
@@ -13758,7 +14142,11 @@
    ]
   },
   "id": "pm-shri-kendriya-vidyalaya-no-1-shahibaug-shahibaug-m-r-campus",
-  "slug": "pm-shri-kendriya-vidyalaya-no-1-shahibaug-shahibaug-m-r-campus"
+  "slug": "pm-shri-kendriya-vidyalaya-no-1-shahibaug-shahibaug-m-r-campus",
+  "instagram_url": "https://www.instagram.com/kv_shahibaug/",
+  "instagram_handle": "kv_shahibaug",
+  "instagram_source": "IG profile evidence: link mrcahmedabad.kvs.ac.in; name PM Shri KV1 Shahibaug. Profile https://www.instagram.com/kv_shahibaug/ ; official website https://mrcahmedabad.kvs.ac.in/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Narayana e-Techno School",
@@ -13887,11 +14275,12 @@
    },
    "contact": {
     "website": "https://www.narayanaschools.in/gujarat/ahmedabad-tragad",
-    "email": null,
+    "email": "info@narayanaschools.in",
     "phone": "18001023344",
     "alternate_phone": "9063447729",
     "address": "Survey No.224, Plot No.53, TP No.233, Sardar Patel Ring Road, opposite Hillock Hotel, Tragad, Ahmedabad 382470, Gujarat",
-    "google_maps_query": "Narayana e-Techno School Tragad Ahmedabad"
+    "google_maps_query": "Narayana e-Techno School Tragad Ahmedabad",
+    "contact_source": "parent organisation; branch contact not published; source: https://www.narayanaschools.in/"
    },
    "tags": [
     "CBSE",
@@ -13916,7 +14305,11 @@
    ]
   },
   "id": "narayana-e-techno-school-tragad",
-  "slug": "narayana-e-techno-school-tragad"
+  "slug": "narayana-e-techno-school-tragad",
+  "instagram_url": "https://www.instagram.com/narayanaschools.tragad/",
+  "instagram_handle": "narayanaschools.tragad",
+  "instagram_source": "IG profile evidence: bio Tragad Ahmedabad CBSE Nursery-12. Profile https://www.instagram.com/narayanaschools.tragad/ ; official website https://www.narayanaschools.in/gujarat/ahmedabad-tragad",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Global Mission International School",
@@ -14075,7 +14468,11 @@
    ]
   },
   "id": "global-mission-international-school-sanskardham-godhavi",
-  "slug": "global-mission-international-school-sanskardham-godhavi"
+  "slug": "global-mission-international-school-sanskardham-godhavi",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "St. Xavier's Higher Secondary School, Mirzapur",
@@ -14235,7 +14632,11 @@
    ]
   },
   "id": "st-xavier-s-higher-secondary-school-mirzapur-mirzapur-distinct-from-loyola-hall",
-  "slug": "st-xavier-s-higher-secondary-school-mirzapur-mirzapur-distinct-from-loyola-hall"
+  "slug": "st-xavier-s-higher-secondary-school-mirzapur-mirzapur-distinct-from-loyola-hall",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Nirman High School",
@@ -14394,7 +14795,11 @@
    ]
   },
   "id": "nirman-high-school-vastrapur-not-panchwati-ambawadi-or-vasna-branches",
-  "slug": "nirman-high-school-vastrapur-not-panchwati-ambawadi-or-vasna-branches"
+  "slug": "nirman-high-school-vastrapur-not-panchwati-ambawadi-or-vasna-branches",
+  "instagram_url": "https://www.instagram.com/nirmanhighschool/",
+  "instagram_handle": "nirmanhighschool",
+  "instagram_source": "IG profile evidence: bio 2 branches Panchwati+Vastrapur — covers Vastrapur, no branch-only handle. Profile https://www.instagram.com/nirmanhighschool/ ; official website https://www.nirmanhighschool.com/",
+  "instagram_scope": "parent"
  },
  {
   "school_name": "Sharda Mandir School (Shardamandir)",
@@ -14556,7 +14961,11 @@
    ]
   },
   "id": "sharda-mandir-school-shardamandir-paldi-alternate-replacing-invalid-kendriya-vid",
-  "slug": "sharda-mandir-school-shardamandir-paldi-alternate-replacing-invalid-kendriya-vid"
+  "slug": "sharda-mandir-school-shardamandir-paldi-alternate-replacing-invalid-kendriya-vid",
+  "instagram_url": "https://www.instagram.com/shardamandir_official/",
+  "instagram_handle": "shardamandir_official",
+  "instagram_source": "IG profile evidence: link sharadamandir.com; name Sharda Mandir Ahmedabad. Profile https://www.instagram.com/shardamandir_official/ ; official website https://sharadamandir.com/",
+  "instagram_scope": "branch"
  },
  {
   "google_rating": null,
@@ -14701,7 +15110,11 @@
    "source_urls": []
   },
   "id": "st-ann-s-school-bopal-sterling-city-distinct-from-st-ann-s-sabarmati-gurukul",
-  "slug": "st-ann-s-school-bopal-sterling-city-distinct-from-st-ann-s-sabarmati-gurukul"
+  "slug": "st-ann-s-school-bopal-sterling-city-distinct-from-st-ann-s-sabarmati-gurukul",
+  "instagram_url": "https://www.instagram.com/st.annsschoolbopal/",
+  "instagram_handle": "st.annsschoolbopal",
+  "instagram_source": "Instagram account-search: display name 'St. Ann's School bopal' exactly matches Bopal branch (distinct from generic duplicate); official website http://stannsschool.org/",
+  "instagram_scope": "branch"
  },
  {
   "google_rating": null,
@@ -14851,7 +15264,11 @@
    "source_urls": []
   },
   "id": "alpha-international-school-gota-ognaj-ognaj",
-  "slug": "alpha-international-school-gota-ognaj-ognaj"
+  "slug": "alpha-international-school-gota-ognaj-ognaj",
+  "instagram_url": "https://www.instagram.com/alphainternational.school/",
+  "instagram_handle": "alphainternational.school",
+  "instagram_source": "Instagram account-search: display name 'Alpha International School Ahmedabad' exact match; official website https://alphaschoolahmedabad.com/",
+  "instagram_scope": "branch"
  },
  {
   "google_rating": null,
@@ -15004,7 +15421,11 @@
    "source_urls": []
   },
   "id": "gd-goenka-international-school-ognaj-ahmedabad",
-  "slug": "gd-goenka-international-school-ognaj-ahmedabad"
+  "slug": "gd-goenka-international-school-ognaj-ahmedabad",
+  "instagram_url": "https://www.instagram.com/gdgoenkaahmedabad/",
+  "instagram_handle": "gdgoenkaahmedabad",
+  "instagram_source": "Instagram profile display name 'GD Goenka International School Ahmedabad', bio CBSE Nursery-IX, bio link/website https://gdgoenkaahmedabad.com/ matching official website; official site footer shows Instagram link",
+  "instagram_scope": "branch"
  },
  {
   "google_rating": null,
@@ -15159,7 +15580,11 @@
    "source_urls": []
   },
   "id": "aavishkar-school-ognaj-lapkaman-santej-gandhinagar-district-edge-labelled-honest",
-  "slug": "aavishkar-school-ognaj-lapkaman-santej-gandhinagar-district-edge-labelled-honest"
+  "slug": "aavishkar-school-ognaj-lapkaman-santej-gandhinagar-district-edge-labelled-honest",
+  "instagram_url": "https://www.instagram.com/aavishkar_school/",
+  "instagram_handle": "aavishkar_school",
+  "instagram_source": "Instagram account-search: display name 'Aavishkar School | Best CBSE School in Ahmedabad' matches school/area, distinct from BMS/confession accounts; official website https://aavishkarschool.com/",
+  "instagram_scope": "branch"
  },
  {
   "google_rating": null,
@@ -15306,7 +15731,11 @@
    "source_urls": []
   },
   "id": "apollo-international-school-south-bopal-ghuma-ais-ghuma-distinct-from-apollo-got",
-  "slug": "apollo-international-school-south-bopal-ghuma-ais-ghuma-distinct-from-apollo-got"
+  "slug": "apollo-international-school-south-bopal-ghuma-ais-ghuma-distinct-from-apollo-got",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "google_rating": null,
@@ -15451,7 +15880,11 @@
    "source_urls": []
   },
   "id": "apollo-international-school-vasna-ais-vasna-distinct-from-apollo-gota-tragad-sou",
-  "slug": "apollo-international-school-vasna-ais-vasna-distinct-from-apollo-gota-tragad-sou"
+  "slug": "apollo-international-school-vasna-ais-vasna-distinct-from-apollo-gota-tragad-sou",
+  "instagram_url": "https://www.instagram.com/ais_vasna/",
+  "instagram_handle": "ais_vasna",
+  "instagram_source": "Instagram account-search: display name 'Apollo International School Vasna' exact branch match; official website http://www.aisahmedabad.edu.in/",
+  "instagram_scope": "branch"
  },
  {
   "google_rating": null,
@@ -15613,7 +16046,11 @@
    "source_urls": []
   },
   "id": "anand-niketan-international-school-sarkhej-cambridge-campus-distinct-from-anand",
-  "slug": "anand-niketan-international-school-sarkhej-cambridge-campus-distinct-from-anand"
+  "slug": "anand-niketan-international-school-sarkhej-cambridge-campus-distinct-from-anand",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "google_rating": null,
@@ -15764,7 +16201,11 @@
    "source_urls": []
   },
   "id": "atmiya-vidya-niketan-nirnay-nagar-ranip",
-  "slug": "atmiya-vidya-niketan-nirnay-nagar-ranip"
+  "slug": "atmiya-vidya-niketan-nirnay-nagar-ranip",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "google_rating": null,
@@ -15911,7 +16352,11 @@
    "source_urls": []
   },
   "id": "central-english-school-odhav-ramrajyanagar",
-  "slug": "central-english-school-odhav-ramrajyanagar"
+  "slug": "central-english-school-odhav-ramrajyanagar",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "google_rating": null,
@@ -16071,7 +16516,11 @@
    "source_urls": []
   },
   "id": "r-p-vasani-international-school-nava-naroda-naroda-campus-distinct-from-sargasan",
-  "slug": "r-p-vasani-international-school-nava-naroda-naroda-campus-distinct-from-sargasan"
+  "slug": "r-p-vasani-international-school-nava-naroda-naroda-campus-distinct-from-sargasan",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Shanti Asiatic School",
@@ -16175,11 +16624,12 @@
    },
    "contact": {
     "website": "https://shantiasiaticvastral.com/",
-    "email": null,
+    "email": "info@seil.edu.in",
     "phone": "+91 8141102973",
     "alternate_phone": null,
     "address": "B/h RAF Camp, Opp. Gram Panchayat Office, Near Baliyadev Temple, Vastral, Ahmedabad, Gujarat 382418",
-    "google_maps_query": "B/h RAF Camp, Opp. Gram Panchayat Office, Near Baliyadev Temple, Vastral, Ahmedabad, Gujarat 382418"
+    "google_maps_query": "B/h RAF Camp, Opp. Gram Panchayat Office, Near Baliyadev Temple, Vastral, Ahmedabad, Gujarat 382418",
+    "contact_source": "parent organisation; branch contact not published; source: https://seil.one/seil-brands/"
    },
    "tags": [
     "CBSE",
@@ -16218,7 +16668,11 @@
    "source_urls": []
   },
   "id": "shanti-asiatic-school-vastral-distinct-from-shela-bopal-campus-in-existing-100",
-  "slug": "shanti-asiatic-school-vastral-distinct-from-shela-bopal-campus-in-existing-100"
+  "slug": "shanti-asiatic-school-vastral-distinct-from-shela-bopal-campus-in-existing-100",
+  "instagram_url": "https://www.instagram.com/shanti_asiatic_school_vastral/",
+  "instagram_handle": "shanti_asiatic_school_vastral",
+  "instagram_source": "Instagram account-search: display name 'Shanti Asiatic Vastral' exact branch match; official website https://shantiasiaticvastral.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Arpan International School",
@@ -16378,7 +16832,11 @@
    "source_urls": []
   },
   "id": "arpan-international-school-vastral-s-p-ring-road",
-  "slug": "arpan-international-school-vastral-s-p-ring-road"
+  "slug": "arpan-international-school-vastral-s-p-ring-road",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "VIP International School",
@@ -16490,11 +16948,12 @@
    },
    "contact": {
     "website": "https://vipschool.org",
-    "email": null,
+    "email": "info@vipschool.org",
     "phone": "+91 9558800268",
     "alternate_phone": "+91 8200656240",
     "address": "Mandakini Farm, Behind Enasan Village, Pardhol, Nava Naroda, Ahmedabad, Gujarat 382330",
-    "google_maps_query": "Mandakini Farm, Behind Enasan Village, Pardhol, Nava Naroda, Ahmedabad, Gujarat 382330"
+    "google_maps_query": "Mandakini Farm, Behind Enasan Village, Pardhol, Nava Naroda, Ahmedabad, Gujarat 382330",
+    "contact_source": "parent organisation; branch contact not published; source: https://vipschool.org"
    },
    "tags": [
     "CBSE",
@@ -16534,7 +16993,11 @@
    "source_urls": []
   },
   "id": "vip-international-school-pardhol-nava-naroda-cbse-campus-distinct-from-vip-educa",
-  "slug": "vip-international-school-pardhol-nava-naroda-cbse-campus-distinct-from-vip-educa"
+  "slug": "vip-international-school-pardhol-nava-naroda-cbse-campus-distinct-from-vip-educa",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Seventh-day Adventist Higher Secondary School",
@@ -16682,7 +17145,11 @@
    "source_urls": []
   },
   "id": "seventh-day-adventist-higher-secondary-school-maninagar-east-haripura",
-  "slug": "seventh-day-adventist-higher-secondary-school-maninagar-east-haripura"
+  "slug": "seventh-day-adventist-higher-secondary-school-maninagar-east-haripura",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Mount Litera Zee School",
@@ -16828,7 +17295,11 @@
    "source_urls": []
   },
   "id": "mount-litera-zee-school-raipur-naroda-dehgam-road-gandhinagar-district-ahmedabad",
-  "slug": "mount-litera-zee-school-raipur-naroda-dehgam-road-gandhinagar-district-ahmedabad"
+  "slug": "mount-litera-zee-school-raipur-naroda-dehgam-road-gandhinagar-district-ahmedabad",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "The H.B. Kapadia New High School",
@@ -16932,11 +17403,12 @@
    },
    "contact": {
     "website": "https://hbkapadiaschool.com/",
-    "email": null,
+    "email": "harsh@hbkapadia.com",
     "phone": "079 25623789",
     "alternate_phone": "079 25623790",
     "address": "Shree N.H. Kapadia Chowk, O/S Delhi Gate, Shahibaug, Ahmedabad, Gujarat 380004",
-    "google_maps_query": "Shree N.H. Kapadia Chowk, O/S Delhi Gate, Shahibaug, Ahmedabad, Gujarat 380004"
+    "google_maps_query": "Shree N.H. Kapadia Chowk, O/S Delhi Gate, Shahibaug, Ahmedabad, Gujarat 380004",
+    "contact_source": "parent organisation; branch contact not published; source: https://hbkapadiaschool.com/"
    },
    "tags": [
     "GSEB",
@@ -16974,7 +17446,11 @@
    "source_urls": []
   },
   "id": "the-h-b-kapadia-new-high-school-shahibaug-original-campus-est-1956-distinct-from",
-  "slug": "the-h-b-kapadia-new-high-school-shahibaug-original-campus-est-1956-distinct-from"
+  "slug": "the-h-b-kapadia-new-high-school-shahibaug-original-campus-est-1956-distinct-from",
+  "instagram_url": "https://www.instagram.com/hbk_school/",
+  "instagram_handle": "hbk_school",
+  "instagram_source": "Instagram account-search: display name 'The H.B.Kapadia New High School (HBK)' exact school name, no campus specified so treated as parent/chain account; official website https://hbkapadiaschool.com/",
+  "instagram_scope": "parent"
  },
  {
   "school_name": "The H.B. Kapadia New High School",
@@ -17078,11 +17554,12 @@
    },
    "contact": {
     "website": "https://hbkapadiaschool.com/",
-    "email": null,
+    "email": "harsh@hbkapadia.com",
     "phone": "079 26926926",
     "alternate_phone": "079 26928928",
     "address": "Opp. Rosewood Estate, Prernatirth Jain Derasar Road, Satellite, Ahmedabad, Gujarat 380015",
-    "google_maps_query": "Opp. Rosewood Estate, Prernatirth Jain Derasar Road, Satellite, Ahmedabad, Gujarat 380015"
+    "google_maps_query": "Opp. Rosewood Estate, Prernatirth Jain Derasar Road, Satellite, Ahmedabad, Gujarat 380015",
+    "contact_source": "parent organisation; branch contact not published; source: https://hbkapadiaschool.com/"
    },
    "tags": [
     "GSEB",
@@ -17119,7 +17596,11 @@
    "source_urls": []
   },
   "id": "the-h-b-kapadia-new-high-school-prernatirth-satellite-distinct-from-memnagar-cbs",
-  "slug": "the-h-b-kapadia-new-high-school-prernatirth-satellite-distinct-from-memnagar-cbs"
+  "slug": "the-h-b-kapadia-new-high-school-prernatirth-satellite-distinct-from-memnagar-cbs",
+  "instagram_url": "https://www.instagram.com/hbk_school/",
+  "instagram_handle": "hbk_school",
+  "instagram_source": "Instagram account-search: display name 'The H.B.Kapadia New High School (HBK)' exact school name, no campus specified so treated as parent/chain account; official website https://hbkapadiaschool.com/",
+  "instagram_scope": "parent"
  },
  {
   "school_name": "St. Kabir School",
@@ -17263,7 +17744,11 @@
    "source_urls": []
   },
   "id": "st-kabir-school-naranpura-state-board-i-xii-distinct-from-drive-in-cbse-and-navr",
-  "slug": "st-kabir-school-naranpura-state-board-i-xii-distinct-from-drive-in-cbse-and-navr"
+  "slug": "st-kabir-school-naranpura-state-board-i-xii-distinct-from-drive-in-cbse-and-navr",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Tripada Day School",
@@ -17410,7 +17895,11 @@
    "source_urls": []
   },
   "id": "tripada-day-school-pragatinagar-naranpura-english-medium-gseb-day-boarding-conce",
-  "slug": "tripada-day-school-pragatinagar-naranpura-english-medium-gseb-day-boarding-conce"
+  "slug": "tripada-day-school-pragatinagar-naranpura-english-medium-gseb-day-boarding-conce",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Tree House High School",
@@ -17553,7 +18042,11 @@
    "source_urls": []
   },
   "id": "tree-house-high-school-ranip",
-  "slug": "tree-house-high-school-ranip"
+  "slug": "tree-house-high-school-ranip",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Nirman High School",
@@ -17662,11 +18155,12 @@
    },
    "contact": {
     "website": "https://www.nirmanhighschool.com/",
-    "email": null,
+    "email": "info.nirmanschoolpanchvati@gmail.com",
     "phone": "+91 7926445100",
     "alternate_phone": null,
     "address": "Opp. Havmor Parlour, Sheth C.G. Road, Panchwati, Ahmedabad, Gujarat 380006",
-    "google_maps_query": "Nirman High School Panchwati, C.G. Road (distinct from Vastrapur campus in existing 100 and Vasna branch) Ahmedabad"
+    "google_maps_query": "Nirman High School Panchwati, C.G. Road (distinct from Vastrapur campus in existing 100 and Vasna branch) Ahmedabad",
+    "contact_source": "parent organisation; branch contact not published; source: https://www.nirmanhighschool.com/"
    },
    "tags": [
     "CBSE",
@@ -17705,7 +18199,11 @@
    "source_urls": []
   },
   "id": "nirman-high-school-panchwati-c-g-road-distinct-from-vastrapur-campus-in-existing",
-  "slug": "nirman-high-school-panchwati-c-g-road-distinct-from-vastrapur-campus-in-existing"
+  "slug": "nirman-high-school-panchwati-c-g-road-distinct-from-vastrapur-campus-in-existing",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Nirman High School",
@@ -17853,7 +18351,11 @@
    "source_urls": []
   },
   "id": "nirman-high-school-vasna-distinct-from-vastrapur-existing-100-and-panchwati-bran",
-  "slug": "nirman-high-school-vasna-distinct-from-vastrapur-existing-100-and-panchwati-bran"
+  "slug": "nirman-high-school-vasna-distinct-from-vastrapur-existing-100-and-panchwati-bran",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Swastik School",
@@ -17997,7 +18499,11 @@
    "source_urls": []
   },
   "id": "swastik-school-nava-wadaj-cbse-unit-distinct-from-swastik-education-campus-moter",
-  "slug": "swastik-school-nava-wadaj-cbse-unit-distinct-from-swastik-education-campus-moter"
+  "slug": "swastik-school-nava-wadaj-cbse-unit-distinct-from-swastik-education-campus-moter",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Divine Gurukulam The Traditional School",
@@ -18145,7 +18651,11 @@
    "source_urls": []
   },
   "id": "divine-gurukulam-the-traditional-school-vinzol-hathijan-circle",
-  "slug": "divine-gurukulam-the-traditional-school-vinzol-hathijan-circle"
+  "slug": "divine-gurukulam-the-traditional-school-vinzol-hathijan-circle",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Kumkum School",
@@ -18290,7 +18800,11 @@
    "source_urls": []
   },
   "id": "kumkum-school-maninagar-english-gujarati-medium-units-new-kumkum-international-1",
-  "slug": "kumkum-school-maninagar-english-gujarati-medium-units-new-kumkum-international-1"
+  "slug": "kumkum-school-maninagar-english-gujarati-medium-units-new-kumkum-international-1",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "St. Bosco English School",
@@ -18434,7 +18948,11 @@
    "source_urls": []
   },
   "id": "st-bosco-english-school-maninagar-mira-cinema-road-morning-noon-shifts-distinct",
-  "slug": "st-bosco-english-school-maninagar-mira-cinema-road-morning-noon-shifts-distinct"
+  "slug": "st-bosco-english-school-maninagar-mira-cinema-road-morning-noon-shifts-distinct",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "K.R. Raval School",
@@ -18579,7 +19097,11 @@
    "source_urls": []
   },
   "id": "k-r-raval-school-ranip-english-primary-1-8-gseb-secondary-higher-secondary-units",
-  "slug": "k-r-raval-school-ranip-english-primary-1-8-gseb-secondary-higher-secondary-units"
+  "slug": "k-r-raval-school-ranip-english-primary-1-8-gseb-secondary-higher-secondary-units",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Eklavya English School",
@@ -18716,7 +19238,11 @@
    "source_urls": []
   },
   "id": "eklavya-english-school-nikol-distinct-from-eklavya-school-sanathal-in-existing-1",
-  "slug": "eklavya-english-school-nikol-distinct-from-eklavya-school-sanathal-in-existing-1"
+  "slug": "eklavya-english-school-nikol-distinct-from-eklavya-school-sanathal-in-existing-1",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Chaitanya School",
@@ -18870,7 +19396,11 @@
    "source_urls": []
   },
   "id": "chaitanya-school-lekawada-gandhinagar-main-campus-nursery-xii-junior-pre-primary",
-  "slug": "chaitanya-school-lekawada-gandhinagar-main-campus-nursery-xii-junior-pre-primary"
+  "slug": "chaitanya-school-lekawada-gandhinagar-main-campus-nursery-xii-junior-pre-primary",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Eklavya Public School",
@@ -19014,7 +19544,11 @@
    "source_urls": []
   },
   "id": "eklavya-public-school-vastral-primary-1-8-english-unit-gseb-secondary-9-10-and-h",
-  "slug": "eklavya-public-school-vastral-primary-1-8-english-unit-gseb-secondary-9-10-and-h"
+  "slug": "eklavya-public-school-vastral-primary-1-8-english-unit-gseb-secondary-9-10-and-h",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Brighton School",
@@ -19156,7 +19690,11 @@
    "source_urls": []
   },
   "id": "brighton-school-danilimda-shah-e-alam-english-medium-unit-gujarati-medium-unit-a",
-  "slug": "brighton-school-danilimda-shah-e-alam-english-medium-unit-gujarati-medium-unit-a"
+  "slug": "brighton-school-danilimda-shah-e-alam-english-medium-unit-gujarati-medium-unit-a",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Brighton Public School",
@@ -19294,7 +19832,11 @@
    "source_urls": []
   },
   "id": "brighton-public-school-juhapura-premises-reported-sealed-over-bu-permission-veri",
-  "slug": "brighton-public-school-juhapura-premises-reported-sealed-over-bu-permission-veri"
+  "slug": "brighton-public-school-juhapura-premises-reported-sealed-over-bu-permission-veri",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Tapovan Vatsalyadham School (English Medium)",
@@ -19442,7 +19984,11 @@
    "source_urls": []
   },
   "id": "tapovan-vatsalyadham-school-english-medium-amiyapur-post-sughad-gandhinagar-tapo",
-  "slug": "tapovan-vatsalyadham-school-english-medium-amiyapur-post-sughad-gandhinagar-tapo"
+  "slug": "tapovan-vatsalyadham-school-english-medium-amiyapur-post-sughad-gandhinagar-tapo",
+  "instagram_url": "https://www.instagram.com/tapovan_day_school_amiyapur/",
+  "instagram_handle": "tapovan_day_school_amiyapur",
+  "instagram_source": "Instagram account-search: display name 'Tapovan Vatsalyadham Day School - Amiyapur' exact branch match, distinct from Sabarmati preschool/Vadodara accounts; official website https://tapovanvatsalyadham.com/",
+  "instagram_scope": "branch"
  },
  {
   "school_name": "Shree Sardar Patel and Swami Vivekanand School",
@@ -19586,7 +20132,11 @@
    "source_urls": []
   },
   "id": "shree-sardar-patel-and-swami-vivekanand-school-maninagar-prathmik-shala-classes",
-  "slug": "shree-sardar-patel-and-swami-vivekanand-school-maninagar-prathmik-shala-classes"
+  "slug": "shree-sardar-patel-and-swami-vivekanand-school-maninagar-prathmik-shala-classes",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Mount Carmel High School",
@@ -19691,11 +20241,12 @@
    },
    "contact": {
     "website": "http://www.mountcarmelgnr.in/",
-    "email": null,
+    "email": "admin@mountcarmelahmedabad.com",
     "phone": "+918401245097",
     "alternate_phone": "079-23221182",
     "address": "Sector 21, near Police Station, Gandhinagar, Gujarat 382021",
-    "google_maps_query": "Mount Carmel High School Sector 21, Gandhinagar (distinct from Mount Carmel Ashram Road, Ahmedabad) Sector 21, Gandhinagar"
+    "google_maps_query": "Mount Carmel High School Sector 21, Gandhinagar (distinct from Mount Carmel Ashram Road, Ahmedabad) Sector 21, Gandhinagar",
+    "contact_source": "parent organisation; branch contact not published; source: https://mountcarmelahmedabad.com/"
    },
    "tags": [
     "GSEB",
@@ -19732,7 +20283,11 @@
    "source_urls": []
   },
   "id": "mount-carmel-high-school-sector-21-gandhinagar-distinct-from-mount-carmel-ashram",
-  "slug": "mount-carmel-high-school-sector-21-gandhinagar-distinct-from-mount-carmel-ashram"
+  "slug": "mount-carmel-high-school-sector-21-gandhinagar-distinct-from-mount-carmel-ashram",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "St. Xavier's School",
@@ -19878,7 +20433,11 @@
    "source_urls": []
   },
   "id": "st-xavier-s-school-sector-8-gandhinagar-jesuit-distinct-from-loyola-hall-mirzapu",
-  "slug": "st-xavier-s-school-sector-8-gandhinagar-jesuit-distinct-from-loyola-hall-mirzapu"
+  "slug": "st-xavier-s-school-sector-8-gandhinagar-jesuit-distinct-from-loyola-hall-mirzapu",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Podar International School",
@@ -20027,7 +20586,11 @@
    "source_urls": []
   },
   "id": "podar-international-school-gandhinagar-kudasan-por-kudasan-road-distinct-from-po",
-  "slug": "podar-international-school-gandhinagar-kudasan-por-kudasan-road-distinct-from-po"
+  "slug": "podar-international-school-gandhinagar-kudasan-por-kudasan-road-distinct-from-po",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "PM SHRI Kendriya Vidyalaya CRPF",
@@ -20174,7 +20737,11 @@
    "source_urls": []
   },
   "id": "pm-shri-kendriya-vidyalaya-crpf-crpf-group-centre-lekawada-gandhinagar-substitut",
-  "slug": "pm-shri-kendriya-vidyalaya-crpf-crpf-group-centre-lekawada-gandhinagar-substitut"
+  "slug": "pm-shri-kendriya-vidyalaya-crpf-crpf-group-centre-lekawada-gandhinagar-substitut",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Air Force School Gandhinagar",
@@ -20330,7 +20897,11 @@
    "source_urls": []
   },
   "id": "air-force-school-gandhinagar-vayu-shakti-nagar-lekawada-assigned-alternate-named",
-  "slug": "air-force-school-gandhinagar-vayu-shakti-nagar-lekawada-assigned-alternate-named"
+  "slug": "air-force-school-gandhinagar-vayu-shakti-nagar-lekawada-assigned-alternate-named",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Shree Swaminarayan Public School",
@@ -20474,7 +21045,11 @@
    "source_urls": []
   },
   "id": "shree-swaminarayan-public-school-sector-23-gandhinagar-swaminarayan-gurukul-camp",
-  "slug": "shree-swaminarayan-public-school-sector-23-gandhinagar-swaminarayan-gurukul-camp"
+  "slug": "shree-swaminarayan-public-school-sector-23-gandhinagar-swaminarayan-gurukul-camp",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Kameshwar Vidyamandir Senior Secondary School",
@@ -20616,7 +21191,11 @@
    "source_urls": []
   },
   "id": "kameshwar-vidyamandir-senior-secondary-school-anandnagar-jodhpur-satellite-kames",
-  "slug": "kameshwar-vidyamandir-senior-secondary-school-anandnagar-jodhpur-satellite-kames"
+  "slug": "kameshwar-vidyamandir-senior-secondary-school-anandnagar-jodhpur-satellite-kames",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Hiramani Schools & Institutes",
@@ -20720,11 +21299,12 @@
    },
    "contact": {
     "website": "https://www.hiramanischools.org/",
-    "email": null,
+    "email": "enquiry@hiramanischools.org",
     "phone": "02717-242505 / 02717-242606 (official terms page)",
     "alternate_phone": null,
     "address": "Maniben Hiralal Amin Educational Complex, Opp. Nirma University, Sarkhej-Gandhinagar Highway, Chharodi, Ahmedabad, Gujarat 382481",
-    "google_maps_query": "Maniben Hiralal Amin Educational Complex, Opp. Nirma University, Sarkhej-Gandhinagar Highway, Chharodi, Ahmedabad, Gujarat 382481"
+    "google_maps_query": "Maniben Hiralal Amin Educational Complex, Opp. Nirma University, Sarkhej-Gandhinagar Highway, Chharodi, Ahmedabad, Gujarat 382481",
+    "contact_source": "parent organisation; branch contact not published; source: https://www.hiramanischools.org/terms.php"
    },
    "tags": [
     "GSEB",
@@ -20765,7 +21345,11 @@
    "source_urls": []
   },
   "id": "hiramani-schools-institutes-chharodi-sg-highway-english-and-gujarati-medium-unit",
-  "slug": "hiramani-schools-institutes-chharodi-sg-highway-english-and-gujarati-medium-unit"
+  "slug": "hiramani-schools-institutes-chharodi-sg-highway-english-and-gujarati-medium-unit",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Faizan English School (Al-Faizan English Primary School)",
@@ -20910,7 +21494,11 @@
    "source_urls": []
   },
   "id": "faizan-english-school-al-faizan-english-primary-school-saraspur-assigned-as-juha",
-  "slug": "faizan-english-school-al-faizan-english-primary-school-saraspur-assigned-as-juha"
+  "slug": "faizan-english-school-al-faizan-english-primary-school-saraspur-assigned-as-juha",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Shree Swaminarayan Gadi International Techno School (SSGITS)",
@@ -21057,7 +21645,11 @@
    "source_urls": []
   },
   "id": "shree-swaminarayan-gadi-international-techno-school-ssgits-maninagar-campus-subs",
-  "slug": "shree-swaminarayan-gadi-international-techno-school-ssgits-maninagar-campus-subs"
+  "slug": "shree-swaminarayan-gadi-international-techno-school-ssgits-maninagar-campus-subs",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Vidhyanagar Primary School",
@@ -21197,7 +21789,11 @@
    "source_urls": []
   },
   "id": "vidhyanagar-primary-school-thakkarnagar-india-colony-distinct-from-shree-vidyana",
-  "slug": "vidhyanagar-primary-school-thakkarnagar-india-colony-distinct-from-shree-vidyana"
+  "slug": "vidhyanagar-primary-school-thakkarnagar-india-colony-distinct-from-shree-vidyana",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Vedant Vidhyavihar Senior Secondary School",
@@ -21341,7 +21937,11 @@
    "source_urls": []
   },
   "id": "vedant-vidhyavihar-senior-secondary-school-isanpur-jay-krishna-society-distinct",
-  "slug": "vedant-vidhyavihar-senior-secondary-school-isanpur-jay-krishna-society-distinct"
+  "slug": "vedant-vidhyavihar-senior-secondary-school-isanpur-jay-krishna-society-distinct",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Shashwat School",
@@ -21484,7 +22084,11 @@
    "source_urls": []
   },
   "id": "shashwat-school-motera-distinct-from-shashwat-international-school-vatva-narol",
-  "slug": "shashwat-school-motera-distinct-from-shashwat-international-school-vatva-narol"
+  "slug": "shashwat-school-motera-distinct-from-shashwat-international-school-vatva-narol",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Green Lawns School",
@@ -21631,7 +22235,11 @@
    "source_urls": []
   },
   "id": "green-lawns-school-isanpur-primary-1-8-secondary-9-10-higher-secondary-11-12-uni",
-  "slug": "green-lawns-school-isanpur-primary-1-8-secondary-9-10-higher-secondary-11-12-uni"
+  "slug": "green-lawns-school-isanpur-primary-1-8-secondary-9-10-higher-secondary-11-12-uni",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Amrit Jyoti School",
@@ -21771,7 +22379,11 @@
    "source_urls": []
   },
   "id": "amrit-jyoti-school-ambawadi-pritamnagar-contact-also-listed-on-official-site-con",
-  "slug": "amrit-jyoti-school-ambawadi-pritamnagar-contact-also-listed-on-official-site-con"
+  "slug": "amrit-jyoti-school-ambawadi-pritamnagar-contact-also-listed-on-official-site-con",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Nutan Vidya Vihar Higher Secondary School",
@@ -21913,7 +22525,11 @@
    "source_urls": []
   },
   "id": "nutan-vidya-vihar-higher-secondary-school-ghatlodia-prabhat-chowk-english-primar",
-  "slug": "nutan-vidya-vihar-higher-secondary-school-ghatlodia-prabhat-chowk-english-primar"
+  "slug": "nutan-vidya-vihar-higher-secondary-school-ghatlodia-prabhat-chowk-english-primar",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "J.P. Primary School and J.P. High School",
@@ -22062,7 +22678,11 @@
    "source_urls": []
   },
   "id": "j-p-primary-school-and-j-p-high-school-dariyapur-dabgarwad",
-  "slug": "j-p-primary-school-and-j-p-high-school-dariyapur-dabgarwad"
+  "slug": "j-p-primary-school-and-j-p-high-school-dariyapur-dabgarwad",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Vijaynagar School (Vijayanagar)",
@@ -22213,7 +22833,11 @@
    "source_urls": []
   },
   "id": "vijaynagar-school-vijayanagar-naranpura-near-patrakar-colony",
-  "slug": "vijaynagar-school-vijayanagar-naranpura-near-patrakar-colony"
+  "slug": "vijaynagar-school-vijayanagar-naranpura-near-patrakar-colony",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Model School (Model High School, Gujarati Medium)",
@@ -22358,7 +22982,11 @@
    "source_urls": []
   },
   "id": "model-school-model-high-school-gujarati-medium-juhapura-vejalpur-sarkhej-road",
-  "slug": "model-school-model-high-school-gujarati-medium-juhapura-vejalpur-sarkhej-road"
+  "slug": "model-school-model-high-school-gujarati-medium-juhapura-vejalpur-sarkhej-road",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Akshar Vidhyalay",
@@ -22501,7 +23129,11 @@
    "source_urls": []
   },
   "id": "akshar-vidhyalay-saijpur-bogha-ankur-society-nh-8",
-  "slug": "akshar-vidhyalay-saijpur-bogha-ankur-society-nh-8"
+  "slug": "akshar-vidhyalay-saijpur-bogha-ankur-society-nh-8",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Ankur Hindi Vidhyalay and Ankur Hindi High School",
@@ -22648,7 +23280,11 @@
    "source_urls": []
   },
   "id": "ankur-hindi-vidhyalay-and-ankur-hindi-high-school-amraiwadi-chauhan-nagar",
-  "slug": "ankur-hindi-vidhyalay-and-ankur-hindi-high-school-amraiwadi-chauhan-nagar"
+  "slug": "ankur-hindi-vidhyalay-and-ankur-hindi-high-school-amraiwadi-chauhan-nagar",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "AES-AG School (A.G. Primary School and A.G. High School)",
@@ -22809,7 +23445,11 @@
    "source_urls": []
   },
   "id": "aes-ag-school-a-g-primary-school-and-a-g-high-school-navrangpura-university-road",
-  "slug": "aes-ag-school-a-g-primary-school-and-a-g-high-school-navrangpura-university-road"
+  "slug": "aes-ag-school-a-g-primary-school-and-a-g-high-school-navrangpura-university-road",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Paras Primary School (Paras School)",
@@ -22957,7 +23597,11 @@
    "source_urls": []
   },
   "id": "paras-primary-school-paras-school-bapunagar",
-  "slug": "paras-primary-school-paras-school-bapunagar"
+  "slug": "paras-primary-school-paras-school-bapunagar",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Shree Mahavir Vidhyalay",
@@ -23103,7 +23747,11 @@
    "source_urls": []
   },
   "id": "shree-mahavir-vidhyalay-isanpur-jay-ambe-society",
-  "slug": "shree-mahavir-vidhyalay-isanpur-jay-ambe-society"
+  "slug": "shree-mahavir-vidhyalay-isanpur-jay-ambe-society",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Saraswati Vidhyalaya",
@@ -23247,7 +23895,11 @@
    "source_urls": []
   },
   "id": "saraswati-vidhyalaya-bapunagar",
-  "slug": "saraswati-vidhyalaya-bapunagar"
+  "slug": "saraswati-vidhyalaya-bapunagar",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Sanskar Vidya Niketan (Sanskar Vinay Vidhya Vihar primary)",
@@ -23392,7 +24044,11 @@
    "source_urls": []
   },
   "id": "sanskar-vidya-niketan-sanskar-vinay-vidhya-vihar-primary-shahibaug-dafnala-cross",
-  "slug": "sanskar-vidya-niketan-sanskar-vinay-vidhya-vihar-primary-shahibaug-dafnala-cross"
+  "slug": "sanskar-vidya-niketan-sanskar-vinay-vidhya-vihar-primary-shahibaug-dafnala-cross",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "PM SHRI Kendriya Vidyalaya No. 2",
@@ -23502,11 +24158,12 @@
    },
    "contact": {
     "website": "https://ahmedabadcantt.kvs.ac.in/",
-    "email": null,
-    "phone": null,
+    "email": "kvssao@nic.in",
+    "phone": "+91-11-26858570",
     "alternate_phone": null,
     "address": "Aerodrome Road, Ahmedabad Cantt, Ahmedabad, Gujarat 380003",
-    "google_maps_query": "Aerodrome Road, Ahmedabad Cantt, Ahmedabad, Gujarat 380003"
+    "google_maps_query": "Aerodrome Road, Ahmedabad Cantt, Ahmedabad, Gujarat 380003",
+    "contact_source": "parent organisation; branch contact not published; source: https://kvs.gov.in/en/contact-us/"
    },
    "tags": [
     "CBSE",
@@ -23548,7 +24205,11 @@
    "source_urls": []
   },
   "id": "pm-shri-kendriya-vidyalaya-no-2-ahmedabad-cantonment-aerodrome-road",
-  "slug": "pm-shri-kendriya-vidyalaya-no-2-ahmedabad-cantonment-aerodrome-road"
+  "slug": "pm-shri-kendriya-vidyalaya-no-2-ahmedabad-cantonment-aerodrome-road",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Asian Global School",
@@ -23700,7 +24361,11 @@
    "source_urls": []
   },
   "id": "asian-global-school-chandkheda",
-  "slug": "asian-global-school-chandkheda"
+  "slug": "asian-global-school-chandkheda",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Crystal International Public School",
@@ -23850,7 +24515,11 @@
    "source_urls": []
   },
   "id": "crystal-international-public-school-vastral-sp-ring-road",
-  "slug": "crystal-international-public-school-vastral-sp-ring-road"
+  "slug": "crystal-international-public-school-vastral-sp-ring-road",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Pinnacle Public School",
@@ -24011,7 +24680,11 @@
    "source_urls": []
   },
   "id": "pinnacle-public-school-limbadia-nana-chiloda-gandhinagar-district-ahmedabad-corr",
-  "slug": "pinnacle-public-school-limbadia-nana-chiloda-gandhinagar-district-ahmedabad-corr"
+  "slug": "pinnacle-public-school-limbadia-nana-chiloda-gandhinagar-district-ahmedabad-corr",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Madhav International School",
@@ -24163,7 +24836,11 @@
    "source_urls": []
   },
   "id": "madhav-international-school-pranami-nagar-vastral",
-  "slug": "madhav-international-school-pranami-nagar-vastral"
+  "slug": "madhav-international-school-pranami-nagar-vastral",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Divine International School",
@@ -24311,7 +24988,11 @@
    "source_urls": []
   },
   "id": "divine-international-school-nikol-nikol-naroda-road",
-  "slug": "divine-international-school-nikol-nikol-naroda-road"
+  "slug": "divine-international-school-nikol-nikol-naroda-road",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Smt. K. N. Patel International School",
@@ -24462,7 +25143,11 @@
    "source_urls": []
   },
   "id": "smt-k-n-patel-international-school-gota",
-  "slug": "smt-k-n-patel-international-school-gota"
+  "slug": "smt-k-n-patel-international-school-gota",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "New Shayona International School",
@@ -24616,7 +25301,11 @@
    "source_urls": []
   },
   "id": "new-shayona-international-school-ghatlodia-shayona-city",
-  "slug": "new-shayona-international-school-ghatlodia-shayona-city"
+  "slug": "new-shayona-international-school-ghatlodia-shayona-city",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Shreemad School of Education",
@@ -24777,7 +25466,11 @@
    "source_urls": []
   },
   "id": "shreemad-school-of-education-huka-daskroi-east-ahmedabad",
-  "slug": "shreemad-school-of-education-huka-daskroi-east-ahmedabad"
+  "slug": "shreemad-school-of-education-huka-daskroi-east-ahmedabad",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "PM SHRI Kendriya Vidyalaya No. 1",
@@ -24928,7 +25621,11 @@
    "source_urls": []
   },
   "id": "pm-shri-kendriya-vidyalaya-no-1-sector-30-gandhinagar-gandhinagar-edge-labelled",
-  "slug": "pm-shri-kendriya-vidyalaya-no-1-sector-30-gandhinagar-gandhinagar-edge-labelled"
+  "slug": "pm-shri-kendriya-vidyalaya-no-1-sector-30-gandhinagar-gandhinagar-edge-labelled",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "St. Joseph English Primary School",
@@ -25071,7 +25768,11 @@
    "source_urls": []
   },
   "id": "st-joseph-english-primary-school-amraiwadi-khokhra-hatkeshwar-class-1-campus-dis",
-  "slug": "st-joseph-english-primary-school-amraiwadi-khokhra-hatkeshwar-class-1-campus-dis"
+  "slug": "st-joseph-english-primary-school-amraiwadi-khokhra-hatkeshwar-class-1-campus-dis",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Mother Teresa World School",
@@ -25218,7 +25919,11 @@
    "source_urls": []
   },
   "id": "mother-teresa-world-school-vadsar-near-air-force-station-gandhinagar-district-sg",
-  "slug": "mother-teresa-world-school-vadsar-near-air-force-station-gandhinagar-district-sg"
+  "slug": "mother-teresa-world-school-vadsar-near-air-force-station-gandhinagar-district-sg",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Don Bosco English School",
@@ -25360,7 +26065,11 @@
    "source_urls": []
   },
   "id": "don-bosco-english-school-jivraj-park-vejalpur-near-alka-park",
-  "slug": "don-bosco-english-school-jivraj-park-vejalpur-near-alka-park"
+  "slug": "don-bosco-english-school-jivraj-park-vejalpur-near-alka-park",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Sacred Heart School",
@@ -25501,7 +26210,11 @@
    "source_urls": []
   },
   "id": "sacred-heart-school-shahibaug-girdharnagar-rachana-school-road-meghaninagar-side",
-  "slug": "sacred-heart-school-shahibaug-girdharnagar-rachana-school-road-meghaninagar-side"
+  "slug": "sacred-heart-school-shahibaug-girdharnagar-rachana-school-road-meghaninagar-side",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Infant Jesus School",
@@ -25641,7 +26354,11 @@
    "source_urls": []
   },
   "id": "infant-jesus-school-kubernagar",
-  "slug": "infant-jesus-school-kubernagar"
+  "slug": "infant-jesus-school-kubernagar",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "St. Ann's High School",
@@ -25794,7 +26511,11 @@
    "source_urls": []
   },
   "id": "st-ann-s-high-school-sabarmati-kabir-chowk-distinct-from-st-ann-s-bopal-assigned",
-  "slug": "st-ann-s-high-school-sabarmati-kabir-chowk-distinct-from-st-ann-s-bopal-assigned"
+  "slug": "st-ann-s-high-school-sabarmati-kabir-chowk-distinct-from-st-ann-s-bopal-assigned",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "St. Aloysius English Primary and Secondary School",
@@ -25937,7 +26658,11 @@
    "source_urls": []
   },
   "id": "st-aloysius-english-primary-and-secondary-school-rajpur-gomtipur-english-medium",
-  "slug": "st-aloysius-english-primary-and-secondary-school-rajpur-gomtipur-english-medium"
+  "slug": "st-aloysius-english-primary-and-secondary-school-rajpur-gomtipur-english-medium",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Doon Castle International School",
@@ -26083,7 +26808,11 @@
    "source_urls": []
   },
   "id": "doon-castle-international-school-makarba-sg-highway-opp-ymca",
-  "slug": "doon-castle-international-school-makarba-sg-highway-opp-ymca"
+  "slug": "doon-castle-international-school-makarba-sg-highway-opp-ymca",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "St. Xavier Higher Secondary School",
@@ -26224,7 +26953,11 @@
    "source_urls": []
   },
   "id": "st-xavier-higher-secondary-school-sardarnagar-hansol-near-indira-bridge-distinct",
-  "slug": "st-xavier-higher-secondary-school-sardarnagar-hansol-near-indira-bridge-distinct"
+  "slug": "st-xavier-higher-secondary-school-sardarnagar-hansol-near-indira-bridge-distinct",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Lakshaya International School",
@@ -26372,7 +27105,11 @@
    "source_urls": []
   },
   "id": "lakshaya-international-school-sarkhej-sp-ring-road-opp-applewoods-township-shant",
-  "slug": "lakshaya-international-school-sarkhej-sp-ring-road-opp-applewoods-township-shant"
+  "slug": "lakshaya-international-school-sarkhej-sp-ring-road-opp-applewoods-township-shant",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Shree Narayana Guru Vidyalaya",
@@ -26485,11 +27222,12 @@
    },
    "contact": {
     "website": "https://www.shreenarayanaguru.in/",
-    "email": null,
+    "email": "info@shreenarayanaguru.in",
     "phone": "+91 79 26861696",
     "alternate_phone": null,
     "address": "Jodhpur Tekra, near ISRO SAC, Satellite, Ahmedabad, Gujarat 380015",
-    "google_maps_query": "Jodhpur Tekra, near ISRO SAC, Satellite, Ahmedabad, Gujarat 380015"
+    "google_maps_query": "Jodhpur Tekra, near ISRO SAC, Satellite, Ahmedabad, Gujarat 380015",
+    "contact_source": "parent organisation; branch contact not published; source: https://www.shreenarayanaguru.in/"
    },
    "tags": [
     "GSEB",
@@ -26528,7 +27266,11 @@
    "source_urls": []
   },
   "id": "shree-narayana-guru-vidyalaya-jodhpur-tekra-satellite-english-medium-unit-distin",
-  "slug": "shree-narayana-guru-vidyalaya-jodhpur-tekra-satellite-english-medium-unit-distin"
+  "slug": "shree-narayana-guru-vidyalaya-jodhpur-tekra-satellite-english-medium-unit-distin",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Sardar Patel Vidhyalay",
@@ -26676,7 +27418,11 @@
    "source_urls": []
   },
   "id": "sardar-patel-vidhyalay-krishnanagar-saijpur-bogha-english-medium-primary-unit-cl",
-  "slug": "sardar-patel-vidhyalay-krishnanagar-saijpur-bogha-english-medium-primary-unit-cl"
+  "slug": "sardar-patel-vidhyalay-krishnanagar-saijpur-bogha-english-medium-primary-unit-cl",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Gyanjyot Public School",
@@ -26826,7 +27572,11 @@
    "source_urls": []
   },
   "id": "gyanjyot-public-school-bopal-english-medium-primary-unit-classes-1-8-plus-second",
-  "slug": "gyanjyot-public-school-bopal-english-medium-primary-unit-classes-1-8-plus-second"
+  "slug": "gyanjyot-public-school-bopal-english-medium-primary-unit-classes-1-8-plus-second",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Lotus School",
@@ -26977,7 +27727,11 @@
    "source_urls": []
   },
   "id": "lotus-school-satellite-jodhpur-gam-road-substitute-for-navkar-public-school-see",
-  "slug": "lotus-school-satellite-jodhpur-gam-road-substitute-for-navkar-public-school-see"
+  "slug": "lotus-school-satellite-jodhpur-gam-road-substitute-for-navkar-public-school-see",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Bright International School",
@@ -27130,7 +27884,11 @@
    "source_urls": []
   },
   "id": "bright-international-school-nana-chiloda-s-p-ring-road-gandhinagar-district-edge",
-  "slug": "bright-international-school-nana-chiloda-s-p-ring-road-gandhinagar-district-edge"
+  "slug": "bright-international-school-nana-chiloda-s-p-ring-road-gandhinagar-district-edge",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Little Flower School",
@@ -27277,7 +28035,11 @@
    "source_urls": []
   },
   "id": "little-flower-school-paldi-girls-only-primary-upper-primary-unit-classes-1-8-plu",
-  "slug": "little-flower-school-paldi-girls-only-primary-upper-primary-unit-classes-1-8-plu"
+  "slug": "little-flower-school-paldi-girls-only-primary-upper-primary-unit-classes-1-8-plu",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Gyanodaya English Primary School",
@@ -27423,7 +28185,11 @@
    "source_urls": []
   },
   "id": "gyanodaya-english-primary-school-madhupura-classes-1-8-distinct-from-gyanoday-sc",
-  "slug": "gyanodaya-english-primary-school-madhupura-classes-1-8-distinct-from-gyanoday-sc"
+  "slug": "gyanodaya-english-primary-school-madhupura-classes-1-8-distinct-from-gyanoday-sc",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Vidhyabharti Hindi Primary School",
@@ -27565,7 +28331,11 @@
    "source_urls": []
   },
   "id": "vidhyabharti-hindi-primary-school-amraiwadi-bhaipura-hatkeshwar-hindi-medium-cla",
-  "slug": "vidhyabharti-hindi-primary-school-amraiwadi-bhaipura-hatkeshwar-hindi-medium-cla"
+  "slug": "vidhyabharti-hindi-primary-school-amraiwadi-bhaipura-hatkeshwar-hindi-medium-cla",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Shishu Vidhya Mandir",
@@ -27708,7 +28478,11 @@
    "source_urls": []
   },
   "id": "shishu-vidhya-mandir-ghatlodiya-english-medium-classes-1-8-assigned-shishu-mandi",
-  "slug": "shishu-vidhya-mandir-ghatlodiya-english-medium-classes-1-8-assigned-shishu-mandi"
+  "slug": "shishu-vidhya-mandir-ghatlodiya-english-medium-classes-1-8-assigned-shishu-mandi",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Nalanda Vidyalay",
@@ -27862,7 +28636,11 @@
    "source_urls": []
   },
   "id": "nalanda-vidyalay-ghatlodia-chanakyapuri-english-and-gujarati-medium-units",
-  "slug": "nalanda-vidyalay-ghatlodia-chanakyapuri-english-and-gujarati-medium-units"
+  "slug": "nalanda-vidyalay-ghatlodia-chanakyapuri-english-and-gujarati-medium-units",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Varahi English School",
@@ -28007,7 +28785,11 @@
    "source_urls": []
   },
   "id": "varahi-english-school-d-cabin-sabarmati-primary-upper-primary-unit-related-engli",
-  "slug": "varahi-english-school-d-cabin-sabarmati-primary-upper-primary-unit-related-engli"
+  "slug": "varahi-english-school-d-cabin-sabarmati-primary-upper-primary-unit-related-engli",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Raja Ram Vidya Vihar English Medium Senior Secondary School",
@@ -28151,7 +28933,11 @@
    "source_urls": []
   },
   "id": "raja-ram-vidya-vihar-english-medium-senior-secondary-school-vatva-english-medium",
-  "slug": "raja-ram-vidya-vihar-english-medium-senior-secondary-school-vatva-english-medium"
+  "slug": "raja-ram-vidya-vihar-english-medium-senior-secondary-school-vatva-english-medium",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Nest Public School",
@@ -28296,7 +29082,11 @@
    "source_urls": []
   },
   "id": "nest-public-school-nirnay-nagar-campus-dp-campus-group-has-multiple-campuses",
-  "slug": "nest-public-school-nirnay-nagar-campus-dp-campus-group-has-multiple-campuses"
+  "slug": "nest-public-school-nirnay-nagar-campus-dp-campus-group-has-multiple-campuses",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Amba School for Excellence",
@@ -28456,7 +29246,11 @@
    "source_urls": []
   },
   "id": "amba-school-for-excellence-adalaj-amba-township-gandhinagar-edge-of-ahmedabad-co",
-  "slug": "amba-school-for-excellence-adalaj-amba-township-gandhinagar-edge-of-ahmedabad-co"
+  "slug": "amba-school-for-excellence-adalaj-amba-township-gandhinagar-edge-of-ahmedabad-co",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Shree Swaminarayan International School",
@@ -28606,7 +29400,11 @@
    "source_urls": []
   },
   "id": "shree-swaminarayan-international-school-ranip-cbse-secondary-unit-plus-gseb-engl",
-  "slug": "shree-swaminarayan-international-school-ranip-cbse-secondary-unit-plus-gseb-engl"
+  "slug": "shree-swaminarayan-international-school-ranip-cbse-secondary-unit-plus-gseb-engl",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Image English School",
@@ -28754,7 +29552,11 @@
    "source_urls": []
   },
   "id": "image-english-school-isanpur",
-  "slug": "image-english-school-isanpur"
+  "slug": "image-english-school-isanpur",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "AIM International School",
@@ -28896,7 +29698,11 @@
    "source_urls": []
   },
   "id": "aim-international-school-vatva-narol-vatva-lambha-canal-road",
-  "slug": "aim-international-school-vatva-narol-vatva-lambha-canal-road"
+  "slug": "aim-international-school-vatva-narol-vatva-lambha-canal-road",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Green Valley School for Children",
@@ -29056,7 +29862,11 @@
    "source_urls": []
   },
   "id": "green-valley-school-for-children-lekawada-gandhinagar-ahmedabad-gandhinagar-corr",
-  "slug": "green-valley-school-for-children-lekawada-gandhinagar-ahmedabad-gandhinagar-corr"
+  "slug": "green-valley-school-for-children-lekawada-gandhinagar-ahmedabad-gandhinagar-corr",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Aadharshila School",
@@ -29211,7 +30021,11 @@
    "source_urls": []
   },
   "id": "aadharshila-school-valad-gandhinagar-ahmedabad-himmatnagar-nh-8-corridor-labelle",
-  "slug": "aadharshila-school-valad-gandhinagar-ahmedabad-himmatnagar-nh-8-corridor-labelle"
+  "slug": "aadharshila-school-valad-gandhinagar-ahmedabad-himmatnagar-nh-8-corridor-labelle",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "school_name": "Om Landmark School",
@@ -29371,6 +30185,10 @@
    "source_urls": []
   },
   "id": "om-landmark-school-mota-chiloda-gandhinagar-nh-8-ahmedabad-himmatnagar-corridor",
-  "slug": "om-landmark-school-mota-chiloda-gandhinagar-nh-8-ahmedabad-himmatnagar-corridor"
+  "slug": "om-landmark-school-mota-chiloda-gandhinagar-nh-8-ahmedabad-himmatnagar-corridor",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  }
 ]
