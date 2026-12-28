@@ -564,7 +564,7 @@ background:var(--acc);color:var(--accink);border-radius:999px;padding:14px 22px;
  #pms-chat .pms-panel{animation:pmschat .22s ease-out}
  @keyframes pmschat{from{transform:translateY(28px);opacity:.5}to{transform:none;opacity:1}}
 }
-.pms-head{padding:16px 18px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+.pms-head{flex:none;padding:16px 18px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
 .pms-head-row{display:flex;align-items:flex-start;gap:10px}
 .pms-head h2{margin:0;font-size:19px;line-height:1.25}
 .pms-head .pms-sub{margin:2px 0 0;font-size:13px;color:var(--mut);line-height:1.4}
@@ -572,7 +572,7 @@ background:var(--acc);color:var(--accink);border-radius:999px;padding:14px 22px;
 .pms-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border-radius:999px;padding:4px;margin-top:14px}
 .pms-tabs button{border-radius:999px;padding:10px 8px;font-weight:500;font-size:14.5px;color:var(--mut);min-height:44px}
 .pms-tabs button[aria-selected="true"]{background:var(--panel);color:var(--acc);box-shadow:var(--shadow)}
-.pms-body{flex:1;overflow-y:auto;padding:16px 16px 8px;overscroll-behavior:contain}
+.pms-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 16px 8px;overscroll-behavior:contain}
 .pms-msg{max-width:92%;margin:0 0 12px;padding:12px 15px;border-radius:20px;line-height:1.5;font-size:15px;overflow-wrap:anywhere}
 .pms-msg.bot{background:var(--surface);border-bottom-left-radius:6px}
 .pms-msg.user{background:var(--acc);color:var(--accink);margin-left:auto;border-bottom-right-radius:6px;white-space:pre-wrap}
@@ -590,13 +590,16 @@ background:var(--acc);color:var(--accink);border-radius:999px;padding:14px 22px;
 .pms-result .pr-meta{font-size:13px;color:var(--mut);line-height:1.45;display:block;margin-top:2px}
 .pms-result .pr-facts{font-size:13.5px;line-height:1.5;display:block;margin-top:7px}
 .pms-result .pr-go{color:var(--acc);font-weight:500;font-size:13.5px;display:block;margin-top:7px}
-.pms-foot{border-top:1px solid var(--line);background:var(--panel);padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pms-foot{flex:0 1 auto;min-height:0;max-height:min(80%,640px);display:flex;flex-direction:column;border-top:1px solid var(--line);background:var(--panel);padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pms-form-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:grid;gap:12px;align-content:start;padding:2px 2px 10px}
+.pms-actions-sticky{flex:none;border-top:1px solid var(--line);background:var(--panel);padding-top:12px;margin-top:0}
+.pms-why{color:var(--acc);font-weight:500}
 .pms-composer{display:flex;gap:8px;align-items:flex-end}
 .pms-composer textarea{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:22px;padding:12px 16px;font:inherit;font-size:16px;color:var(--ink);resize:none;max-height:110px;line-height:1.4}
 .pms-composer textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accsoft2)}
 .pms-send{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center}
 .pms-send[disabled]{opacity:.45;cursor:not-allowed}
-.pms-form{display:grid;gap:12px}
+.pms-form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .pms-form label{font-size:13.5px;font-weight:500;color:var(--mut);display:grid;gap:6px}
 .pms-form input,.pms-form select,.pms-form textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);font-weight:400}
 .pms-form textarea{resize:vertical;min-height:84px;line-height:1.45}
@@ -616,6 +619,8 @@ background:var(--acc);color:var(--accink);border-radius:999px;padding:14px 22px;
 @media (max-width:900px){
  #pms-chat .pms-panel{left:0;right:0;bottom:0;width:auto;height:100dvh;border:none;border-radius:0}
  .pms-body{padding:16px 14px 8px}
+ .pms-foot{max-height:82%}
+ .pms-form textarea{min-height:64px}
  .pms-msg{max-width:96%}
 }
 @media print{#pms-fab,#pms-chat{display:none!important}}
