@@ -1,0 +1,658 @@
+{
+ "quiz": {
+  "title": "Which board fits your child?",
+  "disclaimer": "Guidance, not a verdict. Board is only one factor; the specific school, teachers, commute, fees over 12 years and your child's temperament matter more. Verify authorisation/affiliation and admissions directly with shortlisted schools.",
+  "max_possible": {
+   "gseb": 28,
+   "cbse": 36,
+   "cisce": 28,
+   "cambridge": 26,
+   "ib": 33,
+   "nios": 27
+  },
+  "questions": [
+   {
+    "id": "learning_style",
+    "decision_dimension": "Learning style",
+    "why_this_matters": "Boards differ most in daily classroom method: inquiry/projects vs textbook structure vs detailed reading.",
+    "question": "How does your child learn best right now?",
+    "options": [
+     {
+      "label": "Asking questions, exploring, making projects",
+      "scores": {
+       "ib": 3,
+       "cambridge": 2,
+       "cisce": 1,
+       "nios": 1
+      }
+     },
+     {
+      "label": "Clear structure, textbooks, regular tests",
+      "scores": {
+       "cbse": 3,
+       "gseb": 2,
+       "cisce": 1
+      }
+     },
+     {
+      "label": "Reading, language and detailed study",
+      "scores": {
+       "cisce": 3,
+       "ib": 1,
+       "cambridge": 1
+      }
+     },
+     {
+      "label": "Too young to tell — keep options open",
+      "scores": {
+       "cbse": 2,
+       "cambridge": 1,
+       "cisce": 1
+      }
+     }
+    ],
+    "counterfactual_template": "If your child's learning style were '{option}' instead, {board} would gain +{gain} points."
+   },
+   {
+    "id": "homework_assessment",
+    "decision_dimension": "Homework & assessment",
+    "why_this_matters": "Homework load and how progress is judged affect family life every week, not just exam years.",
+    "question": "What homework and assessment style suits your family?",
+    "options": [
+     {
+      "label": "Regular homework, frequent tests, clear marks",
+      "scores": {
+       "cbse": 3,
+       "gseb": 2,
+       "cisce": 1
+      }
+     },
+     {
+      "label": "Projects, presentations and reflection over rote homework",
+      "scores": {
+       "ib": 3,
+       "cambridge": 2,
+       "nios": 2
+      }
+     },
+     {
+      "label": "Detailed reading and long written assignments",
+      "scores": {
+       "cisce": 3,
+       "ib": 1
+      }
+     },
+     {
+      "label": "Light homework in early years, rigour later",
+      "scores": {
+       "cambridge": 2,
+       "ib": 1,
+       "gseb": 1,
+       "nios": 1
+      }
+     }
+    ],
+    "counterfactual_template": "If your family preferred '{option}' for homework/assessment, {board} would gain +{gain} points."
+   },
+   {
+    "id": "exam_pressure",
+    "decision_dimension": "Exam pressure & workload",
+    "why_this_matters": "Some boards concentrate stakes in board exams; others spread assessment across coursework and internal evaluation.",
+    "question": "How does your child handle exam pressure and workload?",
+    "options": [
+     {
+      "label": "Thrives with clear exams and competition",
+      "scores": {
+       "cbse": 2,
+       "cisce": 2,
+       "gseb": 1
+      }
+     },
+     {
+      "label": "Does better with continuous assessment and projects",
+      "scores": {
+       "ib": 2,
+       "cambridge": 2,
+       "nios": 3
+      }
+     },
+     {
+      "label": "Needs lower pressure in the early years",
+      "scores": {
+       "gseb": 2,
+       "ib": 1,
+       "nios": 2
+      }
+     },
+     {
+      "label": "Can handle a heavy workload when interested",
+      "scores": {
+       "ib": 2,
+       "cisce": 2,
+       "cambridge": 1
+      }
+     }
+    ],
+    "counterfactual_template": "If your child handled pressure as '{option}', {board} would gain +{gain} points."
+   },
+   {
+    "id": "budget",
+    "decision_dimension": "Budget",
+    "why_this_matters": "Researched Class 1 medians in Ahmedabad: GSEB ~₹29k, CBSE ~₹67k, CISCE ~₹92k, Cambridge ~₹1.9L, IB ~₹2.0L (small samples for some boards). Fees rise by senior classes, so budget for 12 years.",
+    "question": "What annual fee budget can you sustain for 12 years, not just Class 1?",
+    "options": [
+     {
+      "label": "Under ₹60,000 a year",
+      "scores": {
+       "gseb": 3,
+       "cbse": 2,
+       "nios": 3
+      }
+     },
+     {
+      "label": "₹60,000–₹1.2 lakh a year",
+      "scores": {
+       "cbse": 3,
+       "cisce": 2,
+       "gseb": 1,
+       "nios": 1
+      }
+     },
+     {
+      "label": "₹1.2–₹2.5 lakh a year",
+      "scores": {
+       "cisce": 2,
+       "cambridge": 2,
+       "ib": 2,
+       "cbse": 1
+      }
+     },
+     {
+      "label": "Above ₹2.5 lakh if the value is clear",
+      "scores": {
+       "ib": 3,
+       "cambridge": 3
+      }
+     }
+    ],
+    "counterfactual_template": "If your sustainable budget were '{option}', {board} would gain +{gain} points. Reconsider whether the higher fee buys outcomes you actually want."
+   },
+   {
+    "id": "foreign_study",
+    "decision_dimension": "End goal: foreign study",
+    "why_this_matters": "IB and Cambridge are designed for international recognition; Indian boards can still lead abroad but need more bridging (subject choices, tests, predicted grades).",
+    "question": "How likely is undergraduate study outside India after Class 12?",
+    "options": [
+     {
+      "label": "Very likely / already planned",
+      "scores": {
+       "ib": 3,
+       "cambridge": 3
+      }
+     },
+     {
+      "label": "Possible — keep the door open",
+      "scores": {
+       "cambridge": 2,
+       "ib": 2,
+       "cisce": 1,
+       "cbse": 1
+      }
+     },
+     {
+      "label": "Unlikely — India first",
+      "scores": {
+       "cbse": 3,
+       "gseb": 2,
+       "cisce": 1,
+       "nios": 1
+      }
+     },
+     {
+      "label": "No idea yet",
+      "scores": {
+       "cbse": 2,
+       "cambridge": 1,
+       "cisce": 1
+      }
+     }
+    ],
+    "counterfactual_template": "If foreign study after Class 12 were '{option}' instead, {board} would gain +{gain} points."
+   },
+   {
+    "id": "neet_jee",
+    "decision_dimension": "End goal: NEET/JEE",
+    "why_this_matters": "Eligibility is board-neutral, but syllabus alignment differs: CBSE is closest to NCERT-based NEET/JEE; IB's two-science diploma can block NEET subject requirements.",
+    "question": "How important are NEET (medicine) or JEE (IIT/NIT engineering)?",
+    "options": [
+     {
+      "label": "Primary goal",
+      "scores": {
+       "cbse": 4,
+       "gseb": 2,
+       "nios": 2
+      }
+     },
+     {
+      "label": "Important option to keep open",
+      "scores": {
+       "cbse": 3,
+       "gseb": 1,
+       "cisce": 1,
+       "nios": 1
+      }
+     },
+     {
+      "label": "Possible, but not dominant",
+      "scores": {
+       "cisce": 2,
+       "cbse": 1,
+       "cambridge": 1
+      }
+     },
+     {
+      "label": "Not a goal",
+      "scores": {
+       "ib": 2,
+       "cambridge": 2,
+       "cisce": 1
+      }
+     }
+    ],
+    "counterfactual_template": "If NEET/JEE importance were '{option}', {board} would gain +{gain} points."
+   },
+   {
+    "id": "home_language_gujarati",
+    "decision_dimension": "Language at home & Gujarati",
+    "why_this_matters": "GSEB protects Gujarati literacy best; CBSE offers Gujarati as a subject; IB/Cambridge/CISCE are English-dominant with limited Gujarati.",
+    "question": "What language is spoken at home, and how important is Gujarati literacy?",
+    "options": [
+     {
+      "label": "Gujarati at home; strong Gujarati literacy is very important",
+      "scores": {
+       "gseb": 4,
+       "cbse": 1
+      }
+     },
+     {
+      "label": "Gujarati/Hindi at home; Gujarati as a subject is enough",
+      "scores": {
+       "cbse": 2,
+       "gseb": 1,
+       "cisce": 1
+      }
+     },
+     {
+      "label": "English is already common at home; Gujarati is nice to have",
+      "scores": {
+       "cisce": 2,
+       "cambridge": 2,
+       "ib": 2
+      }
+     },
+     {
+      "label": "We want English plus an additional foreign language",
+      "scores": {
+       "ib": 3,
+       "cambridge": 1
+      }
+     }
+    ],
+    "counterfactual_template": "If your language priority were '{option}', {board} would gain +{gain} points."
+   },
+   {
+    "id": "english_ambition",
+    "decision_dimension": "English ambition",
+    "why_this_matters": "CISCE, IB and Cambridge typically demand and build the most polished English writing; GSEB English-medium varies widely by school.",
+    "question": "How important is polished English fluency and writing?",
+    "options": [
+     {
+      "label": "Top priority — academic English writing matters most",
+      "scores": {
+       "cisce": 3,
+       "ib": 2,
+       "cambridge": 2
+      }
+     },
+     {
+      "label": "Important, alongside Gujarati/Hindi",
+      "scores": {
+       "cbse": 2,
+       "cisce": 1,
+       "gseb": 1
+      }
+     },
+     {
+      "label": "Functional English is enough",
+      "scores": {
+       "gseb": 2,
+       "cbse": 1
+      }
+     },
+     {
+      "label": "English plus global communication and presentation",
+      "scores": {
+       "ib": 3,
+       "cambridge": 2
+      }
+     }
+    ],
+    "counterfactual_template": "If your English ambition were '{option}', {board} would gain +{gain} points."
+   },
+   {
+    "id": "relocation_mobility",
+    "decision_dimension": "Relocation & mobility",
+    "why_this_matters": "CBSE transfers easiest within India; IB/Cambridge transfer best internationally; GSEB is Gujarat-bound; NIOS is location-flexible.",
+    "question": "How likely is your family to relocate in the next 10 years?",
+    "options": [
+     {
+      "label": "Outside India is possible",
+      "scores": {
+       "ib": 3,
+       "cambridge": 2
+      }
+     },
+     {
+      "label": "Within India is likely",
+      "scores": {
+       "cbse": 3,
+       "cisce": 1
+      }
+     },
+     {
+      "label": "Staying in Gujarat / Ahmedabad",
+      "scores": {
+       "gseb": 2,
+       "cbse": 1,
+       "cisce": 1
+      }
+     },
+     {
+      "label": "Uncertain — flexibility matters most",
+      "scores": {
+       "cbse": 2,
+       "nios": 2,
+       "ib": 1
+      }
+     }
+    ],
+    "counterfactual_template": "If your relocation outlook were '{option}', {board} would gain +{gain} points."
+   },
+   {
+    "id": "subject_breadth",
+    "decision_dimension": "Subject breadth & choice",
+    "why_this_matters": "IB keeps six subject groups to 18; CISCE is broad and detailed; CBSE/GSEB stream earlier into Science/Commerce/Arts; NIOS allows unusual combinations.",
+    "question": "Which subject path do you want for Classes 9–12?",
+    "options": [
+     {
+      "label": "Broad subjects kept open till 18, no early streaming",
+      "scores": {
+       "ib": 3,
+       "cisce": 1,
+       "cambridge": 1
+      }
+     },
+     {
+      "label": "Science depth for competitive exams",
+      "scores": {
+       "cbse": 3,
+       "gseb": 2
+      }
+     },
+     {
+      "label": "Broad humanities, languages and commerce options",
+      "scores": {
+       "cisce": 3,
+       "cbse": 1
+      }
+     },
+     {
+      "label": "Flexible/unusual subject combinations, self-paced",
+      "scores": {
+       "nios": 3,
+       "cambridge": 1
+      }
+     }
+    ],
+    "counterfactual_template": "If your preferred subject path were '{option}', {board} would gain +{gain} points."
+   },
+   {
+    "id": "extracurricular",
+    "decision_dimension": "Extracurricular breadth",
+    "why_this_matters": "IB/Cambridge build CAS/creativity and research into the programme; CISCE schools often have strong co-curriculars; CBSE/GSEB vary by school; homeschool families arrange their own.",
+    "question": "What extracurricular life do you want built into schooling?",
+    "options": [
+     {
+      "label": "Sports, arts, service and research built into the programme",
+      "scores": {
+       "ib": 3,
+       "cambridge": 2,
+       "cisce": 1
+      }
+     },
+     {
+      "label": "Strong school clubs, sports and cultural activities",
+      "scores": {
+       "cisce": 2,
+       "cbse": 2,
+       "cambridge": 1
+      }
+     },
+     {
+      "label": "Olympiads and academic competitions first",
+      "scores": {
+       "cbse": 3,
+       "gseb": 1
+      }
+     },
+     {
+      "label": "We will arrange activities outside school ourselves",
+      "scores": {
+       "nios": 3,
+       "gseb": 1
+      },
+      "homeschool_signal": 2
+     }
+    ],
+    "counterfactual_template": "If your extracurricular preference were '{option}', {board} would gain +{gain} points."
+   },
+   {
+    "id": "commute_availability",
+    "decision_dimension": "Commute & availability",
+    "why_this_matters": "A theoretically better board loses to a good nearby school: long commutes cost sleep, play and family time for 12 years. Verified authorisation matters for IB/Cambridge.",
+    "question": "What commute and school availability is realistic for your family?",
+    "options": [
+     {
+      "label": "Only schools within ~30 minutes; mostly GSEB/CBSE nearby",
+      "scores": {
+       "gseb": 2,
+       "cbse": 2
+      }
+     },
+     {
+      "label": "Up to ~45 minutes; good CBSE/CISCE options nearby",
+      "scores": {
+       "cbse": 2,
+       "cisce": 2
+      }
+     },
+     {
+      "label": "A verified Cambridge/IB school is nearby and reachable",
+      "scores": {
+       "cambridge": 2,
+       "ib": 2
+      }
+     },
+     {
+      "label": "We would move home or accept a long commute for the right school",
+      "scores": {
+       "ib": 1,
+       "cambridge": 1,
+       "cisce": 1,
+       "nios": 1
+      }
+     }
+    ],
+    "counterfactual_template": "If your commute/availability reality were '{option}', {board} would gain +{gain} points. Reconsider commute before board prestige."
+   },
+   {
+    "id": "parent_time",
+    "decision_dimension": "Parent time",
+    "why_this_matters": "Homeschooling/NIOS only works with sustained parent teaching and organising time; school boards differ less here, so this mainly tests the homeschool path.",
+    "question": "Can a parent give focused teaching/organising time most days, for years?",
+    "options": [
+     {
+      "label": "Yes — 2+ hours daily; we want to teach at home",
+      "scores": {
+       "nios": 3
+      },
+      "homeschool_signal": 3
+     },
+     {
+      "label": "Some time, with tutors/classes helping",
+      "scores": {
+       "nios": 2
+      },
+      "homeschool_signal": 2
+     },
+     {
+      "label": "Limited time — school must do the teaching",
+      "scores": {
+       "cbse": 1,
+       "gseb": 1,
+       "cisce": 1
+      },
+      "homeschool_signal": 0
+     },
+     {
+      "label": "No — both parents fully occupied",
+      "scores": {
+       "cbse": 1,
+       "cisce": 1
+      },
+      "homeschool_signal": -2
+     }
+    ],
+    "counterfactual_template": "If parent time available were '{option}', {board} would gain +{gain} points."
+   },
+   {
+    "id": "child_social",
+    "decision_dimension": "Child temperament & social needs",
+    "why_this_matters": "Daily peers and routine suit most children; a smaller/self-arranged social world suits some and harms others. This also tests homeschool fit.",
+    "question": "How does your child do with peers and external structure?",
+    "options": [
+     {
+      "label": "Needs daily peers, routine and teachers",
+      "scores": {
+       "cbse": 2,
+       "cisce": 1,
+       "gseb": 1
+      },
+      "homeschool_signal": -2
+     },
+     {
+      "label": "Happy with smaller groups and activities we arrange",
+      "scores": {
+       "nios": 2
+      },
+      "homeschool_signal": 2
+     },
+     {
+      "label": "School environment is currently harming learning or health",
+      "scores": {
+       "nios": 3
+      },
+      "homeschool_signal": 3
+     },
+     {
+      "label": "Too young to tell",
+      "scores": {
+       "cbse": 1,
+       "cambridge": 1
+      },
+      "homeschool_signal": 0
+     }
+    ],
+    "counterfactual_template": "If your child's social/structure needs were '{option}', {board} would gain +{gain} points."
+   }
+  ]
+ },
+ "board_names": {
+  "gseb": "GSEB",
+  "cbse": "CBSE",
+  "cisce": "CISCE (ICSE/ISC)",
+  "cambridge": "Cambridge",
+  "ib": "IB",
+  "nios": "NIOS"
+ },
+ "branch_question": {
+  "question": "Are you open to switching boards mid-education?",
+  "note": "Many families start in one board and move later — for NEET/JEE alignment, foreign study, cost, relocation or fit. If you are open to it, five extra questions at the end build a switch plan with the right class to move. If not, the quiz stays exactly as it was.",
+  "options": [
+   "Yes — a planned switch is likely",
+   "Maybe — if it clearly helps",
+   "No — one board throughout",
+   "Not sure yet"
+  ]
+ },
+ "switch_questions": [
+  {
+   "id": "switch_reason",
+   "question": "What is the main reason you would switch?",
+   "options": [
+    "Foreign education later",
+    "NEET / JEE preparation",
+    "Lower cost, or better value",
+    "Child struggling — or ready for more challenge",
+    "Relocation (city or country move)",
+    "Language — e.g. Gujarati / English balance",
+    "School availability near home",
+    "Curriculum fit / learning style"
+   ]
+  },
+  {
+   "id": "switch_when",
+   "question": "When would you consider switching?",
+   "options": [
+    "Early primary (Classes 1–5)",
+    "Middle school (Classes 6–8)",
+    "Before Class 9",
+    "After Class 10, into Class 11",
+    "Whenever needed — no fixed plan"
+   ]
+  },
+  {
+   "id": "switch_disruption",
+   "question": "How much disruption can your child handle?",
+   "options": [
+    "Adapts easily to new places and routines",
+    "Needs about a term to settle",
+    "Sensitive to change — minimise disruption"
+   ]
+  },
+  {
+   "id": "switch_budget",
+   "question": "What happens to the budget at the switch?",
+   "options": [
+    "Can increase significantly",
+    "Similar budget",
+    "Need lower fees after switching"
+   ]
+  },
+  {
+   "id": "switch_goal",
+   "question": "What is the end goal after Class 12?",
+   "options": [
+    "India professional courses — NEET / JEE",
+    "Indian university (other degrees)",
+    "Foreign university",
+    "Undecided"
+   ]
+  }
+ ],
+ "constraints": {
+  "budget": "Budget is a real constraint, not a preference to flip — only reconsider it if the money genuinely changes, sustained over 12 years.",
+  "parent_time": "Parent time is a real constraint, not a preference to flip — only reconsider it if an adult can truly give that time for years.",
+  "child_social": "Your child’s temperament and social needs are a constraint to respect, not a preference to flip."
+ }
+}

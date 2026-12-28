@@ -1,0 +1,35 @@
+{
+ "boards": [
+  {
+   "id": "gseb",
+   "name": "GSEB",
+   "full_name": "Gujarat Secondary and Higher Secondary Education Board"
+  },
+  {
+   "id": "cbse",
+   "name": "CBSE",
+   "full_name": "Central Board of Secondary Education"
+  },
+  {
+   "id": "cisce",
+   "name": "CISCE (ICSE/ISC)",
+   "full_name": "Council for the Indian School Certificate Examinations"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "full_name": "Cambridge Assessment International Education"
+  },
+  {
+   "id": "ib",
+   "name": "IB",
+   "full_name": "International Baccalaureate"
+  },
+  {
+   "id": "nios",
+   "name": "NIOS",
+   "full_name": "National Institute of Open Schooling"
+  }
+ ],
+ "note": "Board guide content is rendered in index.html; quiz scoring data lives in data/quiz.json. Class 1 median fees from PinMySchool 200-school research (small samples labelled in app)."
+}
