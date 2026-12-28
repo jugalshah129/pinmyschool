@@ -133,7 +133,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "bachpan-play-school-chharodi"
+  "slug": "bachpan-play-school-chharodi",
+  "instagram_url": "https://www.instagram.com/bachpan_playschool_chharodi/",
+  "instagram_handle": "bachpan_playschool_chharodi",
+  "instagram_source": "Instagram profile name 'Bachpan Play School Chharodi', Chharodi address and chharodi.bachpanglobal.in link: https://www.instagram.com/bachpan_playschool_chharodi/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Bachpan Play School - Ghodasar",
@@ -272,7 +276,11 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "bachpan-play-school-ghodasar"
+  "slug": "bachpan-play-school-ghodasar",
+  "instagram_url": "https://www.instagram.com/bachpanghodasar/",
+  "instagram_handle": "bachpanghodasar",
+  "instagram_source": "Instagram profile name 'Bachpan Ghodasar' with Ghodasar campus address: https://www.instagram.com/bachpanghodasar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Bachpan Play School - Jagatpur",
@@ -412,7 +420,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "bachpan-play-school-jagatpur"
+  "slug": "bachpan-play-school-jagatpur",
+  "instagram_url": "https://www.instagram.com/bachpanpreschooljagatpur/",
+  "instagram_handle": "bachpanpreschooljagatpur",
+  "instagram_source": "Instagram profile name 'Bachpan Preschool Jagatpur' linking jagatpur.bachpanglobal.in: https://www.instagram.com/bachpanpreschooljagatpur/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Bachpan Play School - Lambha",
@@ -551,7 +563,11 @@
   "_zone": "South",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "bachpan-play-school-lambha"
+  "slug": "bachpan-play-school-lambha",
+  "instagram_url": "https://www.instagram.com/bachpanplayschoollambha/",
+  "instagram_handle": "bachpanplayschoollambha",
+  "instagram_source": "Instagram profile 'Bachpan Play School 3229 Lambha', bio gives Lambha, Ahmedabad address: https://www.instagram.com/bachpanplayschoollambha/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Bachpan Play School - Maninagar",
@@ -690,7 +706,11 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "bachpan-play-school-maninagar"
+  "slug": "bachpan-play-school-maninagar",
+  "instagram_url": "https://www.instagram.com/bachpanmaninagar/",
+  "instagram_handle": "bachpanmaninagar",
+  "instagram_source": "Instagram profile name 'Bachpan Maninagar': https://www.instagram.com/bachpanmaninagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Bachpan Play School - New CG Road, Chandkheda",
@@ -826,7 +846,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "bachpan-play-school-new-cg-road-chandkheda"
+  "slug": "bachpan-play-school-new-cg-road-chandkheda",
+  "instagram_url": "https://www.instagram.com/bachpanglobal/",
+  "instagram_handle": "bachpanglobal",
+  "instagram_source": "No verified branch account found; chain profile 'Bachpan Play School' (1300+ branches) links bachpanglobal.com: https://www.instagram.com/bachpanglobal/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Bachpan Play School - Sarkhej Road",
@@ -965,7 +989,11 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "bachpan-play-school-sarkhej-road"
+  "slug": "bachpan-play-school-sarkhej-road",
+  "instagram_url": "https://www.instagram.com/bachpanglobal/",
+  "instagram_handle": "bachpanglobal",
+  "instagram_source": "No verified branch account found; chain profile 'Bachpan Play School' (1300+ branches) links bachpanglobal.com: https://www.instagram.com/bachpanglobal/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Cambridge Montessori Preschool (CMP) - Gota",
@@ -1112,7 +1140,11 @@
   "_zone": "North-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "cambridge-montessori-preschool-cmp-gota"
+  "slug": "cambridge-montessori-preschool-cmp-gota",
+  "instagram_url": "https://www.instagram.com/cmps_gota_ahmedabad/",
+  "instagram_handle": "cmps_gota_ahmedabad",
+  "instagram_source": "Instagram handle/profile for Cambridge Montessori Gota, Ahmedabad: https://www.instagram.com/cmps_gota_ahmedabad/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Cambridge Montessori Preschool (CMP) - Memnagar (Gurukul)",
@@ -1256,7 +1288,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "cambridge-montessori-preschool-cmp-memnagar-gurukul"
+  "slug": "cambridge-montessori-preschool-cmp-memnagar-gurukul",
+  "instagram_url": "https://www.instagram.com/cmps.memnagar/",
+  "instagram_handle": "cmps.memnagar",
+  "instagram_source": "Instagram profile 'Cambridge Montessori Preschool Memnagar', bio location Gurukul, Memnagar: https://www.instagram.com/cmps.memnagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Cambridge Montessori Preschool (CMP) - Naroda (Sahitya Icon)",
@@ -1399,7 +1435,11 @@
   "_zone": "North-East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "cambridge-montessori-preschool-cmp-naroda-sahitya-icon"
+  "slug": "cambridge-montessori-preschool-cmp-naroda-sahitya-icon",
+  "instagram_url": "https://www.instagram.com/cambridge_montessori/",
+  "instagram_handle": "cambridge_montessori",
+  "instagram_source": "No verified branch account found; chain profile (500+ branches) links cambridgemontessoriglobal.org: https://www.instagram.com/cambridge_montessori/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Cambridge Montessori Preschool (CMP) - Nikol",
@@ -1542,7 +1582,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "cambridge-montessori-preschool-cmp-nikol"
+  "slug": "cambridge-montessori-preschool-cmp-nikol",
+  "instagram_url": "https://www.instagram.com/cambridge_montessori/",
+  "instagram_handle": "cambridge_montessori",
+  "instagram_source": "No verified branch account found; chain profile (500+ branches) links cambridgemontessoriglobal.org: https://www.instagram.com/cambridge_montessori/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Cambridge Montessori Preschool (CMP) - Tragad",
@@ -1682,7 +1726,11 @@
   "_zone": "North",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "cambridge-montessori-preschool-cmp-tragad"
+  "slug": "cambridge-montessori-preschool-cmp-tragad",
+  "instagram_url": "https://www.instagram.com/cambridge_montessori/",
+  "instagram_handle": "cambridge_montessori",
+  "instagram_source": "No verified branch account found; chain profile (500+ branches) links cambridgemontessoriglobal.org: https://www.instagram.com/cambridge_montessori/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool Ambawadi",
@@ -1826,7 +1874,11 @@
   "_zone": "Central-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-ambawadi"
+  "slug": "eurokids-preschool-ambawadi",
+  "instagram_url": "https://www.instagram.com/eurokids.ambawadi/",
+  "instagram_handle": "eurokids.ambawadi",
+  "instagram_source": "Official EuroKids Ambawadi page lists this Instagram link; profile also links eurokidsindia.com Ambawadi page: https://www.eurokidsindia.com/preschool-in-ahmedabad/ambawadi/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Ghatlodia II (Kendriya Karamchari Nagar)",
@@ -1969,7 +2021,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-ghatlodia-ii-kendriya-karamchari-nagar"
+  "slug": "eurokids-preschool-ghatlodia-ii-kendriya-karamchari-nagar",
+  "instagram_url": "https://www.instagram.com/eurokids_ghatlodia/",
+  "instagram_handle": "eurokids_ghatlodia",
+  "instagram_source": "Instagram profile 'EuroKids Preschool, Ghatlodia, Ahmedabad' with K K Nagar Road, Ghatlodia address: https://www.instagram.com/eurokids_ghatlodia/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Gota Chandlodiya",
@@ -2112,7 +2168,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-gota-chandlodiya"
+  "slug": "eurokids-preschool-gota-chandlodiya",
+  "instagram_url": "https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_handle": "eurokidsinternational_official",
+  "instagram_source": "Official EuroKids Gota Chandlodiya page footer lists the chain Instagram account; no verified branch account: https://www.eurokidsindia.com/preschool-in-ahmedabad/gota-chandlodiya/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool Hathijan",
@@ -2253,7 +2313,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-hathijan"
+  "slug": "eurokids-preschool-hathijan",
+  "instagram_url": "https://www.instagram.com/eurokidshathijan/",
+  "instagram_handle": "eurokidshathijan",
+  "instagram_source": "Instagram profile name 'EuroKids Hathijan, Ahmedabad': https://www.instagram.com/eurokidshathijan/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Kathwada",
@@ -2394,7 +2458,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-kathwada"
+  "slug": "eurokids-preschool-kathwada",
+  "instagram_url": "https://www.instagram.com/eurokidskathwada/",
+  "instagram_handle": "eurokidskathwada",
+  "instagram_source": "Instagram profile name 'Euro_Kids_Kathwada_27' for Kathwada centre: https://www.instagram.com/eurokidskathwada/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Maninagar, Daxini Society Road",
@@ -2535,7 +2603,11 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-maninagar-daxini-society-road"
+  "slug": "eurokids-preschool-maninagar-daxini-society-road",
+  "instagram_url": "https://www.instagram.com/eurokids_maninagar/",
+  "instagram_handle": "eurokids_maninagar",
+  "instagram_source": "Instagram profile 'EuroKids International Pre School, Daxini, Maninagar, Ahmedabad', bio location Daxini, Maninagar: https://www.instagram.com/eurokids_maninagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Naranpura",
@@ -2678,7 +2750,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-naranpura"
+  "slug": "eurokids-preschool-naranpura",
+  "instagram_url": "https://www.instagram.com/eurokidsnaranpura/",
+  "instagram_handle": "eurokidsnaranpura",
+  "instagram_source": "Instagram profile links official EuroKids Naranpura page eurokidsindia.com/preschool-in-ahmedabad-naranpura: https://www.instagram.com/eurokidsnaranpura/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Narol",
@@ -2819,7 +2895,11 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-narol"
+  "slug": "eurokids-preschool-narol",
+  "instagram_url": "https://www.instagram.com/eurokidsnarolahmedabad/",
+  "instagram_handle": "eurokidsnarolahmedabad",
+  "instagram_source": "Instagram profile name/bio 'Eurokids Narol, Ahmedabad': https://www.instagram.com/eurokidsnarolahmedabad/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Chandkheda II (IOC Road)",
@@ -2962,7 +3042,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-chandkheda-ii-ioc-road"
+  "slug": "eurokids-preschool-chandkheda-ii-ioc-road",
+  "instagram_url": "https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_handle": "eurokidsinternational_official",
+  "instagram_source": "Chandkheda candidate profiles did not confirm IOC Road branch; using chain account listed in official EuroKids branch-page footers, e.g. https://www.eurokidsindia.com/preschool-in-ahmedabad/gota-chandlodiya/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool New Vastral",
@@ -3103,7 +3187,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-new-vastral"
+  "slug": "eurokids-preschool-new-vastral",
+  "instagram_url": "https://www.instagram.com/eurokidsnewvastral/",
+  "instagram_handle": "eurokidsnewvastral",
+  "instagram_source": "Official EuroKids New Vastral page lists this Instagram link; profile address New Vastral: https://www.eurokidsindia.com/preschool-in-ahmedabad/new-vastral/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Nikol Dmart",
@@ -3244,7 +3332,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-nikol-dmart"
+  "slug": "eurokids-preschool-nikol-dmart",
+  "instagram_url": "https://www.instagram.com/eurokidsnikol_dmart/",
+  "instagram_handle": "eurokidsnikol_dmart",
+  "instagram_source": "Official EuroKids Nikol Dmart page lists this Instagram link; profile address near DMart, Nikol: https://www.eurokidsindia.com/preschool-in-ahmedabad/nikol-dmart/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Nikol S.P. Ring Road",
@@ -3387,7 +3479,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-nikol-s-p-ring-road"
+  "slug": "eurokids-preschool-nikol-s-p-ring-road",
+  "instagram_url": "https://www.instagram.com/eurokids.nikol/",
+  "instagram_handle": "eurokids.nikol",
+  "instagram_source": "Official EuroKids Nikol S.P. Ring Road page lists this Instagram link; profile address S.P. Ring Road, Nikol: https://www.eurokidsindia.com/preschool-in-ahmedabad/nikol-sp-ring-road/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Sabarmati",
@@ -3530,7 +3626,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-sabarmati"
+  "slug": "eurokids-preschool-sabarmati",
+  "instagram_url": "https://www.instagram.com/eurokids_sabarmati/",
+  "instagram_handle": "eurokids_sabarmati",
+  "instagram_source": "Instagram profile 'Eurokids Sabarmati' links official EuroKids Sabarmati page: https://www.instagram.com/eurokids_sabarmati/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Shela",
@@ -3673,7 +3773,11 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-shela"
+  "slug": "eurokids-preschool-shela",
+  "instagram_url": "https://www.instagram.com/eurokidsshela/",
+  "instagram_handle": "eurokidsshela",
+  "instagram_source": "Official EuroKids Shela page lists this Instagram link: https://www.eurokidsindia.com/preschool-in-ahmedabad/shela/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Thaltej",
@@ -3816,7 +3920,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-thaltej"
+  "slug": "eurokids-preschool-thaltej",
+  "instagram_url": "https://www.instagram.com/eurokidsthaltej/",
+  "instagram_handle": "eurokidsthaltej",
+  "instagram_source": "Official EuroKids Thaltej page lists this Instagram link; profile name 'EuroKids Thaltej Preschool & Daycare Centre': https://www.eurokidsindia.com/preschool-in-ahmedabad/thaltej/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Vastral",
@@ -3957,7 +4065,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-vastral"
+  "slug": "eurokids-preschool-vastral",
+  "instagram_url": "https://www.instagram.com/eurokids.vastrals/",
+  "instagram_handle": "eurokids.vastrals",
+  "instagram_source": "Instagram profile 'Eurokids Vastral' links official page eurokidsindia.com/preschool-in-ahmedabad/vastral and gives Vastral address: https://www.instagram.com/eurokids.vastrals/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "FirstCry Intellitots Preschool & Daycare - Drive In Road, Bodakdev",
@@ -4101,7 +4213,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "firstcry-intellitots-preschool-and-daycare-drive-in-road-bodakdev"
+  "slug": "firstcry-intellitots-preschool-and-daycare-drive-in-road-bodakdev",
+  "instagram_url": "https://www.instagram.com/firstcryintellitotsdrivein/",
+  "instagram_handle": "firstcryintellitotsdrivein",
+  "instagram_source": "Instagram profile 'FirstCry Intellitots Preschool - Drive in Road, Ahmedabad' links official Drive In Road centre page, Bodakdev address: https://www.instagram.com/firstcryintellitotsdrivein/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "FirstCry Intellitots Preschool & Daycare - Maninagar",
@@ -4244,7 +4360,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "firstcry-intellitots-preschool-and-daycare-maninagar"
+  "slug": "firstcry-intellitots-preschool-and-daycare-maninagar",
+  "instagram_url": "https://www.instagram.com/firstcryintellitotsmaninagar/",
+  "instagram_handle": "firstcryintellitotsmaninagar",
+  "instagram_source": "Instagram profile 'Firstcry Intellitots Preschool-Maninagar, Ahmedabad' with Rambagh, Maninagar address: https://www.instagram.com/firstcryintellitotsmaninagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "FirstCry Intellitots Preschool & Daycare - New Vastral",
@@ -4387,7 +4507,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "firstcry-intellitots-preschool-and-daycare-new-vastral"
+  "slug": "firstcry-intellitots-preschool-and-daycare-new-vastral",
+  "instagram_url": "https://www.instagram.com/firstcryintellitotsnewvastral/",
+  "instagram_handle": "firstcryintellitotsnewvastral",
+  "instagram_source": "Instagram profile 'FirstCry Intellitots Preschool- New Vastral, Ahmedabad' links official New Vastral centre page: https://www.instagram.com/firstcryintellitotsnewvastral/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "FirstCry Intellitots Preschool & Daycare - Paldi",
@@ -4530,7 +4654,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "firstcry-intellitots-preschool-and-daycare-paldi"
+  "slug": "firstcry-intellitots-preschool-and-daycare-paldi",
+  "instagram_url": "https://www.instagram.com/firstcryintellitotspaldi/",
+  "instagram_handle": "firstcryintellitotspaldi",
+  "instagram_source": "Instagram profile 'Firstcry Intellitots Preschool Paldi Ahmadabad' links official firstcryintellitots.com/centre/paldi page: https://www.instagram.com/firstcryintellitotspaldi/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "FirstCry Intellitots Preschool & Daycare - Sardarnagar",
@@ -4674,7 +4802,11 @@
   "_zone": "North-East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "firstcry-intellitots-preschool-and-daycare-sardarnagar"
+  "slug": "firstcry-intellitots-preschool-and-daycare-sardarnagar",
+  "instagram_url": "https://www.instagram.com/firstcryintellitotssardarnagar/",
+  "instagram_handle": "firstcryintellitotssardarnagar",
+  "instagram_source": "Instagram profile 'FirstCry Intellitots Preschool- Sardarnagar, Ahmedabad' links official Sardarnagar centre page: https://www.instagram.com/firstcryintellitotssardarnagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "FirstCry Intellitots Preschool & Daycare - Vastral",
@@ -4817,7 +4949,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "firstcry-intellitots-preschool-and-daycare-vastral"
+  "slug": "firstcry-intellitots-preschool-and-daycare-vastral",
+  "instagram_url": "https://www.instagram.com/firstcrypreschool__vastral/",
+  "instagram_handle": "firstcrypreschool__vastral",
+  "instagram_source": "Instagram profile 'Firstcry Intellitots Preschool Vastral', bio/address Vastral: https://www.instagram.com/firstcrypreschool__vastral/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Footprints Preschool & Daycare – Bodakdev",
@@ -4828,7 +4964,7 @@
   "zone": "West",
   "area_elite_score": 9,
   "website": "https://www.footprintseducation.in/pre-school-daycare-bodakdev-ahmedabad",
-  "email": null,
+  "email": "support@footprintseducation.in",
   "phone": "+91-7406222118",
   "google_rating": null,
   "google_review_count": null,
@@ -4975,7 +5111,12 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "footprints-preschool-and-daycare-bodakdev"
+  "slug": "footprints-preschool-and-daycare-bodakdev",
+  "contact_source": "parent organisation (Footprints); branch contact not published; source: https://www.footprintseducation.in/privacy-policy",
+  "instagram_url": "https://www.instagram.com/footprints_bodakdev/",
+  "instagram_handle": "footprints_bodakdev",
+  "instagram_source": "Instagram profile name 'Footprints_Bodakdev, Ahmedabad', Footprints play school & daycare bio: https://www.instagram.com/footprints_bodakdev/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Hello Kids (Wadia Villa, Kankaria)",
@@ -5106,7 +5247,11 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "hello-kids-wadia-villa-kankaria"
+  "slug": "hello-kids-wadia-villa-kankaria",
+  "instagram_url": "https://www.instagram.com/hellokids_preschools/",
+  "instagram_handle": "hellokids_preschools",
+  "instagram_source": "No verified branch account found; chain profile 'Hello Kids India' (1200+ preschools) links hellokids.co.in: https://www.instagram.com/hellokids_preschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Hello Kids (Jawahar Chowk)",
@@ -5237,7 +5382,11 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "hello-kids-jawahar-chowk"
+  "slug": "hello-kids-jawahar-chowk",
+  "instagram_url": "https://www.instagram.com/hellokids_preschools/",
+  "instagram_handle": "hellokids_preschools",
+  "instagram_source": "No verified branch account found; chain profile 'Hello Kids India' (1200+ preschools) links hellokids.co.in: https://www.instagram.com/hellokids_preschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Hello Kids - Srijan",
@@ -5378,7 +5527,11 @@
   "_zone": "Outskirts / Gandhinagar edge",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "hello-kids-srijan"
+  "slug": "hello-kids-srijan",
+  "instagram_url": "https://www.instagram.com/hellokids_srijan/",
+  "instagram_handle": "hellokids_srijan",
+  "instagram_source": "Instagram profile name 'Hello Kids - Srijan' with Srijan contact email/address: https://www.instagram.com/hellokids_srijan/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Ahmedabad Montessori School (AMS)",
@@ -5504,7 +5657,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "ahmedabad-montessori-school-ams"
+  "slug": "ahmedabad-montessori-school-ams",
+  "instagram_url": "https://www.instagram.com/ahmedabadmontessori/",
+  "instagram_handle": "ahmedabadmontessori",
+  "instagram_source": "Instagram profile 'Ahmedabad Montessori' links ahmedabadmontessorischool.com, Judge's Bungalow Road address: https://www.instagram.com/ahmedabadmontessori/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Toy Blocks Preschool & Activity Hub",
@@ -5630,7 +5787,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "toy-blocks-preschool-and-activity-hub"
+  "slug": "toy-blocks-preschool-and-activity-hub",
+  "instagram_url": "https://www.instagram.com/toyblocksofficial/",
+  "instagram_handle": "toyblocksofficial",
+  "instagram_source": "Instagram profile 'Toy Blocks' (Preschool | Activity Hub, Ahmedabad) links toyblocks.org: https://www.instagram.com/toyblocksofficial/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Mother's Pet Preschool",
@@ -5757,7 +5918,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "mother-s-pet-preschool"
+  "slug": "mother-s-pet-preschool",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Little Genius Preschool - Satellite",
@@ -5885,7 +6050,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "little-genius-preschool-satellite"
+  "slug": "little-genius-preschool-satellite",
+  "instagram_url": "https://www.instagram.com/littlegeniuspreschools/",
+  "instagram_handle": "littlegeniuspreschools",
+  "instagram_source": "Instagram profile 'Little Genius Preschool-Ahmedabad' lists 5 Ahmedabad branches incl. Satellite and links littlegeniuspreschools.com: https://www.instagram.com/littlegeniuspreschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Shining Spiral (Waldorf Kindergarten & Grades)",
@@ -6011,7 +6180,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "shining-spiral-waldorf-kindergarten-and-grades"
+  "slug": "shining-spiral-waldorf-kindergarten-and-grades",
+  "instagram_url": "https://www.instagram.com/shiningspiral/",
+  "instagram_handle": "shiningspiral",
+  "instagram_source": "Instagram profile 'Shining Spiral', Gujarat Waldorf microschool, links shiningspiral.org: https://www.instagram.com/shiningspiral/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Aryms Montessori Preschool - Adalaj (Gandhinagar-edge, labelled honestly)",
@@ -6132,7 +6305,11 @@
   "_zone": "Outskirts / Gandhinagar edge",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "aryms-montessori-preschool-adalaj-gandhinagar-edge-labelled-honestly"
+  "slug": "aryms-montessori-preschool-adalaj-gandhinagar-edge-labelled-honestly",
+  "instagram_url": "https://www.instagram.com/arymsmontessoripreschool/",
+  "instagram_handle": "arymsmontessoripreschool",
+  "instagram_source": "Instagram profile links arymsmontessori.com: https://www.instagram.com/arymsmontessoripreschool/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Rising Kids Preschool - Bapunagar",
@@ -6252,7 +6429,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "rising-kids-preschool-bapunagar"
+  "slug": "rising-kids-preschool-bapunagar",
+  "instagram_url": "https://www.instagram.com/risingkids_preschool/",
+  "instagram_handle": "risingkids_preschool",
+  "instagram_source": "Instagram profile 'RisingKids Bapunagar' links risingkids.co.in, India Colony address: https://www.instagram.com/risingkids_preschool/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Noah's Ark Preschoolers - Motera",
@@ -6367,7 +6548,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "noah-s-ark-preschoolers-motera"
+  "slug": "noah-s-ark-preschoolers-motera",
+  "instagram_url": "https://www.instagram.com/noahsarkpreschoolers/",
+  "instagram_handle": "noahsarkpreschoolers",
+  "instagram_source": "Instagram profile \"Noah's Ark Preschoolers\" links noahsarkpreschoolers.com: https://www.instagram.com/noahsarkpreschoolers/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "The Rainbow Fish Montessori School - Shahibaug",
@@ -6498,7 +6683,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "the-rainbow-fish-montessori-school-shahibaug"
+  "slug": "the-rainbow-fish-montessori-school-shahibaug",
+  "instagram_url": "https://www.instagram.com/therainbowfishmontessorischool/",
+  "instagram_handle": "therainbowfishmontessorischool",
+  "instagram_source": "Instagram profile bio gives Shahibaug, Ahmedabad address and links therainbowfishmontessorischool.com: https://www.instagram.com/therainbowfishmontessorischool/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Brainy Child Academy / Brainy Child Montessori Preschool - Vastral",
@@ -6627,7 +6816,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "brainy-child-academy-brainy-child-montessori-preschool-vastral"
+  "slug": "brainy-child-academy-brainy-child-montessori-preschool-vastral",
+  "instagram_url": "https://www.instagram.com/brainy_child_preschool_vastral/",
+  "instagram_handle": "brainy_child_preschool_vastral",
+  "instagram_source": "Instagram profile 'Brainy Child Montessori Preschool Vastral' links brainychild.org: https://www.instagram.com/brainy_child_preschool_vastral/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "K4 Kidz Kindergarten - Gota (Chharodi)",
@@ -6757,7 +6950,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "k4-kidz-kindergarten-gota-chharodi"
+  "slug": "k4-kidz-kindergarten-gota-chharodi",
+  "instagram_url": "https://www.instagram.com/kforkidskindergarten/",
+  "instagram_handle": "kforkidskindergarten",
+  "instagram_source": "Instagram profile 'K4Kidz Kindergarten', bio lists Gota/Tragad/Chharodi branches, Gota New SG Road address: https://www.instagram.com/kforkidskindergarten/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "KLAY Preschools and Daycare - Keshavbaug, Ambawadi",
@@ -6904,7 +7101,11 @@
   "_zone": "Central-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "klay-preschools-and-daycare-keshavbaug-ambawadi"
+  "slug": "klay-preschools-and-daycare-keshavbaug-ambawadi",
+  "instagram_url": "https://www.instagram.com/klaypreschools/",
+  "instagram_handle": "klaypreschools",
+  "instagram_source": "No verified branch account found; chain profile 'KLAY' bio states 180+ centres: https://www.instagram.com/klaypreschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Kangaroo Kids International Preschool - Indira Bridge (Hansol)",
@@ -7046,7 +7247,11 @@
   "_zone": "North-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "kangaroo-kids-international-preschool-indira-bridge-hansol"
+  "slug": "kangaroo-kids-international-preschool-indira-bridge-hansol",
+  "instagram_url": "https://www.instagram.com/kangarookids_ahmedabad/",
+  "instagram_handle": "kangarookids_ahmedabad",
+  "instagram_source": "Instagram profile name 'Kangaroo Kids Indira Bridge' links kangarookids.in Ahmedabad Indira Bridge page: https://www.instagram.com/kangarookids_ahmedabad/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee Bapunagar (LBS Road)",
@@ -7057,7 +7262,7 @@
   "zone": "East",
   "area_elite_score": 3,
   "website": "http://www.kidzee.com/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-9033881188",
   "google_rating": null,
   "google_review_count": null,
@@ -7190,7 +7395,12 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "kidzee-bapunagar-lbs-road"
+  "slug": "kidzee-bapunagar-lbs-road",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzee_bapunagar/",
+  "instagram_handle": "kidzee_bapunagar",
+  "instagram_source": "Instagram profile 'Kidzee opp. D-Mart Bapunagar', bio location Bapunagar, Ahmedabad: https://www.instagram.com/kidzee_bapunagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee Bopal",
@@ -7201,7 +7411,7 @@
   "zone": "South-West",
   "area_elite_score": 7,
   "website": "https://www.kidzee.com/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-8799612354",
   "google_rating": null,
   "google_review_count": null,
@@ -7334,7 +7544,12 @@
   "_zone": "South-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "kidzee-bopal"
+  "slug": "kidzee-bopal",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzeebopal/",
+  "instagram_handle": "kidzeebopal",
+  "instagram_source": "Instagram profile name 'Kidzee Bopal' links kidzee.com centre subdomain: https://www.instagram.com/kidzeebopal/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee Maharshi Dayanand Road",
@@ -7345,7 +7560,7 @@
   "zone": "East",
   "area_elite_score": 3,
   "website": "https://www.kidzee.com/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-9453039580",
   "google_rating": null,
   "google_review_count": null,
@@ -7476,7 +7691,12 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "kidzee-maharshi-dayanand-road"
+  "slug": "kidzee-maharshi-dayanand-road",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzeeindia/",
+  "instagram_handle": "kidzeeindia",
+  "instagram_source": "No verified branch account found; chain profile (2500+ centres) links admissions.kidzee.com: https://www.instagram.com/kidzeeindia/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Kidzee Ghodasar / Maninagar",
@@ -7487,7 +7707,7 @@
   "zone": "South-East",
   "area_elite_score": 4,
   "website": "https://www.kidzee.com/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-8469221100",
   "google_rating": null,
   "google_review_count": null,
@@ -7621,7 +7841,12 @@
   "_zone": "South-East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "kidzee-ghodasar-maninagar"
+  "slug": "kidzee-ghodasar-maninagar",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzeeindia/",
+  "instagram_handle": "kidzeeindia",
+  "instagram_source": "No verified Ghodasar branch account found; chain profile (2500+ centres) links admissions.kidzee.com: https://www.instagram.com/kidzeeindia/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Kidzee Gota (Vandemataram Road)",
@@ -7764,7 +7989,11 @@
   "_zone": "North-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "kidzee-gota-vandemataram-road"
+  "slug": "kidzee-gota-vandemataram-road",
+  "instagram_url": "https://www.instagram.com/kidzee.vandematram/",
+  "instagram_handle": "kidzee.vandematram",
+  "instagram_source": "Instagram profile 'KidZee Pre-School Vandematram Gota', bio location Vandematram Gota: https://www.instagram.com/kidzee.vandematram/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee Hanspura, Nava Naroda",
@@ -7775,7 +8004,7 @@
   "zone": "East",
   "area_elite_score": 4,
   "website": "https://kidzeehanspura.com/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-9316788851",
   "google_rating": null,
   "google_review_count": null,
@@ -7909,7 +8138,12 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "kidzee-hanspura-nava-naroda"
+  "slug": "kidzee-hanspura-nava-naroda",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzee_hanspura/",
+  "instagram_handle": "kidzee_hanspura",
+  "instagram_source": "Instagram profile 'Kidzee Hanspura', bio 'Kidzee Pre-School | Hanspura': https://www.instagram.com/kidzee_hanspura/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee Nava Naroda",
@@ -7920,7 +8154,7 @@
   "zone": "East",
   "area_elite_score": 4,
   "website": "https://www.kidzee.com/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-9374013623",
   "google_rating": null,
   "google_review_count": null,
@@ -8054,7 +8288,12 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "kidzee-nava-naroda"
+  "slug": "kidzee-nava-naroda",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzee_newnaroda/",
+  "instagram_handle": "kidzee_newnaroda",
+  "instagram_source": "Instagram profile 'Kidzee New Naroda' with New Naroda, Ahmedabad address: https://www.instagram.com/kidzee_newnaroda/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee New Chandkheda",
@@ -8065,7 +8304,7 @@
   "zone": "North",
   "area_elite_score": 5,
   "website": "https://www.kidzee.com/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-9265534379",
   "google_rating": null,
   "google_review_count": null,
@@ -8197,7 +8436,12 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "kidzee-new-chandkheda"
+  "slug": "kidzee-new-chandkheda",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzee_tragad/",
+  "instagram_handle": "kidzee_tragad",
+  "instagram_source": "Instagram profile 'Kidzee Tragad' with Tragad, Ahmedabad address matching New Chandkheda/Tragad Road branch: https://www.instagram.com/kidzee_tragad/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee Shela",
@@ -8208,7 +8452,7 @@
   "zone": "South-West",
   "area_elite_score": 7,
   "website": "https://www.kidzee.com/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-7859947358",
   "google_rating": null,
   "google_review_count": null,
@@ -8339,7 +8583,12 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "kidzee-shela"
+  "slug": "kidzee-shela",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzee_shela/",
+  "instagram_handle": "kidzee_shela",
+  "instagram_source": "Instagram profile bio explicitly 'Kidzee Shela', Shela, Ahmedabad: https://www.instagram.com/kidzee_shela/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee Vastrapur / Bodakdev & Moon Stars Daycare",
@@ -8350,7 +8599,7 @@
   "zone": "West",
   "area_elite_score": 8,
   "website": "https://theskylineeducation.com/vastrapur/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-8980608877",
   "google_rating": null,
   "google_review_count": null,
@@ -8485,7 +8734,12 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "kidzee-vastrapur-bodakdev-and-moon-stars-daycare"
+  "slug": "kidzee-vastrapur-bodakdev-and-moon-stars-daycare",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzee_vastrapur/",
+  "instagram_handle": "kidzee_vastrapur",
+  "instagram_source": "Instagram profile 'Kidzee Vastrapur' links theskylineeducation.com/vastrapur, the branch website: https://www.instagram.com/kidzee_vastrapur/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Little Millennium Preschool - Bopal",
@@ -8624,7 +8878,11 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "little-millennium-preschool-bopal"
+  "slug": "little-millennium-preschool-bopal",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Little Millennium Preschool - Maninagar",
@@ -8635,7 +8893,7 @@
   "zone": "South-East",
   "area_elite_score": 5,
   "website": "https://preschool.littlemillennium.com/little-millennium/preschool-in-ahmedabad/preschool-in-Mani-Nagar/little-millennium-preschool-in-Mani-Nagar-ahmedabad--4CRQ82/home",
-  "email": null,
+  "email": "info@littlemillennium.com",
   "phone": "+91 8071265182",
   "google_rating": null,
   "google_review_count": null,
@@ -8765,7 +9023,12 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "little-millennium-preschool-maninagar"
+  "slug": "little-millennium-preschool-maninagar",
+  "contact_source": "parent organisation (Little Millennium); branch contact not published; source: https://www.littlemillennium.com/term-of-use/",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Little Millennium Preschool - Navrangpura",
@@ -8905,7 +9168,11 @@
   "_zone": "Central-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "little-millennium-preschool-navrangpura"
+  "slug": "little-millennium-preschool-navrangpura",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Little Millennium Preschool - New CG Road, Chandkheda",
@@ -8916,7 +9183,7 @@
   "zone": "North",
   "area_elite_score": 6,
   "website": "https://www.littlemillennium.com/",
-  "email": null,
+  "email": "info@littlemillennium.com",
   "phone": "+91 9687350507",
   "google_rating": null,
   "google_review_count": null,
@@ -9046,7 +9313,12 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "little-millennium-preschool-new-cg-road-chandkheda"
+  "slug": "little-millennium-preschool-new-cg-road-chandkheda",
+  "contact_source": "parent organisation (Little Millennium); branch contact not published; source: https://www.littlemillennium.com/term-of-use/",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Little Millennium Preschool - New Maninagar",
@@ -9057,7 +9329,7 @@
   "zone": "South-East",
   "area_elite_score": 5,
   "website": "https://preschool.littlemillennium.com/little-millennium/preschool-in-ahmedabad/preschool-in-New-Mani-Nagar/",
-  "email": null,
+  "email": "info@littlemillennium.com",
   "phone": "+91 8071265183",
   "google_rating": null,
   "google_review_count": null,
@@ -9187,7 +9459,12 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "little-millennium-preschool-new-maninagar"
+  "slug": "little-millennium-preschool-new-maninagar",
+  "contact_source": "parent organisation (Little Millennium); branch contact not published; source: https://www.littlemillennium.com/term-of-use/",
+  "instagram_url": "https://www.instagram.com/lmnewmaninagar/",
+  "instagram_handle": "lmnewmaninagar",
+  "instagram_source": "Instagram profile 'Little Millennium NewManinagar' links littlemillennium.com, New Maninagar Road address: https://www.instagram.com/lmnewmaninagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Little Millennium Preschool - Nikol (Amar Jawan Circle)",
@@ -9198,7 +9475,7 @@
   "zone": "East",
   "area_elite_score": 4,
   "website": "https://www.littlemillennium.com/",
-  "email": null,
+  "email": "info@littlemillennium.com",
   "phone": "+91 9510385936",
   "google_rating": null,
   "google_review_count": null,
@@ -9328,7 +9605,12 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "little-millennium-preschool-nikol-amar-jawan-circle"
+  "slug": "little-millennium-preschool-nikol-amar-jawan-circle",
+  "contact_source": "parent organisation (Little Millennium); branch contact not published; source: https://www.littlemillennium.com/term-of-use/",
+  "instagram_url": "https://www.instagram.com/littlemillenniumnikol/",
+  "instagram_handle": "littlemillenniumnikol",
+  "instagram_source": "Instagram profile 'Little Millennium Nikol', bio location Nikol: https://www.instagram.com/littlemillenniumnikol/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Little Millennium Preschool - Vastral",
@@ -9339,7 +9621,7 @@
   "zone": "East",
   "area_elite_score": 4,
   "website": "https://preschool.littlemillennium.com/little-millennium/preschool-in-ahmedabad/preschool-in-Vastral/little-millennium-preschool-in-Vastral-ahmedabad--5WcUqb/home",
-  "email": null,
+  "email": "info@littlemillennium.com",
   "phone": "+91 8071265181",
   "google_rating": null,
   "google_review_count": null,
@@ -9469,7 +9751,12 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "little-millennium-preschool-vastral"
+  "slug": "little-millennium-preschool-vastral",
+  "contact_source": "parent organisation (Little Millennium); branch contact not published; source: https://www.littlemillennium.com/term-of-use/",
+  "instagram_url": "https://www.instagram.com/lmvastral/",
+  "instagram_handle": "lmvastral",
+  "instagram_source": "Instagram profile 'Little Millennium Preschool Vastral' with Vastral, Ahmedabad address: https://www.instagram.com/lmvastral/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Little World Montessori Pre and Primary School - Sardarnagar",
@@ -9587,7 +9874,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "little-world-montessori-pre-and-primary-school-sardarnagar"
+  "slug": "little-world-montessori-pre-and-primary-school-sardarnagar",
+  "instagram_url": "https://www.instagram.com/littleworldmontessorischool/",
+  "instagram_handle": "littleworldmontessorischool",
+  "instagram_source": "Instagram profile 'Little World Montessori School', bio 'Little World Montessori School, Ahmedabad': https://www.instagram.com/littleworldmontessorischool/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Mahatma Valley PreSchool / Little Leaders Preschool - Motera (Chandkheda)",
@@ -9717,7 +10008,11 @@
   "_zone": "North",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "mahatma-valley-preschool-little-leaders-preschool-motera-chandkheda"
+  "slug": "mahatma-valley-preschool-little-leaders-preschool-motera-chandkheda",
+  "instagram_url": "https://www.instagram.com/mahatma_valley/",
+  "instagram_handle": "mahatma_valley",
+  "instagram_source": "Instagram profile 'MAHATMA VALLEY PRE SCHOOL - Motera / Mithakhali' links mahatmavalley.com: https://www.instagram.com/mahatma_valley/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Makoons Play School - Naroda",
@@ -9868,7 +10163,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "makoons-play-school-naroda"
+  "slug": "makoons-play-school-naroda",
+  "instagram_url": "https://www.instagram.com/makoonsplayschool/",
+  "instagram_handle": "makoonsplayschool",
+  "instagram_source": "No verified Naroda branch account found; verified chain profile 'Makoons Play School' (500+ centres) links makoons.com: https://www.instagram.com/makoonsplayschool/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Podar Jumbo Kids - Bodakdev",
@@ -9879,7 +10178,7 @@
   "zone": "West",
   "area_elite_score": 9,
   "website": "https://www.jumbokids.com/",
-  "email": null,
+  "email": "admissions@jumbokids.com",
   "phone": "+91-9727656677",
   "google_rating": null,
   "google_review_count": null,
@@ -10017,7 +10316,12 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "podar-jumbo-kids-bodakdev"
+  "slug": "podar-jumbo-kids-bodakdev",
+  "contact_source": "parent organisation (Podar Jumbo Kids (Podar Education Network)); branch contact not published; source: https://www.podarjumbokids.com/",
+  "instagram_url": "https://www.instagram.com/podargroupofschools/",
+  "instagram_handle": "podargroupofschools",
+  "instagram_source": "Bodakdev candidate profile was empty/unverifiable; verified chain profile 'Podar Education Network' links podareducation.org: https://www.instagram.com/podargroupofschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Podar Jumbo Kids - Bopal",
@@ -10028,7 +10332,7 @@
   "zone": "South-West",
   "area_elite_score": 7,
   "website": "https://www.jumbokids.com/",
-  "email": null,
+  "email": "admissions@jumbokids.com",
   "phone": "+91-7600238091",
   "google_rating": null,
   "google_review_count": null,
@@ -10166,7 +10470,12 @@
   "_zone": "South-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "podar-jumbo-kids-bopal"
+  "slug": "podar-jumbo-kids-bopal",
+  "contact_source": "parent organisation (Podar Jumbo Kids (Podar Education Network)); branch contact not published; source: https://www.podarjumbokids.com/",
+  "instagram_url": "https://www.instagram.com/podar_jumbo_kids_bopal/",
+  "instagram_handle": "podar_jumbo_kids_bopal",
+  "instagram_source": "Instagram profile 'Podar Preschool Bopal', bio 'Welcome to Podar Jumbo Kids': https://www.instagram.com/podar_jumbo_kids_bopal/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Podar Jumbo Kids - Gota Chandlodiya",
@@ -10177,7 +10486,7 @@
   "zone": "North-West",
   "area_elite_score": 6,
   "website": "https://www.jumbokids.com/",
-  "email": null,
+  "email": "admissions@jumbokids.com",
   "phone": "+91-9978699211",
   "google_rating": null,
   "google_review_count": null,
@@ -10314,7 +10623,12 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "podar-jumbo-kids-gota-chandlodiya"
+  "slug": "podar-jumbo-kids-gota-chandlodiya",
+  "contact_source": "parent organisation (Podar Jumbo Kids (Podar Education Network)); branch contact not published; source: https://www.podarjumbokids.com/",
+  "instagram_url": "https://www.instagram.com/podarjumbokidsgota/",
+  "instagram_handle": "podarjumbokidsgota",
+  "instagram_source": "Instagram profile name 'Podar Jumbo Kids Gota': https://www.instagram.com/podarjumbokidsgota/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Podar Jumbo Kids - Isanpur",
@@ -10325,7 +10639,7 @@
   "zone": "South-East",
   "area_elite_score": 4,
   "website": "https://www.jumbokids.com/",
-  "email": null,
+  "email": "admissions@jumbokids.com",
   "phone": "+91-8401892309",
   "google_rating": null,
   "google_review_count": null,
@@ -10463,7 +10777,12 @@
   "_zone": "South-East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "podar-jumbo-kids-isanpur"
+  "slug": "podar-jumbo-kids-isanpur",
+  "contact_source": "parent organisation (Podar Jumbo Kids (Podar Education Network)); branch contact not published; source: https://www.podarjumbokids.com/",
+  "instagram_url": "https://www.instagram.com/podarjumbokids.isanpur/",
+  "instagram_handle": "podarjumbokids.isanpur",
+  "instagram_source": "Instagram profile 'Podar Jumbo Kids - Isanpur' with Isanpur address: https://www.instagram.com/podarjumbokids.isanpur/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Podar Jumbo Kids - K.K. Nagar Road",
@@ -10474,7 +10793,7 @@
   "zone": "North-West",
   "area_elite_score": 6,
   "website": "https://www.jumbokids.com/",
-  "email": null,
+  "email": "admissions@jumbokids.com",
   "phone": "+91-9737378859",
   "google_rating": null,
   "google_review_count": null,
@@ -10612,7 +10931,12 @@
   "_zone": "North-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "podar-jumbo-kids-k-k-nagar-road"
+  "slug": "podar-jumbo-kids-k-k-nagar-road",
+  "contact_source": "parent organisation (Podar Jumbo Kids (Podar Education Network)); branch contact not published; source: https://www.podarjumbokids.com/",
+  "instagram_url": "https://www.instagram.com/podargroupofschools/",
+  "instagram_handle": "podargroupofschools",
+  "instagram_source": "No verified branch account found; verified chain profile 'Podar Education Network' links podareducation.org: https://www.instagram.com/podargroupofschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Podar Jumbo Kids - Maninagar",
@@ -10623,7 +10947,7 @@
   "zone": "South-East",
   "area_elite_score": 5,
   "website": "https://www.jumbokids.com/",
-  "email": null,
+  "email": "admissions@jumbokids.com",
   "phone": "+91-9327003333",
   "google_rating": 4.97,
   "google_review_count": 33,
@@ -10760,7 +11084,12 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "podar-jumbo-kids-maninagar"
+  "slug": "podar-jumbo-kids-maninagar",
+  "contact_source": "parent organisation (Podar Jumbo Kids (Podar Education Network)); branch contact not published; source: https://www.podarjumbokids.com/",
+  "instagram_url": "https://www.instagram.com/podarjumbokidsmaninagar/",
+  "instagram_handle": "podarjumbokidsmaninagar",
+  "instagram_source": "Instagram profile 'PODAR JUMBO KIDS MANINAGAR' with Kankaria, Maninagar address: https://www.instagram.com/podarjumbokidsmaninagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Podar Jumbo Kids - Sardar Chowk (New Ranip side)",
@@ -10771,7 +11100,7 @@
   "zone": "North",
   "area_elite_score": 5,
   "website": "https://www.jumbokids.com/",
-  "email": null,
+  "email": "admissions@jumbokids.com",
   "phone": "+91-8488828384",
   "google_rating": null,
   "google_review_count": null,
@@ -10909,7 +11238,12 @@
   "_zone": "North",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "podar-jumbo-kids-sardar-chowk-new-ranip-side"
+  "slug": "podar-jumbo-kids-sardar-chowk-new-ranip-side",
+  "contact_source": "parent organisation (Podar Jumbo Kids (Podar Education Network)); branch contact not published; source: https://www.podarjumbokids.com/",
+  "instagram_url": "https://www.instagram.com/podarjumbokidsnewranip/",
+  "instagram_handle": "podarjumbokidsnewranip",
+  "instagram_source": "Instagram handle/profile 'Podar Jumbo Kids' for New Ranip centre: https://www.instagram.com/podarjumbokidsnewranip/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Podar Jumbo Kids - Shahibaug",
@@ -10920,7 +11254,7 @@
   "zone": "Central-North",
   "area_elite_score": 6,
   "website": "https://www.jumbokids.com/",
-  "email": null,
+  "email": "admissions@jumbokids.com",
   "phone": "+91-9586555563",
   "google_rating": null,
   "google_review_count": null,
@@ -11059,7 +11393,12 @@
   "_zone": "Central-North",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "podar-jumbo-kids-shahibaug"
+  "slug": "podar-jumbo-kids-shahibaug",
+  "contact_source": "parent organisation (Podar Jumbo Kids (Podar Education Network)); branch contact not published; source: https://www.podarjumbokids.com/",
+  "instagram_url": "https://www.instagram.com/podargroupofschools/",
+  "instagram_handle": "podargroupofschools",
+  "instagram_source": "No verified branch account found; verified chain profile 'Podar Education Network' links podareducation.org: https://www.instagram.com/podargroupofschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Rangoli Preschool - Bhuyangdev, Ghatlodiya",
@@ -11201,7 +11540,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "rangoli-preschool-bhuyangdev-ghatlodiya"
+  "slug": "rangoli-preschool-bhuyangdev-ghatlodiya",
+  "instagram_url": "https://www.instagram.com/rangolibhuyangdev/",
+  "instagram_handle": "rangolibhuyangdev",
+  "instagram_source": "Instagram profile name 'Rangoli Bhuyangdev': https://www.instagram.com/rangolibhuyangdev/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Rangoli Preschool - Nikol",
@@ -11344,7 +11687,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "rangoli-preschool-nikol"
+  "slug": "rangoli-preschool-nikol",
+  "instagram_url": "https://www.instagram.com/rangolipreschoolnikol/",
+  "instagram_handle": "rangolipreschoolnikol",
+  "instagram_source": "Instagram profile 'Rangoli Nikol | Preschool', bio/address Nikol: https://www.instagram.com/rangolipreschoolnikol/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Redbricks EYP School",
@@ -11475,7 +11822,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "redbricks-eyp-school"
+  "slug": "redbricks-eyp-school",
+  "instagram_url": "https://www.instagram.com/redbricksedufoundation/",
+  "instagram_handle": "redbricksedufoundation",
+  "instagram_source": "Instagram profile 'Redbricks Education Foundation', Preschool-Class 12 Ahmedabad, links foundation Linktree: https://www.instagram.com/redbricksedufoundation/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "SIS Prep - Gulbai Tekra",
@@ -11485,7 +11836,7 @@
   "address": "Inquilab Society, 16 Gulbai Tekra Road, Opp Atlanta Towers, Ambawadi, Ahmedabad 380015",
   "zone": "West",
   "area_elite_score": 8,
-  "website": "https://sisprepahmedabad.com/landing-page/",
+  "website": "https://sisprepahmedabad.com/",
   "email": null,
   "phone": "+91 90333 50000",
   "google_rating": null,
@@ -11601,7 +11952,12 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "sis-prep-gulbai-tekra"
+  "slug": "sis-prep-gulbai-tekra",
+  "contact_source": " Website corrected from landing page to main parent website.",
+  "instagram_url": "https://www.instagram.com/sisprep_ahmedabad/",
+  "instagram_handle": "sisprep_ahmedabad",
+  "instagram_source": "Instagram profile 'Singapore International Preparatory School' (SIS Prep Ahmedabad), Reggio preschool bio: https://www.instagram.com/sisprep_ahmedabad/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Sanfort Schools (Ghatlodia Road)",
@@ -11740,7 +12096,11 @@
   "_zone": "North-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "sanfort-schools-ghatlodia-road"
+  "slug": "sanfort-schools-ghatlodia-road",
+  "instagram_url": "https://www.instagram.com/sanfortschools/",
+  "instagram_handle": "sanfortschools",
+  "instagram_source": "No verified Ghatlodia branch account found; verified chain profile 'Sanfort Schools' (300+ schools) links sanfortschools.com: https://www.instagram.com/sanfortschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Sanfort Preschool Godhavi",
@@ -11876,7 +12236,11 @@
   "_zone": "Outskirts / Gandhinagar edge",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "sanfort-preschool-godhavi"
+  "slug": "sanfort-preschool-godhavi",
+  "instagram_url": "https://www.instagram.com/sanfortschools/",
+  "instagram_handle": "sanfortschools",
+  "instagram_source": "No verified Godhavi branch account found; verified chain profile 'Sanfort Schools' (300+ schools) links sanfortschools.com: https://www.instagram.com/sanfortschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Shanti Juniors Preschool - Navrangpura",
@@ -12013,7 +12377,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "shanti-juniors-preschool-navrangpura"
+  "slug": "shanti-juniors-preschool-navrangpura",
+  "instagram_url": "https://www.instagram.com/shantijuniorsofficial/",
+  "instagram_handle": "shantijuniorsofficial",
+  "instagram_source": "No verified Navrangpura branch account found; verified chain profile 'Shanti Juniors' links shantijuniors.com: https://www.instagram.com/shantijuniorsofficial/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Shanti Juniors Preschool - Shela / South Bopal",
@@ -12150,7 +12518,11 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "shanti-juniors-preschool-shela-south-bopal"
+  "slug": "shanti-juniors-preschool-shela-south-bopal",
+  "instagram_url": "https://www.instagram.com/shantijuniorssouthbopal/",
+  "instagram_handle": "shantijuniorssouthbopal",
+  "instagram_source": "Instagram profile name 'Shanti Juniors South Bopal': https://www.instagram.com/shantijuniorssouthbopal/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Shemrock Play School Vasna",
@@ -12291,7 +12663,11 @@
   "_zone": "South-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "shemrock-play-school-vasna"
+  "slug": "shemrock-play-school-vasna",
+  "instagram_url": "https://www.instagram.com/shemrock_preschool_vasna/",
+  "instagram_handle": "shemrock_preschool_vasna",
+  "instagram_source": "Instagram profile 'Shemrock Preschool Vasna' links official Shemrock Vasna Ahmedabad page: https://www.instagram.com/shemrock_preschool_vasna/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "The Treehouse Pre School - Chandkheda",
@@ -12427,7 +12803,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-chandkheda"
+  "slug": "the-treehouse-pre-school-chandkheda",
+  "instagram_url": "https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_handle": "treehouse_school_in_ahmedabad",
+  "instagram_source": "No verified Chandkheda branch account found; Ahmedabad head-office profile bio states self-operated preschools in Ahmedabad, email treehouseho@gmail.com matching official site: https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "The Treehouse Pre School - IOC Road, Chandkheda",
@@ -12563,7 +12943,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-ioc-road-chandkheda"
+  "slug": "the-treehouse-pre-school-ioc-road-chandkheda",
+  "instagram_url": "https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_handle": "treehouse_school_in_ahmedabad",
+  "instagram_source": "No verified IOC Road branch account found; Ahmedabad head-office profile, email treehouseho@gmail.com matching official site: https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "The Treehouse Pre School - Motera",
@@ -12699,7 +13083,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-motera"
+  "slug": "the-treehouse-pre-school-motera",
+  "instagram_url": "https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_handle": "treehouse_school_in_ahmedabad",
+  "instagram_source": "Two empty Motera candidate profiles could not be distinguished; using Ahmedabad head-office profile, email treehouseho@gmail.com matching official site: https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "The Treehouse Pre School - Naroda",
@@ -12710,7 +13098,7 @@
   "zone": "East",
   "area_elite_score": 4,
   "website": "https://thetreehouseahmedabad.in/",
-  "email": null,
+  "email": "contact@treehouseplaygroup.net",
   "phone": "+91-7227026147",
   "google_rating": null,
   "google_review_count": null,
@@ -12837,7 +13225,12 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-naroda"
+  "slug": "the-treehouse-pre-school-naroda",
+  "contact_source": "parent organisation (The Treehouse Pre School Ahmedabad (Tree House Play Group franchise; Ahmedabad operator Shraddha Knowledge Academy Pvt. Ltd. per franchise list)); branch contact not published; source: https://treehouseplaygroup.net/",
+  "instagram_url": "https://www.instagram.com/thetreehouse_preschool_naroda/",
+  "instagram_handle": "thetreehouse_preschool_naroda",
+  "instagram_source": "Instagram profile name 'TreeHouse Naroda' with Ahmedabad centre contact number: https://www.instagram.com/thetreehouse_preschool_naroda/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "The Treehouse Pre School - Ranip 1 (S.V. Square)",
@@ -12976,7 +13369,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-ranip-1-s-v-square"
+  "slug": "the-treehouse-pre-school-ranip-1-s-v-square",
+  "instagram_url": "https://www.instagram.com/thetreehouseranip1/",
+  "instagram_handle": "thetreehouseranip1",
+  "instagram_source": "Instagram profile name 'The Tree House ranip 1' matching Ranip 1 branch: https://www.instagram.com/thetreehouseranip1/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "The Treehouse Pre School - Paldi",
@@ -12987,7 +13384,7 @@
   "zone": "Central-West",
   "area_elite_score": 6,
   "website": "https://thetreehouseahmedabad.in/",
-  "email": null,
+  "email": "contact@treehouseplaygroup.net",
   "phone": "+91-7227026137",
   "google_rating": null,
   "google_review_count": null,
@@ -13115,7 +13512,12 @@
   "_zone": "Central-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-paldi"
+  "slug": "the-treehouse-pre-school-paldi",
+  "contact_source": "parent organisation (The Treehouse Pre School Ahmedabad (Tree House Play Group franchise; Ahmedabad operator Shraddha Knowledge Academy Pvt. Ltd. per franchise list)); branch contact not published; source: https://treehouseplaygroup.net/",
+  "instagram_url": "https://www.instagram.com/treehousepaldi/",
+  "instagram_handle": "treehousepaldi",
+  "instagram_source": "Instagram handle/profile 'The Tree House Preschool' for Paldi centre: https://www.instagram.com/treehousepaldi/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "The Treehouse Pre School - Vastrapur",
@@ -13251,7 +13653,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-vastrapur"
+  "slug": "the-treehouse-pre-school-vastrapur",
+  "instagram_url": "https://www.instagram.com/treehousevastrapur/",
+  "instagram_handle": "treehousevastrapur",
+  "instagram_source": "Instagram profile name/bio 'Treehouse Vastrapur': https://www.instagram.com/treehousevastrapur/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Toddler's Den (Todden) - Bodakdev",
@@ -13382,7 +13788,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "toddler-s-den-todden-bodakdev"
+  "slug": "toddler-s-den-todden-bodakdev",
+  "instagram_url": "https://www.instagram.com/toddenindia/",
+  "instagram_handle": "toddenindia",
+  "instagram_source": "Instagram profile \"Toddler's Den\" covers Ahmedabad/Mumbai/Hyderabad and links todden.com Ahmedabad school page: https://www.instagram.com/toddenindia/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Vedant International Preschool - South Bopal",
@@ -13515,7 +13925,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "vedant-international-preschool-south-bopal"
+  "slug": "vedant-international-preschool-south-bopal",
+  "instagram_url": "https://www.instagram.com/vedantintpreschool.southbopal/",
+  "instagram_handle": "vedantintpreschool.southbopal",
+  "instagram_source": "Instagram profile 'Vedant International Preschool South Bopal' links vedantinternationalpreschool.org, South Bopal address: https://www.instagram.com/vedantintpreschool.southbopal/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Vedant International Preschool - Maninagar (Head Office)",
@@ -13652,7 +14066,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "vedant-international-preschool-maninagar-head-office"
+  "slug": "vedant-international-preschool-maninagar-head-office",
+  "instagram_url": "https://www.instagram.com/vedantinternationalpreschool/",
+  "instagram_handle": "vedantinternationalpreschool",
+  "instagram_source": "Instagram profile 'Vedant International Preschool' links vedantinternationalpreschool.org, address Gordhanwadi, Kankaria, Maninagar (head office): https://www.instagram.com/vedantinternationalpreschool/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Vedant International Preschool - Shela (Vedant SLIS)",
@@ -13786,7 +14204,11 @@
   "_zone": "South-West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "vedant-international-preschool-shela-vedant-slis"
+  "slug": "vedant-international-preschool-shela-vedant-slis",
+  "instagram_url": "https://www.instagram.com/vedantintpreschool.shela/",
+  "instagram_handle": "vedantintpreschool.shela",
+  "instagram_source": "Instagram profile 'Vedant International Preschool Shela' links vedantinternationalpreschool.org, Shela address: https://www.instagram.com/vedantintpreschool.shela/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Vedant International Preschool - Maninagar (Kankaria)",
@@ -13913,7 +14335,11 @@
   "_zone": "South",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "vedant-international-preschool-maninagar-kankaria"
+  "slug": "vedant-international-preschool-maninagar-kankaria",
+  "instagram_url": "https://www.instagram.com/vedantinternationalpreschool/",
+  "instagram_handle": "vedantinternationalpreschool",
+  "instagram_source": "IG profile 'Vedant International Preschool', website vedantinternationalpreschool.org matches official site https://www.instagram.com/vedantinternationalpreschool/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool Bhadaj",
@@ -14054,7 +14480,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-bhadaj"
+  "slug": "eurokids-preschool-bhadaj",
+  "instagram_url": "https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_handle": "eurokidsinternational_official",
+  "instagram_source": "IG profile 'EuroKids Preschool' 136K followers, website eurokidsgroup.co.in/social; national brand account, no verified branch account found https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool Godrej Garden City",
@@ -14195,7 +14625,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-godrej-garden-city"
+  "slug": "eurokids-preschool-godrej-garden-city",
+  "instagram_url": "https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_handle": "eurokidsinternational_official",
+  "instagram_source": "IG profile 'EuroKids Preschool' 136K followers, website eurokidsgroup.co.in/social; national brand account, no verified branch account found https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool New Science City",
@@ -14336,7 +14770,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-new-science-city"
+  "slug": "eurokids-preschool-new-science-city",
+  "instagram_url": "https://www.instagram.com/eurokidsnewsciencecity/",
+  "instagram_handle": "eurokidsnewsciencecity",
+  "instagram_source": "IG profile/author name 'EuroKids Ahmedabad, New Science City' matches branch name/location https://www.instagram.com/eurokidsnewsciencecity/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Gurukul, Memnagar",
@@ -14477,7 +14915,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-gurukul-memnagar"
+  "slug": "eurokids-preschool-gurukul-memnagar",
+  "instagram_url": "https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_handle": "eurokidsinternational_official",
+  "instagram_source": "IG profile 'EuroKids Preschool' 136K followers, website eurokidsgroup.co.in/social; national brand account, no verified branch account found https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool Satellite",
@@ -14619,7 +15061,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-satellite"
+  "slug": "eurokids-preschool-satellite",
+  "instagram_url": "https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_handle": "eurokidsinternational_official",
+  "instagram_source": "IG profile 'EuroKids Preschool' 136K followers, website eurokidsgroup.co.in/social; national brand account, no verified branch account found https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool Shilaj",
@@ -14760,7 +15206,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-shilaj"
+  "slug": "eurokids-preschool-shilaj",
+  "instagram_url": "https://www.instagram.com/eurokidsshilaj/",
+  "instagram_handle": "eurokidsshilaj",
+  "instagram_source": "IG profile/author name 'Eurokids Shilaj' matches branch name/location https://www.instagram.com/eurokidsshilaj/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Motera-1",
@@ -14901,7 +15351,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-motera-1"
+  "slug": "eurokids-preschool-motera-1",
+  "instagram_url": "https://www.instagram.com/eurokidsmotera/",
+  "instagram_handle": "eurokidsmotera",
+  "instagram_source": "IG profile/author name 'Eurokids Motera' matches branch name/location https://www.instagram.com/eurokidsmotera/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Zundal",
@@ -15042,7 +15496,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-zundal"
+  "slug": "eurokids-preschool-zundal",
+  "instagram_url": "https://www.instagram.com/eurokids_zundal/",
+  "instagram_handle": "eurokids_zundal",
+  "instagram_source": "IG profile/author name 'EuroKids Zundal, Ahmedabad' matches branch name/location https://www.instagram.com/eurokids_zundal/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Nana Chiloda",
@@ -15186,7 +15644,11 @@
   "_zone": "North-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-nana-chiloda"
+  "slug": "eurokids-preschool-nana-chiloda",
+  "instagram_url": "https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_handle": "eurokidsinternational_official",
+  "instagram_source": "IG profile 'EuroKids Preschool' 136K followers, website eurokidsgroup.co.in/social; national brand account, no verified branch account found https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool Nobel Nagar",
@@ -15197,7 +15659,7 @@
   "zone": "North-East",
   "area_elite_score": 3,
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/nobel-nagar/",
-  "email": null,
+  "email": "feedback@eurokidsindia.com",
   "phone": "+91-9727238955",
   "google_rating": null,
   "google_review_count": null,
@@ -15330,7 +15792,12 @@
   "_zone": "North-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-nobel-nagar"
+  "slug": "eurokids-preschool-nobel-nagar",
+  "contact_source": "parent organisation (EuroKids); branch contact not published; source: https://www.eurokidsindia.com/terms-policy-disclaimer.html",
+  "instagram_url": "https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_handle": "eurokidsinternational_official",
+  "instagram_source": "IG profile 'EuroKids Preschool' 136K followers, website eurokidsgroup.co.in/social; national brand account, no verified branch account found https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool Isanpur",
@@ -15474,7 +15941,11 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-isanpur"
+  "slug": "eurokids-preschool-isanpur",
+  "instagram_url": "https://www.instagram.com/eurokidsisanpur/",
+  "instagram_handle": "eurokidsisanpur",
+  "instagram_source": "IG profile/author name 'Eurokids Isanpur' matches branch name/location https://www.instagram.com/eurokidsisanpur/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Sardarnagar",
@@ -15485,7 +15956,7 @@
   "zone": "East",
   "area_elite_score": 4,
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/sardarnagar/",
-  "email": null,
+  "email": "feedback@eurokidsindia.com",
   "phone": "+91-9898601601",
   "google_rating": null,
   "google_review_count": null,
@@ -15618,7 +16089,12 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-sardarnagar"
+  "slug": "eurokids-preschool-sardarnagar",
+  "contact_source": "parent organisation (EuroKids); branch contact not published; source: https://www.eurokidsindia.com/terms-policy-disclaimer.html",
+  "instagram_url": "https://www.instagram.com/eurokidssardarnagar/",
+  "instagram_handle": "eurokidssardarnagar",
+  "instagram_source": "IG profile/author name 'Eurokids Sardarnagar' matches branch name/location https://www.instagram.com/eurokidssardarnagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool New Gota",
@@ -15760,7 +16236,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-new-gota"
+  "slug": "eurokids-preschool-new-gota",
+  "instagram_url": "https://www.instagram.com/eurokidsnewgota/",
+  "instagram_handle": "eurokidsnewgota",
+  "instagram_source": "IG profile/author name 'Eurokids New gota' matches branch name/location https://www.instagram.com/eurokidsnewgota/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool New C.G. Road, Chandkheda",
@@ -15771,7 +16251,7 @@
   "zone": "North",
   "area_elite_score": 5,
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/new-cg-road/",
-  "email": null,
+  "email": "feedback@eurokidsindia.com",
   "phone": "+91-9377477999",
   "google_rating": null,
   "google_review_count": null,
@@ -15904,7 +16384,12 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-new-c-g-road-chandkheda"
+  "slug": "eurokids-preschool-new-c-g-road-chandkheda",
+  "contact_source": "parent organisation (EuroKids); branch contact not published; source: https://www.eurokidsindia.com/terms-policy-disclaimer.html",
+  "instagram_url": "https://www.instagram.com/eurokids.chandkheda/",
+  "instagram_handle": "eurokids.chandkheda",
+  "instagram_source": "IG profile/author name 'Eurokids Chandkheda' matches branch name/location https://www.instagram.com/eurokids.chandkheda/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Adalaj",
@@ -15915,7 +16400,7 @@
   "zone": "North periphery",
   "area_elite_score": 5,
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/adalaj/",
-  "email": null,
+  "email": "feedback@eurokidsindia.com",
   "phone": "+91-9428813597",
   "google_rating": null,
   "google_review_count": null,
@@ -16046,7 +16531,12 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-adalaj"
+  "slug": "eurokids-preschool-adalaj",
+  "contact_source": "parent organisation (EuroKids); branch contact not published; source: https://www.eurokidsindia.com/terms-policy-disclaimer.html",
+  "instagram_url": "https://www.instagram.com/eurokidsadalaj/",
+  "instagram_handle": "eurokidsadalaj",
+  "instagram_source": "IG profile/author name 'Eurokids Adalaj' matches branch name/location https://www.instagram.com/eurokidsadalaj/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Juhapura",
@@ -16057,7 +16547,7 @@
   "zone": "South-West",
   "area_elite_score": 4,
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/juhapura/",
-  "email": null,
+  "email": "feedback@eurokidsindia.com",
   "phone": "+91-9898094078",
   "google_rating": null,
   "google_review_count": null,
@@ -16188,7 +16678,12 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-juhapura"
+  "slug": "eurokids-preschool-juhapura",
+  "contact_source": "parent organisation (EuroKids); branch contact not published; source: https://www.eurokidsindia.com/terms-policy-disclaimer.html",
+  "instagram_url": "https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_handle": "eurokidsinternational_official",
+  "instagram_source": "IG profile 'EuroKids Preschool' 136K followers, website eurokidsgroup.co.in/social; national brand account, no verified branch account found https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "EuroKids Preschool South Bopal",
@@ -16199,7 +16694,7 @@
   "zone": "South-West",
   "area_elite_score": 7,
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/south-bopal/",
-  "email": null,
+  "email": "feedback@eurokidsindia.com",
   "phone": "+91-9513171371",
   "google_rating": null,
   "google_review_count": null,
@@ -16330,7 +16825,12 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-south-bopal"
+  "slug": "eurokids-preschool-south-bopal",
+  "contact_source": "parent organisation (EuroKids); branch contact not published; source: https://www.eurokidsindia.com/terms-policy-disclaimer.html",
+  "instagram_url": "https://www.instagram.com/eurokids.southbopal/",
+  "instagram_handle": "eurokids.southbopal",
+  "instagram_source": "IG profile/author name 'Eurokids Southbopal' matches branch name/location https://www.instagram.com/eurokids.southbopal/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "EuroKids Preschool Jodhpur Cross Road",
@@ -16341,7 +16841,7 @@
   "zone": "West",
   "area_elite_score": 8,
   "website": "https://www.eurokidsindia.com/preschool-in-ahmedabad/jodhpur-cross-road/",
-  "email": null,
+  "email": "feedback@eurokidsindia.com",
   "phone": "+91-9099925654",
   "google_rating": null,
   "google_review_count": null,
@@ -16472,7 +16972,12 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "eurokids-preschool-jodhpur-cross-road"
+  "slug": "eurokids-preschool-jodhpur-cross-road",
+  "contact_source": "parent organisation (EuroKids); branch contact not published; source: https://www.eurokidsindia.com/terms-policy-disclaimer.html",
+  "instagram_url": "https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_handle": "eurokidsinternational_official",
+  "instagram_source": "IG profile 'EuroKids Preschool' 136K followers, website eurokidsgroup.co.in/social; national brand account, no verified branch account found https://www.instagram.com/eurokidsinternational_official/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Kidzee Satellite & Moon Stars Daycare (Skyline Education)",
@@ -16483,7 +16988,7 @@
   "zone": "West",
   "area_elite_score": 8,
   "website": "https://theskylineeducation.com/satellite/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-7383903980",
   "google_rating": null,
   "google_review_count": null,
@@ -16617,7 +17122,12 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "kidzee-satellite-and-moon-stars-daycare-skyline-education"
+  "slug": "kidzee-satellite-and-moon-stars-daycare-skyline-education",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzeeindia/",
+  "instagram_handle": "kidzeeindia",
+  "instagram_source": "IG profile 'Kidzee', website admissions.kidzee.com matches official Kidzee domain https://www.instagram.com/kidzeeindia/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Kidzee K.K. Nagar, Ghatlodia",
@@ -16628,7 +17138,7 @@
   "zone": "West",
   "area_elite_score": 6,
   "website": "https://www.kidzee.com/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-9687099864",
   "google_rating": null,
   "google_review_count": null,
@@ -16759,7 +17269,12 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "kidzee-k-k-nagar-ghatlodia"
+  "slug": "kidzee-k-k-nagar-ghatlodia",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzeeindia/",
+  "instagram_handle": "kidzeeindia",
+  "instagram_source": "IG profile 'Kidzee', website admissions.kidzee.com matches official Kidzee domain https://www.instagram.com/kidzeeindia/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Kidzee Vaishnodevi Circle",
@@ -16769,8 +17284,8 @@
   "address": "Ground Floor 30-31-32, Malabar County-2, B/h Nirma University, Tragad Road, Ahmedabad, Gujarat",
   "zone": "North-West",
   "area_elite_score": 6,
-  "website": "https://www.facebook.com/kidzee.vaishnodevicircle",
-  "email": null,
+  "website": "https://www.kidzee.com/",
+  "email": "care@kidzee.com",
   "phone": "+91-6358745577",
   "google_rating": null,
   "google_review_count": null,
@@ -16902,7 +17417,12 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "kidzee-vaishnodevi-circle"
+  "slug": "kidzee-vaishnodevi-circle",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzeevaishnodevicircle/",
+  "instagram_handle": "kidzeevaishnodevicircle",
+  "instagram_source": "IG profile/author name 'Kidzee Vaishno Devi Circle' matches branch name/location https://www.instagram.com/kidzeevaishnodevicircle/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee Prahladnagar & Moon Stars Daycare",
@@ -16913,7 +17433,7 @@
   "zone": "West",
   "area_elite_score": 8,
   "website": "https://www.kidzee.com/",
-  "email": null,
+  "email": "care@kidzee.com",
   "phone": "+91-9408861240",
   "google_rating": null,
   "google_review_count": null,
@@ -17047,7 +17567,12 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "kidzee-prahladnagar-and-moon-stars-daycare"
+  "slug": "kidzee-prahladnagar-and-moon-stars-daycare",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzee_prahladnagar/",
+  "instagram_handle": "kidzee_prahladnagar",
+  "instagram_source": "IG profile/author name 'Kidzee Prahladnagar | PRE SCHOOL' matches branch name/location https://www.instagram.com/kidzee_prahladnagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee Shilaj",
@@ -17058,8 +17583,8 @@
   "zone": "West",
   "area_elite_score": 7,
   "website": "https://kidzee7187.kidzee.com/",
-  "email": null,
-  "phone": null,
+  "email": "care@kidzee.com",
+  "phone": "+91 93200 63100",
   "google_rating": null,
   "google_review_count": null,
   "coordinates": null,
@@ -17188,7 +17713,12 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "kidzee-shilaj"
+  "slug": "kidzee-shilaj",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzee.shilaj/",
+  "instagram_handle": "kidzee.shilaj",
+  "instagram_source": "IG profile/author name 'Kidzee - Shilaj' matches branch name/location https://www.instagram.com/kidzee.shilaj/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Kidzee Nikol",
@@ -17199,8 +17729,8 @@
   "zone": "East",
   "area_elite_score": 4,
   "website": "https://www.kidzee.com/",
-  "email": null,
-  "phone": null,
+  "email": "care@kidzee.com",
+  "phone": "+91 93200 63100",
   "google_rating": null,
   "google_review_count": null,
   "coordinates": null,
@@ -17329,7 +17859,12 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "kidzee-nikol"
+  "slug": "kidzee-nikol",
+  "contact_source": "parent organisation (Kidzee); branch contact not published; source: https://www.kidzee.com/",
+  "instagram_url": "https://www.instagram.com/kidzee_nikol/",
+  "instagram_handle": "kidzee_nikol",
+  "instagram_source": "IG profile/author name 'Kidzee Nikol' matches branch name/location https://www.instagram.com/kidzee_nikol/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "The Treehouse Pre School - Kubernagar",
@@ -17340,7 +17875,7 @@
   "zone": "North-East",
   "area_elite_score": 4,
   "website": "https://thetreehouseahmedabad.in/",
-  "email": null,
+  "email": "contact@treehouseplaygroup.net",
   "phone": "+91-7227026153",
   "google_rating": null,
   "google_review_count": null,
@@ -17467,7 +18002,12 @@
   "_zone": "North-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-kubernagar"
+  "slug": "the-treehouse-pre-school-kubernagar",
+  "contact_source": "parent organisation (The Treehouse Pre School Ahmedabad (Tree House Play Group franchise; Ahmedabad operator Shraddha Knowledge Academy Pvt. Ltd. per franchise list)); branch contact not published; source: https://treehouseplaygroup.net/",
+  "instagram_url": "https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_handle": "treehouse_school_in_ahmedabad",
+  "instagram_source": "IG profile 'Treehouse School in Ahmedabad' business account posting TreeHouse Playgroup & Nursery Ahmedabad admissions; no verified branch account for this centre https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "The Treehouse Pre School - Gota",
@@ -17478,7 +18018,7 @@
   "zone": "North-West",
   "area_elite_score": 6,
   "website": "https://thetreehouseahmedabad.in/",
-  "email": null,
+  "email": "contact@treehouseplaygroup.net",
   "phone": "+91-7227026152 (franchise list Gota number; verify against this address)",
   "google_rating": null,
   "google_review_count": null,
@@ -17605,7 +18145,12 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-gota"
+  "slug": "the-treehouse-pre-school-gota",
+  "contact_source": "parent organisation (The Treehouse Pre School Ahmedabad (Tree House Play Group franchise; Ahmedabad operator Shraddha Knowledge Academy Pvt. Ltd. per franchise list)); branch contact not published; source: https://treehouseplaygroup.net/",
+  "instagram_url": "https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_handle": "treehouse_school_in_ahmedabad",
+  "instagram_source": "IG profile 'Treehouse School in Ahmedabad' business account posting TreeHouse Playgroup & Nursery Ahmedabad admissions; no verified branch account for this centre https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "The Treehouse Pre School - D'Cabin",
@@ -17616,7 +18161,7 @@
   "zone": "North",
   "area_elite_score": 5,
   "website": "https://thetreehouseahmedabad.in/",
-  "email": null,
+  "email": "contact@treehouseplaygroup.net",
   "phone": "+91-7227026140",
   "google_rating": null,
   "google_review_count": null,
@@ -17743,7 +18288,12 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-d-cabin"
+  "slug": "the-treehouse-pre-school-d-cabin",
+  "contact_source": "parent organisation (The Treehouse Pre School Ahmedabad (Tree House Play Group franchise; Ahmedabad operator Shraddha Knowledge Academy Pvt. Ltd. per franchise list)); branch contact not published; source: https://treehouseplaygroup.net/",
+  "instagram_url": "https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_handle": "treehouse_school_in_ahmedabad",
+  "instagram_source": "IG profile 'Treehouse School in Ahmedabad' business account posting TreeHouse Playgroup & Nursery Ahmedabad admissions; no verified branch account for this centre https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "The Treehouse Pre School - Ranip 2",
@@ -17754,7 +18304,7 @@
   "zone": "North",
   "area_elite_score": 5,
   "website": "https://thetreehouseahmedabad.in/",
-  "email": null,
+  "email": "contact@treehouseplaygroup.net",
   "phone": "+91-7227026145",
   "google_rating": null,
   "google_review_count": null,
@@ -17881,7 +18431,12 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-ranip-2"
+  "slug": "the-treehouse-pre-school-ranip-2",
+  "contact_source": "parent organisation (The Treehouse Pre School Ahmedabad (Tree House Play Group franchise; Ahmedabad operator Shraddha Knowledge Academy Pvt. Ltd. per franchise list)); branch contact not published; source: https://treehouseplaygroup.net/",
+  "instagram_url": "https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_handle": "treehouse_school_in_ahmedabad",
+  "instagram_source": "IG profile 'Treehouse School in Ahmedabad' business account posting TreeHouse Playgroup & Nursery Ahmedabad admissions; no verified branch account for this centre https://www.instagram.com/treehouse_school_in_ahmedabad/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "The Treehouse Pre School - Tragad",
@@ -17892,7 +18447,7 @@
   "zone": "North",
   "area_elite_score": 5,
   "website": "https://thetreehouseahmedabad.in/",
-  "email": null,
+  "email": "contact@treehouseplaygroup.net",
   "phone": "+91-7227026510",
   "google_rating": null,
   "google_review_count": null,
@@ -18019,7 +18574,12 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-tragad"
+  "slug": "the-treehouse-pre-school-tragad",
+  "contact_source": "parent organisation (The Treehouse Pre School Ahmedabad (Tree House Play Group franchise; Ahmedabad operator Shraddha Knowledge Academy Pvt. Ltd. per franchise list)); branch contact not published; source: https://treehouseplaygroup.net/",
+  "instagram_url": "https://www.instagram.com/tree_house_tragad/",
+  "instagram_handle": "tree_house_tragad",
+  "instagram_source": "IG profile/author name 'tree house tragad' matches branch name/location https://www.instagram.com/tree_house_tragad/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "The Treehouse Pre School - Shahibaug",
@@ -18030,7 +18590,7 @@
   "zone": "Central-North",
   "area_elite_score": 6,
   "website": "https://thetreehouseahmedabad.in/",
-  "email": null,
+  "email": "contact@treehouseplaygroup.net",
   "phone": "+91-7227026144 / +91-7227026148",
   "google_rating": null,
   "google_review_count": null,
@@ -18155,7 +18715,12 @@
   "_zone": "Central-North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "the-treehouse-pre-school-shahibaug"
+  "slug": "the-treehouse-pre-school-shahibaug",
+  "contact_source": "parent organisation (The Treehouse Pre School Ahmedabad (Tree House Play Group franchise; Ahmedabad operator Shraddha Knowledge Academy Pvt. Ltd. per franchise list)); branch contact not published; source: https://treehouseplaygroup.net/",
+  "instagram_url": "https://www.instagram.com/treehouse_shahibaug/",
+  "instagram_handle": "treehouse_shahibaug",
+  "instagram_source": "IG profile/author name 'Treehouse_shahibaug' matches branch name/location https://www.instagram.com/treehouse_shahibaug/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Little Millennium Preschool - Jodhpur",
@@ -18166,8 +18731,8 @@
   "zone": "West",
   "area_elite_score": 8,
   "website": "https://www.littlemillennium.com/",
-  "email": null,
-  "phone": null,
+  "email": "info@littlemillennium.com",
+  "phone": "0124-4536350",
   "google_rating": null,
   "google_review_count": null,
   "coordinates": null,
@@ -18295,7 +18860,12 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "little-millennium-preschool-jodhpur"
+  "slug": "little-millennium-preschool-jodhpur",
+  "contact_source": "parent organisation (Little Millennium); branch contact not published; source: https://www.littlemillennium.com/term-of-use/",
+  "instagram_url": "https://www.instagram.com/littlemillennium_edu/",
+  "instagram_handle": "littlemillennium_edu",
+  "instagram_source": "IG profile/author 'Little Millennium' brand account posting 2025-26 admissions campaign; no verified Jodhpur branch account https://www.instagram.com/littlemillennium_edu/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Bachpan Play School - Gota",
@@ -18433,7 +19003,11 @@
   "_zone": "North-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "bachpan-play-school-gota"
+  "slug": "bachpan-play-school-gota",
+  "instagram_url": "https://www.instagram.com/bachpanglobal/",
+  "instagram_handle": "bachpanglobal",
+  "instagram_source": "Official Bachpan YouTube description lists website bachpanglobal.com and Instagram instagram.com/bachpanglobal; no verified Gota branch account https://www.instagram.com/bachpanglobal/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "FirstCry Intellitots Preschool & Daycare - Satellite / Ramdev Nagar",
@@ -18578,7 +19152,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "firstcry-intellitots-preschool-and-daycare-satellite-ramdev-nagar"
+  "slug": "firstcry-intellitots-preschool-and-daycare-satellite-ramdev-nagar",
+  "instagram_url": "https://www.instagram.com/firstcryintellitots_preschool/",
+  "instagram_handle": "firstcryintellitots_preschool",
+  "instagram_source": "IG profile 'FirstCry Intellitots Preschool' 88K followers, brand account; no verified branch account found https://www.instagram.com/firstcryintellitots_preschool/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "FirstCry Intellitots Preschool & Daycare - New CG Road, Chandkheda",
@@ -18719,7 +19297,11 @@
   "_zone": "North",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "firstcry-intellitots-preschool-and-daycare-new-cg-road-chandkheda"
+  "slug": "firstcry-intellitots-preschool-and-daycare-new-cg-road-chandkheda",
+  "instagram_url": "https://www.instagram.com/firstcryintellitots_preschool/",
+  "instagram_handle": "firstcryintellitots_preschool",
+  "instagram_source": "IG profile 'FirstCry Intellitots Preschool' 88K followers, brand account; no verified branch account found https://www.instagram.com/firstcryintellitots_preschool/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Cambridge Montessori Preschool (CMP) - Maninagar",
@@ -18860,7 +19442,11 @@
   "_zone": "South-East",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "cambridge-montessori-preschool-cmp-maninagar"
+  "slug": "cambridge-montessori-preschool-cmp-maninagar",
+  "instagram_url": "https://www.instagram.com/cambridge_montessori/",
+  "instagram_handle": "cambridge_montessori",
+  "instagram_source": "IG profile/author 'Cambridge Montessori Preschool' brand account posting India admissions; no verified Maninagar branch account https://www.instagram.com/cambridge_montessori/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Hello Kids - Nalanda",
@@ -18872,7 +19458,7 @@
   "area_elite_score": 8,
   "website": "https://www.hellokids.co.in/",
   "email": "info@hellokids.co.in (brand)",
-  "phone": null,
+  "phone": "+91-6364048738",
   "google_rating": null,
   "google_review_count": null,
   "coordinates": null,
@@ -19000,7 +19586,12 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "hello-kids-nalanda"
+  "slug": "hello-kids-nalanda",
+  "contact_source": "parent organisation (Hello Kids); branch contact not published; source: https://www.hellokids.co.in/team",
+  "instagram_url": "https://www.instagram.com/hellokids_preschools/",
+  "instagram_handle": "hellokids_preschools",
+  "instagram_source": "IG profile 'Hello Kids India', website hellokids.co.in matches official site https://www.instagram.com/hellokids_preschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Rangoli Preschool - Science City, Sola",
@@ -19142,7 +19733,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "rangoli-preschool-science-city-sola"
+  "slug": "rangoli-preschool-science-city-sola",
+  "instagram_url": "https://www.instagram.com/rangolipreschoolsciencecity/",
+  "instagram_handle": "rangolipreschoolsciencecity",
+  "instagram_source": "IG profile/author name 'Rangoli Pre School Sciencecity' matches branch name/location https://www.instagram.com/rangolipreschoolsciencecity/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Podar Prep Preschool - Chandkheda (Part of Podar International School)",
@@ -19282,7 +19877,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "podar-prep-preschool-chandkheda-part-of-podar-international-school"
+  "slug": "podar-prep-preschool-chandkheda-part-of-podar-international-school",
+  "instagram_url": "https://www.instagram.com/podarprep.ahmedabad/",
+  "instagram_handle": "podarprep.ahmedabad",
+  "instagram_source": "IG author 'Podar Prep Ahmedabad', post identifies Podar Prep affiliated with Podar International School in Chandkheda, Ahmedabad https://www.instagram.com/podarprep.ahmedabad/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Podar Prep Preschool - Vastral (Part of Podar International School)",
@@ -19419,7 +20018,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "podar-prep-preschool-vastral-part-of-podar-international-school"
+  "slug": "podar-prep-preschool-vastral-part-of-podar-international-school",
+  "instagram_url": "https://www.instagram.com/podarprepvastral/",
+  "instagram_handle": "podarprepvastral",
+  "instagram_source": "IG profile/author name 'Podar Prep Vastral' matches branch name/location https://www.instagram.com/podarprepvastral/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Wonder Juniors Preschool - Ghodasar",
@@ -19429,7 +20032,7 @@
   "address": "39, Chandraprabha Society, Smruti Mandir, Ghodasar Canal Rd, near Kharawala Compound, beside Chandreshwar Mahadev, Ahmedabad",
   "zone": "South",
   "area_elite_score": 4,
-  "website": "https://www.instagram.com/wonderjuniorsghodasar",
+  "website": null,
   "email": null,
   "phone": "+91 97254 23230",
   "google_rating": null,
@@ -19533,7 +20136,12 @@
   "_zone": "South",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "wonder-juniors-preschool-ghodasar"
+  "slug": "wonder-juniors-preschool-ghodasar",
+  "contact_source": "Social media page removed as website; no official website verified.",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Junior Marvels Preschool - Hathijan",
@@ -19661,7 +20269,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "junior-marvels-preschool-hathijan"
+  "slug": "junior-marvels-preschool-hathijan",
+  "instagram_url": "https://www.instagram.com/junior_marvels/",
+  "instagram_handle": "junior_marvels",
+  "instagram_source": "IG author 'Junior Marvels Preschool', post gives Hathijan, Ahmedabad address https://www.instagram.com/junior_marvels/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Satellite School for Children",
@@ -19788,7 +20400,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "satellite-school-for-children"
+  "slug": "satellite-school-for-children",
+  "instagram_url": "https://www.instagram.com/satelliteschool_forchildren/",
+  "instagram_handle": "satelliteschool_forchildren",
+  "instagram_source": "IG author 'Satellite School For Children', post: managed by Udgam Consultancy, matching official site https://www.instagram.com/satelliteschool_forchildren/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "HBK Kids Preschool - Motera",
@@ -19799,7 +20415,7 @@
   "zone": "North",
   "area_elite_score": 6,
   "website": "http://hbkkids.com/",
-  "email": null,
+  "email": "harsh@hbkapadia.com",
   "phone": "+91 84602 36236",
   "google_rating": null,
   "google_review_count": null,
@@ -19914,7 +20530,12 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "hbk-kids-preschool-motera"
+  "slug": "hbk-kids-preschool-motera",
+  "contact_source": "parent organisation (HBK Kids, initiative of The H.B. Kapadia Group (local school group)); branch contact not published; source: https://hbkapadiaschool.com/",
+  "instagram_url": "https://www.instagram.com/hbkkidspreschool/",
+  "instagram_handle": "hbkkidspreschool",
+  "instagram_source": "IG author 'HBK Kids - Science City', posts: HBK Kids initiative of The H.B. Kapadia Group, Ahmedabad; no verified Motera branch account https://www.instagram.com/hbkkidspreschool/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Discoveryland Preschool - Thaltej",
@@ -20046,7 +20667,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "discoveryland-preschool-thaltej"
+  "slug": "discoveryland-preschool-thaltej",
+  "instagram_url": "https://www.instagram.com/discoverylandindia/",
+  "instagram_handle": "discoverylandindia",
+  "instagram_source": "Verified IG 'Discoveryland Limited', website discoveryland.in matches official site; bio lists Satellite/South Bopal/Thaltej/Chandkheda branches https://www.instagram.com/discoverylandindia/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Bodakdev School for Children",
@@ -20173,7 +20798,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "bodakdev-school-for-children"
+  "slug": "bodakdev-school-for-children",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Ren Montessori",
@@ -20294,7 +20923,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "ren-montessori"
+  "slug": "ren-montessori",
+  "instagram_url": "https://www.instagram.com/renmontessori/",
+  "instagram_handle": "renmontessori",
+  "instagram_source": "IG author 'Ren Montessori', posts locate preschool/daycare in Bodakdev, Ahmedabad https://www.instagram.com/renmontessori/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Rise Up Preschool - Motera",
@@ -20415,7 +21048,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "rise-up-preschool-motera"
+  "slug": "rise-up-preschool-motera",
+  "instagram_url": "https://www.instagram.com/riseup_preschool/",
+  "instagram_handle": "riseup_preschool",
+  "instagram_source": "IG profile/author name 'Rise up Preschool' matches branch name/location https://www.instagram.com/riseup_preschool/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "WonderWorld Pre-School - South Bopal",
@@ -20544,7 +21181,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "wonderworld-pre-school-south-bopal"
+  "slug": "wonderworld-pre-school-south-bopal",
+  "instagram_url": "https://www.instagram.com/wonderworld_preschools/",
+  "instagram_handle": "wonderworld_preschools",
+  "instagram_source": "IG author 'WonderWorld Preschool', posts state WonderWorld Preschool/Daycare established 2003 Ahmedabad https://www.instagram.com/wonderworld_preschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Balraj Pre Primary School Campus - Bapunagar",
@@ -20655,7 +21296,11 @@
   "_zone": "East",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "balraj-pre-primary-school-campus-bapunagar"
+  "slug": "balraj-pre-primary-school-campus-bapunagar",
+  "instagram_url": "https://www.instagram.com/balraj_pps/",
+  "instagram_handle": "balraj_pps",
+  "instagram_source": "IG profile/author name 'Balraj Pre School | Day care centre' matches branch name/location https://www.instagram.com/balraj_pps/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "KLF Ninos - Bapunagar",
@@ -20784,7 +21429,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "klf-ninos-bapunagar"
+  "slug": "klf-ninos-bapunagar",
+  "instagram_url": "https://www.instagram.com/klf_school_ahmedabad/",
+  "instagram_handle": "klf_school_ahmedabad",
+  "instagram_source": "IG author 'KLF School Ahmedabad', post advertises KLF Ninos preschool programme admissions https://www.instagram.com/klf_school_ahmedabad/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Discoveryland Preschool - Satellite",
@@ -20917,7 +21566,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "discoveryland-preschool-satellite"
+  "slug": "discoveryland-preschool-satellite",
+  "instagram_url": "https://www.instagram.com/discoverylandindia/",
+  "instagram_handle": "discoverylandindia",
+  "instagram_source": "Verified IG 'Discoveryland Limited', website discoveryland.in matches official site; bio lists Satellite/South Bopal/Thaltej/Chandkheda branches https://www.instagram.com/discoverylandindia/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Discoveryland Preschool - South Bopal",
@@ -21050,7 +21703,11 @@
   "_zone": "South-West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "discoveryland-preschool-south-bopal"
+  "slug": "discoveryland-preschool-south-bopal",
+  "instagram_url": "https://www.instagram.com/discoverylandindia/",
+  "instagram_handle": "discoverylandindia",
+  "instagram_source": "Verified IG 'Discoveryland Limited', website discoveryland.in matches official site; bio lists Satellite/South Bopal/Thaltej/Chandkheda branches https://www.instagram.com/discoverylandindia/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Discoveryland Preschool - Chandkheda",
@@ -21180,7 +21837,11 @@
   "_zone": "North",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "discoveryland-preschool-chandkheda"
+  "slug": "discoveryland-preschool-chandkheda",
+  "instagram_url": "https://www.instagram.com/discoverylandindia/",
+  "instagram_handle": "discoverylandindia",
+  "instagram_source": "Verified IG 'Discoveryland Limited', website discoveryland.in matches official site; bio lists Satellite/South Bopal/Thaltej/Chandkheda branches https://www.instagram.com/discoverylandindia/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "WonderWorld Pre-School - Bopal-Ghuma",
@@ -21310,7 +21971,11 @@
   "_zone": "South-West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "wonderworld-pre-school-bopal-ghuma"
+  "slug": "wonderworld-pre-school-bopal-ghuma",
+  "instagram_url": "https://www.instagram.com/wonderworld_preschools/",
+  "instagram_handle": "wonderworld_preschools",
+  "instagram_source": "IG author 'WonderWorld Preschool', posts state WonderWorld Preschool/Daycare established 2003 Ahmedabad https://www.instagram.com/wonderworld_preschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "WonderWorld Pre-School - Satellite (Shyamal)",
@@ -21440,7 +22105,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "wonderworld-pre-school-satellite-shyamal"
+  "slug": "wonderworld-pre-school-satellite-shyamal",
+  "instagram_url": "https://www.instagram.com/wonderworld_preschools/",
+  "instagram_handle": "wonderworld_preschools",
+  "instagram_source": "IG author 'WonderWorld Preschool', posts state WonderWorld Preschool/Daycare established 2003 Ahmedabad https://www.instagram.com/wonderworld_preschools/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "K4 Kidz Kindergarten - Tragad",
@@ -21569,7 +22238,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "k4-kidz-kindergarten-tragad"
+  "slug": "k4-kidz-kindergarten-tragad",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Mahatma Valley PreSchool / Little Leaders Preschool - Mithakhali",
@@ -21697,7 +22370,11 @@
   "_zone": "Central-West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "mahatma-valley-preschool-little-leaders-preschool-mithakhali"
+  "slug": "mahatma-valley-preschool-little-leaders-preschool-mithakhali",
+  "instagram_url": "https://www.instagram.com/mahatma_valley/",
+  "instagram_handle": "mahatma_valley",
+  "instagram_source": "IG profile/author name 'MAHATMA VALLEY PRE SCHOOL - Motera / Mithakhali' matches branch name/location https://www.instagram.com/mahatma_valley/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "SIS Prep - S.P. Ring Road, Ambli",
@@ -21707,7 +22384,7 @@
   "address": "Besides BOHO Homes, Singapore International Preparatory School, FP no. 94/1, Sardar Patel Ring Rd, Ambli, Ahmedabad, Gujarat 380058",
   "zone": "South-West",
   "area_elite_score": 9,
-  "website": "https://sisprepahmedabad.com/landing-page/",
+  "website": "https://sisprepahmedabad.com/",
   "email": "info.ahd@sisprep.net",
   "phone": "+91 81416 00900",
   "google_rating": null,
@@ -21824,7 +22501,12 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "sis-prep-s-p-ring-road-ambli"
+  "slug": "sis-prep-s-p-ring-road-ambli",
+  "contact_source": " Website corrected from landing page to main parent website.",
+  "instagram_url": "https://www.instagram.com/sisprep_ahmedabad/",
+  "instagram_handle": "sisprep_ahmedabad",
+  "instagram_source": "IG author 'Singapore International Preparatory School', posts SIS PREP Ahmedabad https://www.instagram.com/sisprep_ahmedabad/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Vedant International Preschool - Jivraj Park",
@@ -21949,7 +22631,11 @@
   "_zone": "South-West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "vedant-international-preschool-jivraj-park"
+  "slug": "vedant-international-preschool-jivraj-park",
+  "instagram_url": "https://www.instagram.com/vedantinternationalpreschool/",
+  "instagram_handle": "vedantinternationalpreschool",
+  "instagram_source": "IG profile 'Vedant International Preschool', website vedantinternationalpreschool.org matches official site https://www.instagram.com/vedantinternationalpreschool/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Vedant International Preschool - North Bopal",
@@ -22078,7 +22764,11 @@
   "_zone": "South-West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "vedant-international-preschool-north-bopal"
+  "slug": "vedant-international-preschool-north-bopal",
+  "instagram_url": "https://www.instagram.com/vedantinternationalpreschool/",
+  "instagram_handle": "vedantinternationalpreschool",
+  "instagram_source": "IG profile 'Vedant International Preschool', website vedantinternationalpreschool.org matches official site https://www.instagram.com/vedantinternationalpreschool/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Vedant International Preschool - Vastral",
@@ -22206,7 +22896,11 @@
   "_zone": "East",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "vedant-international-preschool-vastral"
+  "slug": "vedant-international-preschool-vastral",
+  "instagram_url": "https://www.instagram.com/vedantinternationalpreschool/",
+  "instagram_handle": "vedantinternationalpreschool",
+  "instagram_source": "IG profile 'Vedant International Preschool', website vedantinternationalpreschool.org matches official site https://www.instagram.com/vedantinternationalpreschool/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "H3 Preschool - Prahladnagar / Satellite",
@@ -22338,7 +23032,11 @@
   "_zone": "South-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "h3-preschool-prahladnagar-satellite"
+  "slug": "h3-preschool-prahladnagar-satellite",
+  "instagram_url": "https://www.instagram.com/h3preschoolprahladnagar/",
+  "instagram_handle": "h3preschoolprahladnagar",
+  "instagram_source": "IG profile/author name 'H3 PRESCHOOL PRAHLADNAGAR' matches branch name/location https://www.instagram.com/h3preschoolprahladnagar/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "H3 Preschool - North Bopal",
@@ -22469,7 +23167,11 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "h3-preschool-north-bopal"
+  "slug": "h3-preschool-north-bopal",
+  "instagram_url": "https://www.instagram.com/h3preschoolofficial/",
+  "instagram_handle": "h3preschoolofficial",
+  "instagram_source": "IG author 'H3 Preschool' official chain account; no verified North Bopal branch account found https://www.instagram.com/h3preschoolofficial/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "H3 Preschool - Motera",
@@ -22600,7 +23302,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "h3-preschool-motera"
+  "slug": "h3-preschool-motera",
+  "instagram_url": "https://www.instagram.com/h3preschoolmotera/",
+  "instagram_handle": "h3preschoolmotera",
+  "instagram_source": "IG profile/author name 'H3 preschool Motera' matches branch name/location https://www.instagram.com/h3preschoolmotera/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "JoyJumperz Preschool - Satellite",
@@ -22732,7 +23438,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "joyjumperz-preschool-satellite"
+  "slug": "joyjumperz-preschool-satellite",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "JoyJumperz Preschool - Memnagar / Gurukul",
@@ -22865,7 +23575,11 @@
   "_zone": "Central-West",
   "_daycare": true,
   "_kind": "franchise",
-  "slug": "joyjumperz-preschool-memnagar-gurukul"
+  "slug": "joyjumperz-preschool-memnagar-gurukul",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "eduMETA THE i-SCHOOL - Prahladnagar",
@@ -22995,7 +23709,11 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "edumeta-the-i-school-prahladnagar"
+  "slug": "edumeta-the-i-school-prahladnagar",
+  "instagram_url": "https://www.instagram.com/edumeta_theischool/",
+  "instagram_handle": "edumeta_theischool",
+  "instagram_source": "IG author 'eduMETA THE i-SCHOOL' brand account posting THE i-SCHOOL admissions https://www.instagram.com/edumeta_theischool/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "eduMETA THE i-SCHOOL - Maninagar",
@@ -23125,7 +23843,11 @@
   "_zone": "South-East",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "edumeta-the-i-school-maninagar"
+  "slug": "edumeta-the-i-school-maninagar",
+  "instagram_url": "https://www.instagram.com/edumeta_theischool/",
+  "instagram_handle": "edumeta_theischool",
+  "instagram_source": "IG author 'eduMETA THE i-SCHOOL' brand account posting THE i-SCHOOL admissions https://www.instagram.com/edumeta_theischool/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Ahmedabad Juniors - Vastrapur",
@@ -23257,7 +23979,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "ahmedabad-juniors-vastrapur"
+  "slug": "ahmedabad-juniors-vastrapur",
+  "instagram_url": "https://www.instagram.com/ahmedabadjuniors/",
+  "instagram_handle": "ahmedabadjuniors",
+  "instagram_source": "IG profile/author 'Ahmedabad Juniors' chain account posting branch anniversaries; Vastrapur is head-office centre, no separate verified Vastrapur account https://www.instagram.com/ahmedabadjuniors/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Shanti Juniors Preschool - Satellite",
@@ -23384,7 +24110,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "shanti-juniors-preschool-satellite"
+  "slug": "shanti-juniors-preschool-satellite",
+  "instagram_url": "https://www.instagram.com/shantijuniorsofficial/",
+  "instagram_handle": "shantijuniorsofficial",
+  "instagram_source": "IG profile/author 'Shanti Juniors' official chain account announcing Ahmedabad campuses; no verified Satellite branch account https://www.instagram.com/shantijuniorsofficial/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "The Lighthouse Montessori School (TLMS) - Prahladnagar / Satellite",
@@ -23508,7 +24238,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "the-lighthouse-montessori-school-tlms-prahladnagar-satellite"
+  "slug": "the-lighthouse-montessori-school-tlms-prahladnagar-satellite",
+  "instagram_url": "https://www.instagram.com/thelighthousemontessori/",
+  "instagram_handle": "thelighthousemontessori",
+  "instagram_source": "IG author 'The Lighthouse Montessori School', posts TLMS Ahmedabad incl. Ambli campus; covers Prahladnagar+Ambli campuses https://www.instagram.com/thelighthousemontessori/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "The Lighthouse Montessori School (TLMS) - Ambli-Bopal",
@@ -23629,7 +24363,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "the-lighthouse-montessori-school-tlms-ambli-bopal"
+  "slug": "the-lighthouse-montessori-school-tlms-ambli-bopal",
+  "instagram_url": "https://www.instagram.com/thelighthousemontessori/",
+  "instagram_handle": "thelighthousemontessori",
+  "instagram_source": "IG author 'The Lighthouse Montessori School', posts TLMS Ahmedabad incl. Ambli campus; covers Prahladnagar+Ambli campuses https://www.instagram.com/thelighthousemontessori/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Shreyas Foundation - Alak Malak (Toddler) & Shishu (Montessori Nursery)",
@@ -23763,7 +24501,11 @@
   "_zone": "Central-West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "shreyas-foundation-alak-malak-toddler-and-shishu-montessori-nursery"
+  "slug": "shreyas-foundation-alak-malak-toddler-and-shishu-montessori-nursery",
+  "instagram_url": "https://www.instagram.com/shreyasfoundationofficial/",
+  "instagram_handle": "shreyasfoundationofficial",
+  "instagram_source": "IG author 'Shreyas Foundation', admissions post ages 2.5-5 matching Shishu/Alak Malak https://www.instagram.com/shreyasfoundationofficial/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "The Planet Discovery Centre (CEE) - Thaltej Tekra",
@@ -23901,7 +24643,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "the-planet-discovery-centre-cee-thaltej-tekra"
+  "slug": "the-planet-discovery-centre-cee-thaltej-tekra",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "HAVEN Early Explorations (by Hugs n Cuddles) - Ambli",
@@ -24036,7 +24782,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "haven-early-explorations-by-hugs-n-cuddles-ambli"
+  "slug": "haven-early-explorations-by-hugs-n-cuddles-ambli",
+  "instagram_url": "https://www.instagram.com/haven.byhnc/",
+  "instagram_handle": "haven.byhnc",
+  "instagram_source": "IG profile/author name 'Haven by Hugs n Cuddles' matches branch name/location https://www.instagram.com/haven.byhnc/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "I CAN Early Learning Center, Anubhav - Moti Devati (Kolat)",
@@ -24166,7 +24916,11 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "i-can-early-learning-center-anubhav-moti-devati-kolat"
+  "slug": "i-can-early-learning-center-anubhav-moti-devati-kolat",
+  "instagram_url": "https://www.instagram.com/anubhav.school/",
+  "instagram_handle": "anubhav.school",
+  "instagram_source": "IG author 'Anubhav School', posts Anubhav Holistic Learning powered by Riverside I CAN approach https://www.instagram.com/anubhav.school/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "The Riverside School - Pre-K to K2 (Cantonment)",
@@ -24296,7 +25050,11 @@
   "_zone": "North-East",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "the-riverside-school-pre-k-to-k2-cantonment"
+  "slug": "the-riverside-school-pre-k-to-k2-cantonment",
+  "instagram_url": "https://www.instagram.com/schoolriverside/",
+  "instagram_handle": "schoolriverside",
+  "instagram_source": "IG profile/author name 'The Riverside School' matches branch name/location https://www.instagram.com/schoolriverside/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "BLISS Inclusive Preschool (Butterfly Learnings) - Ahmedabad",
@@ -24307,7 +25065,7 @@
   "zone": "West",
   "area_elite_score": 8,
   "website": "https://www.butterflylearnings.com/bliss-preschool",
-  "email": null,
+  "email": "info@butterflylearnings.com",
   "phone": "8655421180",
   "google_rating": null,
   "google_review_count": null,
@@ -24426,7 +25184,12 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "bliss-inclusive-preschool-butterfly-learnings-ahmedabad"
+  "slug": "bliss-inclusive-preschool-butterfly-learnings-ahmedabad",
+  "contact_source": "parent organisation (Butterfly Learnings / BLISS); branch contact not published; source: https://www.butterflylearnings.com/contact-us",
+  "instagram_url": "https://www.instagram.com/blissbybutterflylearnings/",
+  "instagram_handle": "blissbybutterflylearnings",
+  "instagram_source": "IG profile/author 'BLISS | Butterfly Learnings' BLISS brand account; Ahmedabad centre has no verified separate account https://www.instagram.com/blissbybutterflylearnings/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Eklavya School Preschool (Nursery-KG) - Sanathal",
@@ -24557,7 +25320,11 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "eklavya-school-preschool-nursery-kg-sanathal"
+  "slug": "eklavya-school-preschool-nursery-kg-sanathal",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Ananya Tots - Zundal",
@@ -24691,7 +25458,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "ananya-tots-zundal"
+  "slug": "ananya-tots-zundal",
+  "instagram_url": "https://www.instagram.com/ananyatots/",
+  "instagram_handle": "ananyatots",
+  "instagram_source": "IG author 'Ananya Tots', post filmed in Zundal https://www.instagram.com/ananyatots/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Ananya Tots - Lilapur",
@@ -24825,7 +25596,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "ananya-tots-lilapur"
+  "slug": "ananya-tots-lilapur",
+  "instagram_url": "https://www.instagram.com/ananyatots/",
+  "instagram_handle": "ananyatots",
+  "instagram_source": "IG author 'Ananya Tots' covering Ananya Tots centres; no verified Lilapur-specific Tots account https://www.instagram.com/ananyatots/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "GIIS Ahmedabad Pre-Primary - Global Montessori Plus (Jagatpur)",
@@ -24836,7 +25611,7 @@
   "zone": "North-West",
   "area_elite_score": 7,
   "website": "https://globalindianschool.org/ahmedabad/school-levels/pre-primary/",
-  "email": null,
+  "email": "admissions.ahmedabad@globalindianschool.org",
   "phone": "1800 5722 810",
   "google_rating": null,
   "google_review_count": null,
@@ -24955,7 +25730,12 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "giis-ahmedabad-pre-primary-global-montessori-plus-jagatpur"
+  "slug": "giis-ahmedabad-pre-primary-global-montessori-plus-jagatpur",
+  "contact_source": "parent organisation (Global Indian International School (Global Schools Group)); branch contact not published; source: https://globalschools.com/campus/india/school/curriculum/",
+  "instagram_url": "https://www.instagram.com/giis.ahmd/",
+  "instagram_handle": "giis.ahmd",
+  "instagram_source": "IG profile/author name 'GIIS Ahmedabad' matches branch name/location https://www.instagram.com/giis.ahmd/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "DV Montessori School - Chandkheda (Playgroup-KG)",
@@ -25080,7 +25860,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "dv-montessori-school-chandkheda-playgroup-kg"
+  "slug": "dv-montessori-school-chandkheda-playgroup-kg",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Nurture Pre-School (Early Roots) - South Bopal",
@@ -25215,7 +25999,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "nurture-pre-school-early-roots-south-bopal"
+  "slug": "nurture-pre-school-early-roots-south-bopal",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Wallaroos Tot Atelier - Thaltej/Shilaj",
@@ -25349,7 +26137,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "wallaroos-tot-atelier-thaltej-shilaj"
+  "slug": "wallaroos-tot-atelier-thaltej-shilaj",
+  "instagram_url": "https://www.instagram.com/wallaroostotatelier/",
+  "instagram_handle": "wallaroostotatelier",
+  "instagram_source": "IG author 'Wallaroos Tot Atelier', posts locate Montessori studio in Ahmedabad https://www.instagram.com/wallaroostotatelier/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "I CAN Early Learning Center - Vastrapur (Riverside)",
@@ -25486,7 +26278,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "i-can-early-learning-center-vastrapur-riverside"
+  "slug": "i-can-early-learning-center-vastrapur-riverside",
+  "instagram_url": "https://www.instagram.com/ican_elcvastrapur/",
+  "instagram_handle": "ican_elcvastrapur",
+  "instagram_source": "IG profile/author name 'I CAN Early Learning Center Vastrapur' matches branch name/location https://www.instagram.com/ican_elcvastrapur/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Shanti's Hopskotch Preschool - Thaltej",
@@ -25497,7 +26293,7 @@
   "zone": "West",
   "area_elite_score": 8,
   "website": "http://seil.edu.in/hopskotch.html",
-  "email": null,
+  "email": "info@seil.edu.in",
   "phone": "+91 98250 06679",
   "google_rating": null,
   "google_review_count": null,
@@ -25608,7 +26404,12 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "franchise",
-  "slug": "shanti-s-hopskotch-preschool-thaltej"
+  "slug": "shanti-s-hopskotch-preschool-thaltej",
+  "contact_source": "parent organisation (SEIL/Chiripal Group); branch contact not published; source: https://seil.one/seil-brands/",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Jaazzoo Joyland - Karnavati Club Road",
@@ -25749,7 +26550,11 @@
   "_zone": "South-West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "jaazzoo-joyland-karnavati-club-road"
+  "slug": "jaazzoo-joyland-karnavati-club-road",
+  "instagram_url": "https://www.instagram.com/jaazzoojoyland/",
+  "instagram_handle": "jaazzoojoyland",
+  "instagram_source": "IG author 'Jaazzoo' @jaazzoojoyland posting Joyland preschool events, 10K followers https://www.instagram.com/jaazzoojoyland/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Sneha's Imagination Station - Shilaj",
@@ -25889,7 +26694,11 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "sneha-s-imagination-station-shilaj"
+  "slug": "sneha-s-imagination-station-shilaj",
+  "instagram_url": "https://www.instagram.com/snehasimaginationstation/",
+  "instagram_handle": "snehasimaginationstation",
+  "instagram_source": "Official website snehasimaginationstation.com Instagram link resolves to @snehasimaginationstation; profile website matches official site https://www.instagram.com/snehasimaginationstation/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Little Wings Holistic Childhood Centre - Bopal",
@@ -26033,7 +26842,11 @@
   "_zone": "South-West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "little-wings-holistic-childhood-centre-bopal"
+  "slug": "little-wings-holistic-childhood-centre-bopal",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Mind Molders International - Shahibaug",
@@ -26168,7 +26981,11 @@
   "_zone": "Central-North",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "mind-molders-international-shahibaug"
+  "slug": "mind-molders-international-shahibaug",
+  "instagram_url": null,
+  "instagram_handle": null,
+  "instagram_source": null,
+  "instagram_scope": null
  },
  {
   "preschool_name": "Kiddos Club International Preschool & Daycare - Bodakdev (Iscon)",
@@ -26310,7 +27127,11 @@
   "_zone": "West",
   "_daycare": true,
   "_kind": "independent",
-  "slug": "kiddos-club-international-preschool-and-daycare-bodakdev-iscon"
+  "slug": "kiddos-club-international-preschool-and-daycare-bodakdev-iscon",
+  "instagram_url": "https://www.instagram.com/thekiddosclub/",
+  "instagram_handle": "thekiddosclub",
+  "instagram_source": "IG profile/author 'Kiddos Club | Preschool & Daycare' chain account for Kiddos Club campuses incl. Bodakdev flagship https://www.instagram.com/thekiddosclub/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Lampros Kids - Naranpura",
@@ -26449,7 +27270,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "lampros-kids-naranpura"
+  "slug": "lampros-kids-naranpura",
+  "instagram_url": "https://www.instagram.com/lamproskids/",
+  "instagram_handle": "lamproskids",
+  "instagram_source": "IG profile/author 'Lampros kids preschool' chain account; Lampros has multiple Ahmedabad centres incl. Naranpura, no verified Naranpura branch account https://www.instagram.com/lamproskids/",
+  "instagram_scope": "parent"
  },
  {
   "preschool_name": "Lifespring Preschool - Tragad",
@@ -26576,7 +27401,11 @@
   "_zone": "North",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "lifespring-preschool-tragad"
+  "slug": "lifespring-preschool-tragad",
+  "instagram_url": "https://www.instagram.com/lifespring.preschool/",
+  "instagram_handle": "lifespring.preschool",
+  "instagram_source": "IG author 'LifeSpring Kindergarten school', posts Lifespring Early Learning Centre Ahmedabad/Tragad admissions https://www.instagram.com/lifespring.preschool/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Monarch Preschool - Gota",
@@ -26707,7 +27536,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "monarch-preschool-gota"
+  "slug": "monarch-preschool-gota",
+  "instagram_url": "https://www.instagram.com/preschool_monarch/",
+  "instagram_handle": "preschool_monarch",
+  "instagram_source": "IG profile/author name 'Monarch PreSchool' matches branch name/location https://www.instagram.com/preschool_monarch/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Nurtureland Preschool - Gota",
@@ -26844,7 +27677,11 @@
   "_zone": "North-West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "nurtureland-preschool-gota"
+  "slug": "nurtureland-preschool-gota",
+  "instagram_url": "https://www.instagram.com/nurturelandpreschoolofficial/",
+  "instagram_handle": "nurturelandpreschoolofficial",
+  "instagram_source": "IG author 'Nurtureland Preschool', post locates it in New Gota, Ahmedabad https://www.instagram.com/nurturelandpreschoolofficial/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Prabhat Education Foundation - Inclusive Early Intervention (Ahmedabad centres)",
@@ -26977,7 +27814,11 @@
   "_zone": "Citywide / East",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "prabhat-education-foundation-inclusive-early-intervention-ahmedabad-centres"
+  "slug": "prabhat-education-foundation-inclusive-early-intervention-ahmedabad-centres",
+  "instagram_url": "https://www.instagram.com/prabhatedu/",
+  "instagram_handle": "prabhatedu",
+  "instagram_source": "IG profile/author name 'Prabhat Education Foundation' matches branch name/location https://www.instagram.com/prabhatedu/",
+  "instagram_scope": "branch"
  },
  {
   "preschool_name": "Toy Joy Tales - Satellite (Indoor Play + Learning Centre)",
@@ -27109,6 +27950,10 @@
   "_zone": "West",
   "_daycare": false,
   "_kind": "independent",
-  "slug": "toy-joy-tales-satellite-indoor-play-learning-centre"
+  "slug": "toy-joy-tales-satellite-indoor-play-learning-centre",
+  "instagram_url": "https://www.instagram.com/toyjoytales/",
+  "instagram_handle": "toyjoytales",
+  "instagram_source": "IG profile/author name 'Toy Joy Tales' matches branch name/location https://www.instagram.com/toyjoytales/",
+  "instagram_scope": "branch"
  }
 ]
