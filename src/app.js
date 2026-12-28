@@ -220,50 +220,73 @@ function instagramOf(rec){
     if(core.length>=5&&(nm.indexOf(core)>=0||core.indexOf(nm.slice(0,8))>=0)){h=m[1];sc='branch';break}}}}
  if(!h)return null;
  return {handle:h,url:'https://www.instagram.com/'+h+'/',scope:sc}}
-function instaChip(rec){var ig=instagramOf(rec);if(!ig)return '';
- return ' <a class="btnlink ghostlink instalink" href="'+esc(ig.url)+'" target="_blank" rel="noopener" aria-label="Instagram @'+esc(ig.handle)+(ig.scope==='parent'?' (parent account)':'')+'">'
-  +ico('insta')+'@'+esc(ig.handle)+(ig.scope==='parent'?' <span class="small">(parent)</span>':'')+'</a>'}
+function igScopeLabel(ig){return ig.scope==='parent'?'Parent account on Instagram'
+ :ig.scope==='branch'?'Branch account on Instagram':'On Instagram'}
+function instaCard(rec){var ig=instagramOf(rec);if(!ig)return '';
+ return '<div class="igcard"><span class="igmark" aria-hidden="true">'+ico('insta')+'</span>'
+ +'<span class="igcard-main"><a class="igcard-handle" href="'+esc(ig.url)+'" target="_blank" rel="noopener" aria-label="Instagram @'+esc(ig.handle)+(ig.scope==='parent'?' (parent account)':'')+'">@'+esc(ig.handle)+'</a>'
+ +'<span class="igcard-scope">'+igScopeLabel(ig)+'</span></span>'
+ +'<span class="igcard-actions"><a href="'+esc(ig.url)+'" target="_blank" rel="noopener">View profile \u2197</a>'
+ +'<button type="button" data-igtoggle aria-expanded="false" aria-controls="igpanel">Recent posts <span class="igchev" aria-hidden="true">\u25be</span></button></span></div>'}
 function igEmbedBlock(permalink,label){
  return '<blockquote class="instagram-media" data-instgrm-permalink="'+esc(permalink)+'" data-instgrm-version="14">'
   +'<a href="'+esc(permalink)+'" target="_blank" rel="noopener">'+esc(label||'View on Instagram')+'</a></blockquote>'}
-function instaSection(rec){
- var ig=instagramOf(rec);if(!ig)return '';
+/* Collapsed by default: the embed markup sits inert in a <template> and
+   Instagram's script is only fetched when the reader asks for posts. */
+function instaPanel(rec){var ig=instagramOf(rec);if(!ig)return '';
  var posts=[].concat(rec.instagram_posts||[],rec.instagram_photos||[]).slice(0,5)
   .map(function(x){return typeof x==='string'?{permalink:x}:x})
   .filter(function(x){return x&&(x.permalink||(x.url&&!/instagram|cdninstagram/i.test(x.url)))});
- var head='<section class="igsec" aria-label="Instagram"><h2>On Instagram</h2>'
-  +'<p class="igsub">'+ico('insta')+' <a href="'+esc(ig.url)+'" target="_blank" rel="noopener">@'+esc(ig.handle)+'</a>'
-  +(ig.scope==='parent'?' (parent account)':'')+' — latest posts</p>';
+ var body;
  if(posts.length){
   var slides=posts.map(function(x,i){
    var inner=(x.url&&!/instagram|cdninstagram/i.test(x.url))
     ?'<a href="'+esc(x.permalink||ig.url)+'" target="_blank" rel="noopener"><img src="'+esc(x.url)+'" alt="'+esc(x.caption||('Instagram photo from @'+ig.handle))+'" loading="lazy"></a>'
     :igEmbedBlock(x.permalink,'View post '+(i+1)+' on Instagram');
    return '<figure class="igslide">'+inner+(x.caption?'<figcaption>'+esc(x.caption)+'</figcaption>':'')+'</figure>'}).join('');
-  return head+'<div class="igcarousel-wrap"><div class="igcarousel" data-igcarousel>'+slides+'</div>'
-   +'<div class="ignav"><button type="button" data-igprev aria-label="Previous Instagram posts">‹</button>'
+  body='<div class="igcarousel" data-igcarousel>'+slides+'</div>'
+   +'<div class="ignav"><button type="button" data-igprev aria-label="Previous Instagram posts">\u2039</button>'
    +posts.map(function(x,i){return '<span class="igdot'+(i===0?' on':'')+'"></span>'}).join('')
-   +'<button type="button" data-ignext aria-label="Next Instagram posts">›</button></div></div></section>'}
- return head+'<div class="igembed">'+igEmbedBlock(ig.url,'View @'+ig.handle+' on Instagram')
-  +'<p class="igfallback"><span>See the latest photos and updates from @'+esc(ig.handle)+'.</span>'
-  +'<a class="btnlink ghostlink instalink" href="'+esc(ig.url)+'" target="_blank" rel="noopener">'+ico('insta')+'Open Instagram</a></p></div></section>'}
+   +'<button type="button" data-ignext aria-label="Next Instagram posts">\u203a</button></div>';
+ }else{
+  body=igEmbedBlock(ig.url,'View @'+ig.handle+' on Instagram');
+ }
+ return '<section class="igpanel" id="igpanel" hidden aria-label="Recent posts from @'+esc(ig.handle)+' on Instagram">'
+  +'<div class="igpanel-head"><span class="igmark" aria-hidden="true">'+ico('insta')+'</span><b>Latest from @'+esc(ig.handle)+'</b>'
+  +'<button type="button" class="igclose" data-igclose aria-label="Close Instagram posts">\u2715</button></div>'
+  +'<div class="igpanel-body" data-igbody><template data-igtemplate>'+body+'</template>'
+  +'<p class="igpanel-note">Not loading? <a href="'+esc(ig.url)+'" target="_blank" rel="noopener">Open @'+esc(ig.handle)+' on Instagram \u2197</a></p></div></section>'}
 function initInstagram(root){
- var car=root.querySelector('[data-igcarousel]');
- if(car){var dots=root.querySelectorAll('.igdot');
-  function step(dir){var slide=car.querySelector('.igslide');car.scrollBy({left:dir*((slide?slide.offsetWidth:320)+14),behavior:'smooth'})}
-  var pv=root.querySelector('[data-igprev]'),nx=root.querySelector('[data-ignext]');
-  if(pv)pv.addEventListener('click',function(){step(-1)});
-  if(nx)nx.addEventListener('click',function(){step(1)});
-  car.addEventListener('scroll',function(){var slide=car.querySelector('.igslide');if(!slide)return;
-   var idx=Math.round(car.scrollLeft/(slide.offsetWidth+14));
-   Array.prototype.forEach.call(dots,function(d,i){d.classList.toggle('on',i===idx)})});}
- if(!root.querySelector('blockquote.instagram-media'))return;
- function process(){if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process()}
- if(window.instgrm){process();return}
- if(document.querySelector('script[data-igembed]')){var t=setInterval(function(){if(window.instgrm){clearInterval(t);process()}},300);
-  setTimeout(function(){clearInterval(t)},8000);return}
- var sc=document.createElement('script');sc.src='https://www.instagram.com/embed.js';sc.async=true;
- sc.setAttribute('data-igembed','1');sc.onload=process;document.body.appendChild(sc)}
+ var toggle=root.querySelector('[data-igtoggle]'),panel=root.querySelector('#igpanel');
+ if(!toggle||!panel)return;
+ var loaded=false;
+ function loadEmbed(){
+  if(loaded)return;loaded=true;
+  var body=panel.querySelector('[data-igbody]'),tpl=panel.querySelector('[data-igtemplate]');
+  if(tpl&&body)body.insertBefore(tpl.content.cloneNode(true),body.firstChild);
+  var car=panel.querySelector('[data-igcarousel]');
+  if(car){var dots=panel.querySelectorAll('.igdot');
+   function step(dir){var slide=car.querySelector('.igslide');car.scrollBy({left:dir*((slide?slide.offsetWidth:320)+14),behavior:'smooth'})}
+   var pv=panel.querySelector('[data-igprev]'),nx=panel.querySelector('[data-ignext]');
+   if(pv)pv.addEventListener('click',function(){step(-1)});
+   if(nx)nx.addEventListener('click',function(){step(1)});
+   car.addEventListener('scroll',function(){var slide=car.querySelector('.igslide');if(!slide)return;
+    var idx=Math.round(car.scrollLeft/(slide.offsetWidth+14));
+    Array.prototype.forEach.call(dots,function(d,i){d.classList.toggle('on',i===idx)})});}
+  if(!panel.querySelector('blockquote.instagram-media'))return;
+  function process(){if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process()}
+  if(window.instgrm){process();return}
+  if(document.querySelector('script[data-igembed]')){var tm=setInterval(function(){if(window.instgrm){clearInterval(tm);process()}},300);
+   setTimeout(function(){clearInterval(tm)},8000);return}
+  var sc=document.createElement('script');sc.src='https://www.instagram.com/embed.js';sc.async=true;
+  sc.setAttribute('data-igembed','1');sc.onload=process;document.body.appendChild(sc)}
+ function setOpen(open){
+  panel.hidden=!open;
+  toggle.setAttribute('aria-expanded',open?'true':'false');
+  if(open)loadEmbed()}
+ toggle.addEventListener('click',function(){setOpen(panel.hidden)});
+ var close=panel.querySelector('[data-igclose]');
+ if(close)close.addEventListener('click',function(){setOpen(false);toggle.focus()})}
 function riskFlags(s){
  var flags=[],name=s.school_name,campus=s.campus_branch||'';
  var blob=((s.confidence_notes||'')+' '+(s.board_affiliation||'')+' '+(s.infrastructure_quality_evidence||'')).toLowerCase();
@@ -674,7 +697,7 @@ function schoolPageHTML(s){
  var sources=Array.from(new Set([].concat(s.all_source_urls||[],a.source_urls||[],p.profile_source_urls||[],ad.source_url?[ad.source_url]:[])));
  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>'}
  return '<div class="hero"><p class="crumb"><button type="button" class="ghost backbtn">← PinMySchool · All 200 schools</button></p>'
- +'<h1>'+esc(s.school_name)+'</h1>'
+ +'<div class="titlerow"><h1>'+esc(s.school_name)+'</h1>'+instaCard(s)+'</div>'+instaPanel(s)
  +'<p class="herometa">'+ico('pin')+esc(s.campus_branch)+' · '+esc(s.area)+' · '+esc(s.zone)+' zone</p>'
  +'<p>'+schoolPedChip(s)
  +s.boards.map(function(b){return '<span class="chip">'+BOARD[b]+'</span>'}).join('')+evidenceBadge(s)+'</p>'
@@ -686,10 +709,9 @@ function schoolPageHTML(s){
  +'<p class="herocta">'+(website?'<a class="btnlink" href="'+esc(website)+'" target="_blank" rel="noopener">Official website ↗</a>':'')
    +(ct.phone?' <a class="btnlink ghostlink" href="tel:'+esc(String(ct.phone).replace(/[^+\d]/g,''))+'">Call '+esc(ct.phone)+'</a>':'')
    +(searchUrl?' <a class="btnlink ghostlink" href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps ↗</a>':'')
-   +instaChip(s)+'</p>'
+   +'</p>'
  +'</div>'
  +flags.map(function(f){return '<div class="alert risk"><b>⚠ '+esc(f)+'</b></div>'}).join('')
- +instaSection(s)
  +'<nav class="subnav sans" aria-label="School page sections">'
  +[['Overview','sec-about'],['Admissions','sec-admissions'],['Fees','sec-fees'],['Pedagogy','sec-pedagogy'],['Facilities','sec-facilities'],['Management','sec-management'],['Strengths','sec-awards'],['Feedback','sec-feedback'],['Contact','sec-contact'],['Sources','sec-sources']].map(function(x){
    return '<button type="button" class="subnavbtn" data-sec="'+x[1]+'">'+x[0]+'</button>'}).join('')+'</nav>'
@@ -772,7 +794,7 @@ function prePageHTML(p){
  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>'}
  var feeVal=function(v){return v==null?'<span class="nv">Not publicly verified</span>':'₹'+Number(v).toLocaleString('en-IN')};
  return '<div class="hero"><p class="crumb"><button type="button" class="ghost backbtn">← PinMySchool · All '+PRE.length+' preschools</button></p>'
- +'<h1>'+esc(p.preschool_name)+'</h1>'
+ +'<div class="titlerow"><h1>'+esc(p.preschool_name)+'</h1>'+instaCard(p)+'</div>'+instaPanel(p)
  +'<p class="herometa">'+ico('pin')+esc(p._chain)+' · '+esc(p.branch_area)+' · '+esc(p._zone)+' zone</p>'
  +'<p>'+prePedChips(p)
  +(isUniquePre(p)?'<span class="chip unique">Unique learning environment</span>':'')
@@ -786,9 +808,8 @@ function prePageHTML(p){
  +'<p class="herocta">'+(p.website?'<a class="btnlink" href="'+esc(p.website)+'" target="_blank" rel="noopener">Official website ↗</a> ':'')
  +(p.phone?' <a class="btnlink ghostlink" href="tel:'+esc(String(p.phone).replace(/[^+\d]/g,''))+'">Call '+esc(p.phone)+'</a>':'')
  +(searchUrl?' <a class="btnlink ghostlink" href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps ↗</a>':'')
- +instaChip(p)+'</p>'
+ +'</p>'
  +'</div>'
- +instaSection(p)
  +'<nav class="subnav sans" aria-label="Preschool page sections">'
  +[['Overview','sec-pre-programmes'],['Pedagogy','sec-pre-pedagogy'],['Class & ratio','sec-pre-ratio'],['Fees','sec-pre-fees'],['Admissions','sec-pre-admissions'],['Timings & safety','sec-pre-facilities'],['Class 1 pathway','sec-pre-pathway'],['Management','sec-pre-management'],['Contact','sec-pre-contact'],['Sources','sec-pre-sources']].map(function(x){
    return '<button type="button" class="subnavbtn" data-sec="'+x[1]+'">'+x[0]+'</button>'}).join('')+'</nav>'
