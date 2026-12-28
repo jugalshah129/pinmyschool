@@ -41,7 +41,8 @@ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
 alert:'<path d="M12 3 2.5 20h19z"/><path d="M12 9.5V14M12 17.2h.01"/>',
 arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
 insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
-bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8.5" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/>'};
+bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8.5" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/>',
+bookmark:'<path d="M6 3h12v18l-6-4.5L6 21z"/>'};
 function ico(name,cls){return '<svg class="ico '+(cls||'sm')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[name]+'</svg>'}
 function fact(icon,label,value){return '<div class="fact">'+ico(icon)+'<span><span class="fk">'+label+'</span><b>'+value+'</b></span></div>'}
 function inr(n){return n==null?'<span class="nv">Not publicly verified</span>':'₹'+Number(n).toLocaleString('en-IN')}
@@ -73,6 +74,358 @@ var PRE=PRESCHOOLS.map(function(p){p.isPre=true;p.id=p._id;p.school_name=p.presc
  p.campus_branch=p._chain;p.lat=p.coordinates?p.coordinates.lat:null;p.lng=p.coordinates?p.coordinates.lng:null;
  p._zone=stdZone(p._zone||p.zone);p.zone=p._zone;
  p.pedagogy_audit={new_tier:p.pedagogy_tier};p.profile={tags:p.tags||[]};return p});
+/* ---- Saved shortlist (bookmarks) + recommendation engine ----
+   Bookmarks persist in this browser (localStorage) so a parent can come
+   back to their shortlist later. Similarity blends structured signals
+   (board, pedagogy, distance, fee band, rating, neighbourhood, tags)
+   with TF-IDF cosine over each profile's own text. */
+var SAVED_KEY='pms-saved-v1';
+var savedKeys=[];
+try{var _sv=JSON.parse(window.localStorage.getItem(SAVED_KEY)||'[]');
+ if(Array.isArray(_sv))savedKeys=_sv.filter(function(k){return typeof k==='string'})}catch(e){}
+var savedOnly=false,returnToSaved=false,clearArmed=false;
+function recKeyOf(r){return (r.isPre?'pre:':'sch:')+r.id}
+function recByKey(k){var id=k.slice(4),list=k.indexOf('pre:')===0?PRE:DATA;
+ for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null}
+function savedRecs(){return savedKeys.map(recByKey).filter(Boolean)}
+function isSaved(r){return savedKeys.indexOf(recKeyOf(r))>=0}
+function persistSaved(){try{window.localStorage.setItem(SAVED_KEY,JSON.stringify(savedKeys))}catch(e){}}
+function feeOfRec(r){if(r.isPre){var f=r.fees||{};
+  if(f.annual!=null)return f.annual;if(f.monthly!=null)return f.monthly*12;return null}
+ return r.fee_class_1_inr_annual}
+function feeLabelRec(r){var f=feeOfRec(r);
+ return f==null?'Fee not publicly verified':'₹'+Number(f).toLocaleString('en-IN')+' / year'}
+function boardPedLabel(r){return r.isPre?prePedagogy(r).chips.join(' · ')
+ :r.boards.map(function(b){return BOARD[b]}).join(' / ')}
+function bookmarkBtnHTML(r,cls){
+ var on=isSaved(r);
+ return '<button type="button" class="bm-btn'+(cls?' '+cls:'')+(on?' on':'')
+  +'" data-bookmark="'+recKeyOf(r)+'" aria-pressed="'+(on?'true':'false')
+  +'" aria-label="'+(on?'Remove ':'Save ')+esc(r.school_name)+(on?' from':' to')
+  +' your shortlist" title="'+(on?'Saved — tap to remove':'Save to your shortlist')+'">'
+  +ico('bookmark')+'<span class="bm-label">'+(on?'Saved':'Save')+'</span></button>'}
+var toastTimer=null;
+function showToast(msg){var t=$('pms-toast');
+ if(!t){t=document.createElement('div');t.id='pms-toast';t.className='pms-toast';
+  t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
+ t.textContent=msg;t.hidden=false;
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true},2600)}
+function toggleSaved(r){
+ var k=recKeyOf(r),i=savedKeys.indexOf(k);
+ if(i>=0){savedKeys.splice(i,1);showToast('Removed from your shortlist')}
+ else{savedKeys.push(k);showToast('Saved — find it under Saved ('+savedKeys.length+')')}
+ persistSaved();clearArmed=false;updateSavedUI();
+ if(savedOnly&&typeof applyFilters==='function')applyFilters(true);
+}
+/* ---- similarity ---- */
+var SIM_STOP={the:1,and:1,for:1,with:1,that:1,this:1,from:1,are:1,its:1,has:1,have:1,
+ school:1,schools:1,preschool:1,preschools:1,ahmedabad:1,children:1,child:1,students:1,
+ student:1,learning:1,education:1,class:1,classes:1,programme:1,programmes:1,program:1,
+ not:1,publicly:1,verified:1,check:1,confirm:1,before:1,admission:1,admissions:1,
+ fees:1,fee:1,area:1,branch:1,campus:1,near:1,per:1,year:1,annual:1,monthly:1};
+function simTokens(text){return String(text||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ')
+ .split(/\s+/).filter(function(w){return w.length>=3&&!SIM_STOP[w]&&!/^\d+$/.test(w)})}
+function simProfileText(r){
+ if(r.isPre){var cd=r.curriculum_details||{};
+  return [r.pedagogy,r.pedagogy_evidence,cd.curriculum_name,(cd.focus_areas||[]).join(' '),
+   (r.highlights||[]).join(' '),(r.pros||[]).join(' '),r.best_for,(r.tags||[]).join(' '),
+   (r.programmes||[]).join(' '),r._daycare?'daycare full day working parents':'',
+   isUniquePre(r)?'unique learning environment':''].join(' ')}
+ var p=r.profile||{},au=r.pedagogy_audit||{};
+ return [r.curriculum_pedagogy,au.pedagogy_label,au.evidence_summary,tagsOf(r).join(' '),
+  p.about_school,p.vision_mission,r.sports_facilities,r.play_area_availability,
+  r.classes_offered,schoolPedLabel(r)].join(' ')}
+var SIM_TFIDF=null,SIM_CACHE={};
+function buildSimTfidf(){
+ if(SIM_TFIDF)return SIM_TFIDF;
+ var docs={},df={},all=DATA.concat(PRE);
+ all.forEach(function(r){var tf={};
+  simTokens(simProfileText(r)).forEach(function(t){tf[t]=(tf[t]||0)+1});
+  Object.keys(tf).forEach(function(t){df[t]=(df[t]||0)+1});
+  docs[recKeyOf(r)]=tf});
+ var n=all.length,idf={};
+ Object.keys(df).forEach(function(t){idf[t]=Math.log(1+n/(1+df[t]))});
+ var vec={};
+ Object.keys(docs).forEach(function(k){var v={},norm=0;
+  Object.keys(docs[k]).forEach(function(t){
+   v[t]=(1+Math.log(docs[k][t]))*(idf[t]||1);norm+=v[t]*v[t]});
+  vec[k]={v:v,norm:Math.sqrt(norm)||1}});
+ SIM_TFIDF=vec;return vec}
+function tfidfCosine(a,b){var vec=buildSimTfidf(),x=vec[recKeyOf(a)],y=vec[recKeyOf(b)];
+ if(!x||!y)return 0;var dot=0,small=Object.keys(x.v).length<Object.keys(y.v).length?x:y,
+ other=small===x?y:x;
+ Object.keys(small.v).forEach(function(t){if(other.v[t])dot+=small.v[t]*other.v[t]});
+ return dot/(x.norm*y.norm)}
+function havKmRec(a,b){if(a.lat==null||b.lat==null)return null;
+ var dLa=(b.lat-a.lat)*Math.PI/180,dLo=(b.lng-a.lng)*Math.PI/180;
+ var h=Math.sin(dLa/2)*Math.sin(dLa/2)
+  +Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+ return 12742*Math.asin(Math.sqrt(h))}
+function jaccard(a,b){if(!a.length||!b.length)return 0;
+ var set={},inter=0;a.forEach(function(x){set[x]=1});
+ b.forEach(function(x){if(set[x])inter++});
+ return inter/(a.length+b.length-inter)}
+function similarity(a,b){
+ var score=0,why=[];
+ if(!a.isPre&&!b.isPre){
+  var sharedBoards=a.boards.filter(function(x){return b.boards.indexOf(x)>=0});
+  score+=22*jaccard(a.boards,b.boards);
+  if(sharedBoards.length)why.push('Same board · '
+   +sharedBoards.map(function(x){return BOARD[x]}).join(' / '));
+  var ua=a.pedagogy_audit.new_tier==='A',ub=b.pedagogy_audit.new_tier==='A';
+  if(ua&&ub){score+=16;why.push('Also unique pedagogy')}
+  else if(!ua&&!ub)score+=5;
+  var pa=simTokens((a.pedagogy_audit||{}).pedagogy_label),
+      pb=simTokens((b.pedagogy_audit||{}).pedagogy_label);
+  score+=8*jaccard(pa,pb);
+ }else if(a.isPre&&b.isPre){
+  var ca=prePedagogy(a).cats,cb=prePedagogy(b).cats;
+  var sharedPed=ca.filter(function(x){return cb.indexOf(x)>=0&&x!=='Others'});
+  score+=24*jaccard(ca,cb);
+  if(sharedPed.length)why.push('Similar pedagogy · '+sharedPed.slice(0,2).join(' · '));
+  if(isUniquePre(a)&&isUniquePre(b)){score+=10;why.push('Also a unique environment')}
+  if(a._daycare&&b._daycare){score+=6;why.push('Daycare listed')}
+  score+=6*jaccard(a._cats||[],b._cats||[]);
+ }
+ var d=havKmRec(a,b);
+ if(d!=null){score+=18*Math.exp(-d/6);
+  if(d<=3)why.push('Nearby · '+d.toFixed(1)+' km away');
+  else if(d<=7)why.push(d.toFixed(1)+' km away')}
+ if(a.area&&b.area&&a.area.toLowerCase()===b.area.toLowerCase()){
+  score+=8;if(!why.some(function(w){return /Nearby/.test(w)}))why.push('Same area · '+b.area)}
+ else if(a.zone===b.zone){score+=5;why.push('Same zone · '+b.zone)}
+ var fa=feeOfRec(a),fb=feeOfRec(b);
+ if(fa!=null&&fb!=null){var lr=Math.abs(Math.log((fb+1)/(fa+1)));
+  score+=14*Math.exp(-lr*1.4);
+  if(lr<0.35)why.push('Similar fee band')}
+ else score+=2;
+ if(a.google_rating!=null&&b.google_rating!=null){
+  var rd=Math.abs(a.google_rating-b.google_rating);
+  score+=8*Math.max(0,1-rd);
+  if(rd<=0.3)why.push('Similar Google rating')}
+ else score+=1.5;
+ if(areaCat(a)===areaCat(b)){score+=5;why.push(areaCat(b))}
+ var ta=tagsOf(a).map(normTag),tb=tagsOf(b).map(normTag);
+ score+=12*jaccard(ta,tb);
+ var sharedTags=tagsOf(b).filter(function(t){return ta.indexOf(normTag(t))>=0})
+  .filter(function(t){return !/^(cbse|icse|gseb|cambridge|ib)$/i.test(t)});
+ if(sharedTags.length>=2)why.push('Shared: '+sharedTags.slice(0,2).join(' · '));
+ score+=22*tfidfCosine(a,b);
+ return {rec:b,score:score,why:why.slice(0,4)}}
+function similarTo(r,n){
+ var k=recKeyOf(r);
+ if(!SIM_CACHE[k]){
+  var pool=r.isPre?PRE:DATA;
+  SIM_CACHE[k]=pool.filter(function(x){return x!==r})
+   .map(function(x){return similarity(r,x)})
+   .sort(function(x,y){return y.score-x.score}).slice(0,12)}
+ return SIM_CACHE[k].slice(0,n||6)}
+function becauseYouSaved(n){
+ var saved=savedRecs();if(!saved.length)return [];
+ var savedSet={};saved.forEach(function(r){savedSet[recKeyOf(r)]=1});
+ var out=[];
+ DATA.concat(PRE).forEach(function(r){
+  if(savedSet[recKeyOf(r)])return;
+  var sims=saved.filter(function(s){return !!s.isPre===!!r.isPre})
+   .map(function(s){var sim=similarity(s,r);sim.from=s;return sim});
+  if(!sims.length)return;
+  sims.sort(function(x,y){return y.score-x.score});
+  var avg=sims.reduce(function(t,x){return t+x.score},0)/sims.length;
+  var best=sims[0];
+  out.push({rec:r,score:best.score*0.7+avg*0.3,
+   why:['Like '+best.from.school_name].concat(best.why).slice(0,4)})});
+ return out.sort(function(x,y){return y.score-x.score}).slice(0,n||6)}
+/* ---- recommendation / saved rendering ---- */
+function simCardHTML(item){
+ var r=item.rec;
+ return '<article class="simcard"><h3><button type="button" class="cardtitle" data-sim-open="'
+  +recKeyOf(r)+'">'+esc(r.school_name)+'</button>'+bookmarkBtnHTML(r)+'</h3>'
+  +'<div class="sim-meta"><span class="chip typechip'+(r.isPre?' pre':'')+'">'
+  +(r.isPre?'Preschool':'School')+'</span> '+esc(r.area)+' · '+esc(r.zone)+' zone</div>'
+  +'<div class="sim-facts">'+esc(boardPedLabel(r))+' · '+esc(feeLabelRec(r))
+  +' · '+(r.google_rating!=null?'★ '+Number(r.google_rating).toFixed(1):'No Google rating found')+'</div>'
+  +(item.why.length?'<div class="sim-why">'
+   +item.why.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join('')+'</div>':'')
+  +'<button type="button" class="sim-go" data-sim-open="'+recKeyOf(r)+'">View '
+  +(r.isPre?'preschool':'school')+' '+ico('arrow')+'</button></article>'}
+function similarSectionHTML(r){
+ var items=similarTo(r,6);if(!items.length)return '';
+ return '<section class="simsec" id="sec-similar" aria-label="'
+  +(r.isPre?'Preschools':'Schools')+' like this"><h2>'
+  +(r.isPre?'Preschools':'Schools')+' like this</h2>'
+  +'<p class="sim-sub">Closest matches on '+(r.isPre?'pedagogy':'board and pedagogy')
+  +', area, fee band, rating and profile. Save the ones worth comparing.</p>'
+  +'<div class="simgrid">'+items.map(simCardHTML).join('')+'</div></section>'}
+function recsHTML(){
+ var saved=savedRecs();if(!saved.length)return '';
+ var items=becauseYouSaved(6);if(!items.length)return '';
+ var latest=saved[saved.length-1];
+ return '<div class="recs-card"><h2>Because you saved '+esc(latest.school_name)+'</h2>'
+  +'<p class="sim-sub">More like your shortlist of '+saved.length
+  +' — matched on board, pedagogy, area, fees and profile.</p>'
+  +'<div class="simgrid">'+items.map(simCardHTML).join('')+'</div></div>'}
+function shortlistText(){
+ var saved=savedRecs();
+ var lines=['My PinMySchool shortlist ('+saved.length+')',''];
+ saved.forEach(function(r,i){
+  lines.push((i+1)+'. '+r.school_name+' ('+(r.isPre?'Preschool':'School')+')');
+  lines.push('   '+r.area+', '+r.zone+' zone · '+boardPedLabel(r));
+  lines.push('   '+feeLabelRec(r)+' · '
+   +(r.google_rating!=null?'Google ★ '+Number(r.google_rating).toFixed(1)
+     +' ('+(r.google_review_count||0)+' reviews)':'No Google rating found'))});
+ return lines.join('\n')}
+function renderSavedPage(){
+ var box=$('savedpage');if(!box)return;
+ var saved=savedRecs(),n=saved.length;
+ var head='<div class="savedpage"><p class="crumb"><button type="button" class="ghost backbtn" data-saved-nav="home">← PinMySchool</button></p>'
+  +'<h1>Saved ('+n+')</h1>'
+  +'<p class="lede">Your shortlist of schools and preschools to compare and decide between. '
+  +'Saved on this device, in this browser.</p>';
+ if(!n){
+  box.innerHTML=head+'<div class="saved-empty"><h2>Nothing saved yet</h2>'
+   +'<p>Tap <b>Save</b> on any school or preschool card — or on its page — and it will '
+   +'wait for you here, so you never lose track of the ones you liked.</p>'
+   +'<div class="saved-actions"><button type="button" class="qbtn" data-saved-nav="schools">Browse schools</button>'
+   +'<button type="button" class="qbtn ghost2" data-saved-nav="preschools">Browse preschools</button></div></div></div>';
+  return}
+ var items=saved.map(function(r){
+  return '<article class="saved-item"><h3><span class="chip typechip'+(r.isPre?' pre':'')+'">'
+   +(r.isPre?'Preschool':'School')+'</span>'
+   +'<button type="button" class="cardtitle" data-sim-open="'+recKeyOf(r)+'">'
+   +esc(r.school_name)+'</button>'+bookmarkBtnHTML(r)+'</h3>'
+   +'<div class="sim-meta">'+esc(r.isPre?r._chain:r.campus_branch)+' · '+esc(r.area)
+   +' · '+esc(r.zone)+' zone · '+esc(areaCat(r))+'</div>'
+   +'<div class="sim-facts">'+esc(boardPedLabel(r))+' · '+esc(feeLabelRec(r))
+   +' · '+(r.google_rating!=null?'★ '+Number(r.google_rating).toFixed(1)
+     +' ('+(r.google_review_count||0)+' reviews)':'No Google rating found')+'</div>'
+   +'<div class="cardactions"><button type="button" class="openbtn" data-sim-open="'
+   +recKeyOf(r)+'">View '+(r.isPre?'preschool':'school')+' '+ico('arrow')+'</button>'
+   +'<button type="button" class="removebtn" data-saved-remove="'+recKeyOf(r)
+   +'">Remove from shortlist</button></div></article>'}).join('');
+ var rows=saved.map(function(r){
+  return '<tr><td class="cmp-main" data-label="Name">'
+   +'<button type="button" class="cmp-name" data-sim-open="'+recKeyOf(r)+'">'
+   +esc(r.school_name)+'</button><br><span class="chip typechip'+(r.isPre?' pre':'')+'">'
+   +(r.isPre?'Preschool':'School')+'</span></td>'
+   +'<td data-label="'+(r.isPre?'Pedagogy':'Board')+'">'+esc(boardPedLabel(r))+'</td>'
+   +'<td data-label="Area">'+esc(r.area)+'<br><span class="small">'+esc(r.zone)+' zone</span></td>'
+   +'<td data-label="Fee">'+esc(feeLabelRec(r))+'</td>'
+   +'<td data-label="Rating">'+(r.google_rating!=null?'★ '+Number(r.google_rating).toFixed(1)
+     :'<span class="nv">No rating found</span>')+'</td>'
+   +'<td data-label=""><button type="button" class="removebtn" data-saved-remove="'
+   +recKeyOf(r)+'" aria-label="Remove '+esc(r.school_name)+' from shortlist">Remove</button></td></tr>'}).join('');
+ box.innerHTML=head
+  +'<div class="saved-actions">'
+  +'<button type="button" class="qbtn" id="saved-share">Share / copy shortlist</button>'
+  +(clearArmed
+    ?'<button type="button" class="ghost danger" id="saved-clear-confirm">Confirm — clear all '+n+'</button>'
+     +'<button type="button" class="ghost" id="saved-clear-cancel">Keep my shortlist</button>'
+    :'<button type="button" class="ghost danger" id="saved-clear">Clear all</button>')
+  +'</div>'
+  +'<div class="saved-list">'+items+'</div>'
+  +'<h2>Compare your shortlist</h2>'
+  +'<table class="cmp-table"><thead><tr><th>Name</th><th>Board / pedagogy</th><th>Area</th>'
+  +'<th>Fee</th><th>Rating</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'
+  +'<div id="saved-recs" style="margin-top:26px">'+recsHTML()+'</div>'
+  +'</div>'}
+function updateSavedUI(){
+ var n=savedKeys.length;
+ ['tab-saved-badge','bn-saved-badge','mseg-saved-badge'].forEach(function(id){
+  var el=$(id);if(el)el.textContent=n});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-saved-chip]'),function(el){
+  el.setAttribute('aria-pressed',savedOnly?'true':'false');
+  var lab=el.querySelector('.saved-chip-label');
+  if(lab)lab.textContent='Saved only ('+n+')'});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-bookmark]'),function(el){
+  var r=recByKey(el.dataset.bookmark);if(!r)return;
+  var on=isSaved(r);
+  el.classList.toggle('on',on);
+  el.setAttribute('aria-pressed',on?'true':'false');
+  el.setAttribute('aria-label',(on?'Remove ':'Save ')+r.school_name
+   +(on?' from':' to')+' your shortlist');
+  var lab=el.querySelector('.bm-label');if(lab)lab.textContent=on?'Saved':'Save'});
+ var hr=$('home-recs');if(hr){hr.innerHTML=recsHTML();hr.hidden=!n}
+ var mr=$('mhome-recs');if(mr){mr.innerHTML=recsHTML();mr.hidden=!n}
+ if($('savedpage')&&!$('savedpage').hidden)renderSavedPage();
+}
+function goSaved(push){
+ returnToSaved=false;
+ if(typeof currentSchool!=='undefined')currentSchool=null;
+ $('schoolpage').hidden=true;$('home').hidden=true;$('boardpage').hidden=true;
+ renderSavedPage();$('savedpage').hidden=false;
+ document.body.classList.add('savedview');
+ document.title='Saved ('+savedKeys.length+') — your shortlist | PinMySchool';
+ ['tab-schools','tab-preschools','tab-board','tab-quiz'].forEach(function(id){
+  var el=$(id);if(el)el.setAttribute('aria-selected','false')});
+ var ts=$('tab-saved');if(ts)ts.setAttribute('aria-selected','true');
+ ['bn-search','bn-map','bn-board','bn-quiz'].forEach(function(id){
+  var el=$(id);if(el)el.setAttribute('aria-selected','false')});
+ var bn=$('bn-saved');if(bn)bn.setAttribute('aria-selected','true');
+ ['mseg-schools','mseg-preschools','mseg-board'].forEach(function(id){
+  var el=$(id);if(el)el.setAttribute('aria-selected','false')});
+ var ms=$('mseg-saved');if(ms)ms.setAttribute('aria-selected','true');
+ if(push!==false&&location.hash!=='#saved')history.pushState(null,'','#saved');
+ window.scrollTo(0,0);
+}
+function hideSavedView(){
+ var sp=$('savedpage');if(sp)sp.hidden=true;
+ document.body.classList.remove('savedview');
+ ['tab-saved','bn-saved','mseg-saved'].forEach(function(id){
+  var el=$(id);if(el)el.setAttribute('aria-selected','false')});
+}
+function navFromSaved(which){
+ hideSavedView();
+ var mobile=window.matchMedia('(max-width:900px)').matches;
+ if(which==='home'){var logo=$('logo-home');if(logo)logo.click();return}
+ if(mobile){var seg=$(which==='preschools'?'mseg-preschools':'mseg-schools');
+  if(seg){seg.click();return}}
+ var tab=$(which==='preschools'?'tab-preschools':'tab-schools');
+ if(tab)tab.click();
+}
+/* delegation: bookmarks, similar/saved open, remove, saved nav + actions */
+document.addEventListener('click',function(e){
+ if(!e.target.closest)return;
+ var bm=e.target.closest('[data-bookmark]');
+ if(bm){e.preventDefault();e.stopPropagation();
+  var r=recByKey(bm.dataset.bookmark);if(r)toggleSaved(r);return}
+ var rm=e.target.closest('[data-saved-remove]');
+ if(rm){var r2=recByKey(rm.dataset.savedRemove);
+  if(r2&&isSaved(r2))toggleSaved(r2);return}
+ var chip=e.target.closest('[data-saved-chip]');
+ if(chip){savedOnly=!savedOnly;updateSavedUI();
+  if(typeof applyFilters==='function')applyFilters();
+  if(savedOnly&&!savedKeys.length)
+   showToast('Nothing saved yet — tap Save on a card first');
+  return}
+ var nav=e.target.closest('[data-saved-nav]');
+ if(nav){navFromSaved(nav.dataset.savedNav);return}
+ if(e.target.closest('#saved-clear')){clearArmed=true;renderSavedPage();return}
+ if(e.target.closest('#saved-clear-cancel')){clearArmed=false;renderSavedPage();return}
+ if(e.target.closest('#saved-clear-confirm')){
+  savedKeys=[];persistSaved();clearArmed=false;savedOnly=false;updateSavedUI();renderSavedPage();
+  showToast('Shortlist cleared');return}
+ if(e.target.closest('#saved-share')){
+  var text=shortlistText();
+  var copied=function(){showToast('Shortlist copied — paste it anywhere to share')};
+  var fallback=function(){var ta=document.createElement('textarea');ta.value=text;
+   ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+   ta.select();try{document.execCommand('copy');copied()}catch(err){}
+   document.body.removeChild(ta)};
+  if(navigator.share){navigator.share({title:'My PinMySchool shortlist',text:text})
+   .catch(function(){})}
+  else if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(text).then(copied,fallback);
+  else fallback();
+  return}
+ var open=e.target.closest('[data-sim-open]');
+ if(open){var rec=recByKey(open.dataset.simOpen);
+  if(rec){if($('savedpage')&&!$('savedpage').hidden)returnToSaved=true;
+   hideSavedView();openSchool(rec)}}
+});
+['tab-saved','bn-saved','mseg-saved'].forEach(function(id){
+ var el=$(id);if(el)el.addEventListener('click',function(){goSaved()})});
+updateSavedUI();
+
 function searchText(s){
  if(s._search)return s._search;
  var p=s.profile||{},m=p.management||{};
@@ -86,6 +439,7 @@ function applyFilters(keepShown){
  var q=$('q').value.trim().toLowerCase(),tag=normTag($('tagq').value),p=$('ped').value,b=$('board').value,z=$('zone').value,
  ac=$('areacat').value,fee=+$('fee').value,rat=+$('rating').value;
  filtered=DATA.filter(function(s){
+  if(savedOnly&&!isSaved(s))return false;
   var t=s.pedagogy_audit.new_tier;
   if(p==='unique'&&t!=='A')return false;
   if(p==='mainstream'&&t==='A')return false;
@@ -154,6 +508,7 @@ function applyPreFilters(keepShown){
  var q=$('preq').value.trim().toLowerCase(),tag=normTag($('pretag').value),ch=$('prechain').value,
  prog=$('preprog').value,ped=$('preped').value,uniq=$('preunique').value,z=$('prezone').value,day=$('preday').value;
  filtered=PRE.filter(function(p){
+  if(savedOnly&&!isSaved(p))return false;
   if(ch!=='all'&&p._chain!==ch)return false;
   if(prog!=='all'&&p._cats.indexOf(prog)<0)return false;
   if(ped!=='all'&&prePedagogy(p).cats.indexOf(ped)<0)return false;
@@ -310,7 +665,7 @@ function riskFlags(s){
 }
 function preCardHTML(p,i){
  return '<article class="card" data-i="'+i+'"><h3><span class="mapdot'+(p.lat==null?' nopin-dot':'')+'" aria-hidden="true"></span>'
- +'<button type="button" class="cardtitle" data-open="'+i+'">'+esc(p.preschool_name)+'</button></h3>'
+ +'<button type="button" class="cardtitle" data-open="'+i+'">'+esc(p.preschool_name)+'</button>'+bookmarkBtnHTML(p)+'</h3>'
  +'<div class="meta">'+ico('pin')+esc(p._chain)+' · '+esc(p.branch_area)+esc(distLabel(p))+'</div>'
  +'<div class="facts">'
  +fact('clock','Programmes',esc(p.programmes.slice(0,4).join(' · '))+(p.programmes.length>4?' · +'+(p.programmes.length-4)+' more':''))
@@ -329,7 +684,7 @@ function cardHTML(s,i){
  if(s.isPre)return preCardHTML(s,i);
  var flags=riskFlags(s);
  return '<article class="card" data-i="'+i+'"><h3><span class="mapdot'+(s.lat==null?' nopin-dot':'')+'" aria-hidden="true"></span>'
- +'<button type="button" class="cardtitle" data-open="'+i+'">'+esc(s.school_name)+'</button></h3>'
+ +'<button type="button" class="cardtitle" data-open="'+i+'">'+esc(s.school_name)+'</button>'+bookmarkBtnHTML(s)+'</h3>'
  +'<div class="meta">'+ico('pin')+esc(s.campus_branch)+' · '+esc(s.area)+esc(distLabel(s))+'</div>'
  +(flags.length?'<p class="riskline">'+ico('alert')+'<span>'+esc(flags[0].split(':')[0])+' — see home page</span></p>':'')
  +'<div class="facts">'
@@ -350,7 +705,7 @@ function renderCards(){
   +'<button type="button" class="qbtn quizcard-btn">Take the 2-minute board quiz →</button></article>';
  $('cards').innerHTML=filtered.length?slice.map(function(s,i){
    return cardHTML(s,filtered.indexOf(s))+((i===8&&slice.length>9)?quizCard:'')}).join('')
-  :(mode==='preschools'?'<p>No preschools match these filters. Loosen the chain, programme or tag, or reset.</p>':'<p>No schools match these filters. Loosen the fee cap, rating floor or tag, or reset.</p>');
+  :(savedOnly?'<p>No saved '+(mode==='preschools'?'preschools':'schools')+' match. Tap Save on a card to add one, or turn off “Saved only”.</p>':mode==='preschools'?'<p>No preschools match these filters. Loosen the chain, programme or tag, or reset.</p>':'<p>No schools match these filters. Loosen the fee cap, rating floor or tag, or reset.</p>');
  Array.prototype.forEach.call($('cards').querySelectorAll('.quizcard-btn'),function(el){
   el.addEventListener('click',function(){goToQuiz()})});
  if(window.__pmsSync)window.__pmsSync();
@@ -717,19 +1072,19 @@ function schoolPageHTML(s){
  +'<div><div class="n">'+(ad.nursery_available===true?'Yes':ad.nursery_available===false?'No':'—')+'</div><div class="l">Nursery '+(ad.nursery_available==null?'not publicly verified':'available')+'</div></div>'
  +'<div><div class="n" style="font-size:20px;line-height:1.25">'+esc(areaCat(s))+'</div><div class="l">Neighbourhood · '+esc(s.zone)+' zone</div></div></div>'
  +'<div class="tagrow">'+tagChips(s)+'</div>'
- +'<p class="herocta">'+(website?'<a class="btnlink" href="'+esc(website)+'" target="_blank" rel="noopener">Official website ↗</a>':'')
+ +'<p class="herocta">'+bookmarkBtnHTML(s,'lg')+(website?'<a class="btnlink" href="'+esc(website)+'" target="_blank" rel="noopener">Official website ↗</a>':'')
    +(ct.phone?' <a class="btnlink ghostlink" href="tel:'+esc(String(ct.phone).replace(/[^+\d]/g,''))+'">Call '+esc(ct.phone)+'</a>':'')
    +(searchUrl?' <a class="btnlink ghostlink" href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps ↗</a>':'')
    +'</p>'
  +'</div>'
  +flags.map(function(f){return '<div class="alert risk"><b>⚠ '+esc(f)+'</b></div>'}).join('')
  +'<nav class="subnav sans" aria-label="School page sections">'
- +[['Overview','sec-about'],['Admissions','sec-admissions'],['Fees','sec-fees'],['Pedagogy','sec-pedagogy'],['Facilities','sec-facilities'],['Management','sec-management'],['Strengths','sec-awards'],['Feedback','sec-feedback'],['Contact','sec-contact'],['Sources','sec-sources']].map(function(x){
+ +[['Overview','sec-about'],['Admissions','sec-admissions'],['Fees','sec-fees'],['Pedagogy','sec-pedagogy'],['Facilities','sec-facilities'],['Management','sec-management'],['Strengths','sec-awards'],['Feedback','sec-feedback'],['Contact','sec-contact'],['Similar','sec-similar'],['Sources','sec-sources']].map(function(x){
    return '<button type="button" class="subnavbtn" data-sec="'+x[1]+'">'+x[0]+'</button>'}).join('')+'</nav>'
  +'<section class="summarysec"><h2>Overview</h2>'+bullets(d.highlights)+'<p><b>Best for:</b> '+esc(d.best)+'</p>'
  +'<div class="proscons"><div class="pc-good"><h4>Strengths</h4>'+bullets(d.pros)+'</div>'
  +'<div class="pc-watch"><h4>Watch-outs</h4>'+bullets(d.cons)+'</div></div>'
- +'<h3>Verify before admission</h3>'+bullets(d.verify,'checklist')+'</section>'
+ +'<h3>Verify before admission</h3>'+bullets(d.verify,'checklist')+'</section>'+similarSectionHTML(s)
  +'<details id="sec-about"><summary>About the school</summary><p>'+txt(p.about_school)+'</p>'
  +'<h3>Vision / mission</h3><p>'+txt(p.vision_mission)+'</p>'
  +'<div class="hl"><h3>Highlights</h3>'+bullets(d.highlights)+'</div>'
@@ -816,19 +1171,19 @@ function prePageHTML(p){
  +'<div><div class="n">'+(p.class_strength?esc(String(p.class_strength).split('(')[0].trim()):'—')+'</div><div class="l">Class strength '+(p.class_strength?'as published':'not publicly verified')+'</div></div>'
  +'<div><div class="n" style="font-size:20px;line-height:1.25">'+esc(areaCat(p))+'</div><div class="l">Neighbourhood · '+esc(p._zone)+' zone</div></div></div>'
  +'<div class="tagrow">'+tagChips(p)+'</div>'
- +'<p class="herocta">'+(p.website?'<a class="btnlink" href="'+esc(p.website)+'" target="_blank" rel="noopener">Official website ↗</a> ':'')
+ +'<p class="herocta">'+bookmarkBtnHTML(p,'lg')+(p.website?'<a class="btnlink" href="'+esc(p.website)+'" target="_blank" rel="noopener">Official website ↗</a> ':'')
  +(p.phone?' <a class="btnlink ghostlink" href="tel:'+esc(String(p.phone).replace(/[^+\d]/g,''))+'">Call '+esc(p.phone)+'</a>':'')
  +(searchUrl?' <a class="btnlink ghostlink" href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps ↗</a>':'')
  +'</p>'
  +'</div>'
  +'<nav class="subnav sans" aria-label="Preschool page sections">'
- +[['Overview','sec-pre-programmes'],['Pedagogy','sec-pre-pedagogy'],['Class & ratio','sec-pre-ratio'],['Fees','sec-pre-fees'],['Admissions','sec-pre-admissions'],['Timings & safety','sec-pre-facilities'],['Class 1 pathway','sec-pre-pathway'],['Management','sec-pre-management'],['Contact','sec-pre-contact'],['Sources','sec-pre-sources']].map(function(x){
+ +[['Overview','sec-pre-programmes'],['Pedagogy','sec-pre-pedagogy'],['Class & ratio','sec-pre-ratio'],['Fees','sec-pre-fees'],['Admissions','sec-pre-admissions'],['Timings & safety','sec-pre-facilities'],['Class 1 pathway','sec-pre-pathway'],['Management','sec-pre-management'],['Contact','sec-pre-contact'],['Similar','sec-similar'],['Sources','sec-pre-sources']].map(function(x){
    return '<button type="button" class="subnavbtn" data-sec="'+x[1]+'">'+x[0]+'</button>'}).join('')+'</nav>'
  +'<section class="summarysec"><h2>Overview</h2>'+bullets(p.highlights)
  +'<p><b>Best for:</b> '+esc(p.best_for)+'</p>'
  +'<div class="proscons"><div class="pc-good"><h4>Strengths</h4>'+bullets(p.pros)+'</div>'
  +'<div class="pc-watch"><h4>Watch-outs</h4>'+bullets(p.cons_or_watchouts)+'</div></div>'
- +'<h3>Verify before admission</h3>'+bullets(p.verify_before_admission,'checklist')+'</section>'
+ +'<h3>Verify before admission</h3>'+bullets(p.verify_before_admission,'checklist')+'</section>'+similarSectionHTML(p)
  +'<details id="sec-pre-programmes" open><summary>Programmes &amp; age criteria</summary><table>'
  +row('Age groups served',txt(p.age_groups_served))
  +row('Admission age criteria',txt(p.admission_age_criteria))+'</table>'
@@ -1017,7 +1372,7 @@ $('prereset').addEventListener('click',function(){
 })();
 function uqCard(s){
  var a=s.pedagogy_audit;
- return '<article class="card"><h3><button type="button" class="cardtitle">'+esc(s.school_name)+'</button></h3><div class="meta">'+esc(s.area)+'</div>'
+ return '<article class="card"><h3><button type="button" class="cardtitle">'+esc(s.school_name)+'</button>'+bookmarkBtnHTML(s)+'</h3><div class="meta">'+esc(s.area)+'</div>'
  +'<p style="margin:8px 0 4px"><b>'+esc(cleanTierText(a.pedagogy_label))+'</b></p><p class="small" style="margin:0">'+esc(cleanTierText(a.evidence_summary))+'</p>'
  +riskFlags(s).map(function(f){return '<p class="alert" style="margin:8px 0 0"><b>⚠ '+esc(f)+'</b></p>'}).join('')
  +'</article>';
@@ -1087,6 +1442,10 @@ routeFromHash=function(){
 };
 if(location.hash==='#board')setTab('board');
 /* ---- Board quiz (exact weights from research) ---- */
+/* QUIZ loaded from data/quiz.json */
+/* BNAMES loaded from data/quiz.json */
+/* BRANCH_Q loaded from data/quiz.json */
+/* SWITCH_QS loaded from data/quiz.json */
 var qStep=0,qAns=new Array(QUIZ.questions.length).fill(null),qBranch=null,qSwitchAns=new Array(SWITCH_QS.length).fill(null);
 function switchOpen(){return qBranch!=null&&qBranch!==2}
 function quizFlow(){var f=[{kind:'branch'}];
@@ -1245,6 +1604,7 @@ function switchPlanHtml(r,ranked){
  +'<div class="sblock"><h4>Risks and checks</h4><ul class="tight">'+li(plan.risks)+'</ul></div>'
  +'</div></section>';
 }
+/* QCONSTRAINT loaded from data/quiz.json */
 function qPts(q,oi,k){return (q.options[oi].scores||{})[k]||0}
 function qMax(q,k){return Math.max.apply(null,q.options.map(function(o){return (o.scores||{})[k]||0}))}
 function breakdownHtml(k,score){
@@ -1680,8 +2040,26 @@ quizRender();
  }
  syncMobile();
 })();
-
-
+/* Saved view integration with the existing navigation wrappers. */
+(function(){
+ var _setTab=setTab;
+ setTab=function(which){hideSavedView();_setTab(which)};
+ var _open=openSchool;
+ openSchool=function(s,push){hideSavedView();_open(s,push)};
+ var _close=closeSchool;
+ closeSchool=function(skip){var back=returnToSaved;returnToSaved=false;
+  _close(skip);if(back)goSaved()};
+ var _route=routeFromHash;
+ routeFromHash=function(){
+  if(location.hash==='#saved'){goSaved(false);return}
+  var wasSaved=$('savedpage')&&!$('savedpage').hidden;
+  hideSavedView();
+  if(wasSaved&&!/^#(school|preschool)\//.test(location.hash)
+   &&location.hash!=='#board'&&location.hash!=='#preschools'
+   &&!currentSchool){setTab(mode);return}
+  _route()};
+ if(location.hash==='#saved')goSaved(false);
+})();
 /* Ask / Help chat: one panel, two modes.
    Ask = plain-English search parsed in the browser over DATA + PRE (no external service).
    Help / Report = email-first correction / request-a-school / suggestion flow.
@@ -2502,12 +2880,13 @@ function resultCard(r,c,res){
  if(res&&res.dist&&res.dist[recKey(r)]!=null)
   distLine='<span class="pr-facts">📍 '+res.dist[recKey(r)].toFixed(1)
    +' km away (straight-line)</span>';
- return '<button type="button" class="pms-result" data-result="'+key+'">'
+ return '<div class="pms-result-wrap"><button type="button" class="pms-result" data-result="'+key+'">'
   +'<span class="pr-name">'+esc(r.school_name)+'</span>'
   +'<span class="pr-meta">'+esc(r.isPre?(r._chain+' · '+r.area):((r.campus_branch||'').length>42?r.area:r.campus_branch+' · '+r.area))+'</span>'
   +why+distLine
   +'<span class="pr-facts">'+facts.join(' · ')+'</span>'
-  +'<span class="pr-go">View '+(r.isPre?'preschool':'school')+' →</span></button>';
+  +'<span class="pr-go">View '+(r.isPre?'preschool':'school')+' →</span></button>'
+  +bookmarkBtnHTML(r)+'</div>';
 }
 function followUps(c,total){
  var out=[];

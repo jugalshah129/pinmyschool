@@ -624,3 +624,87 @@ background:var(--acc);color:var(--accink);border-radius:999px;padding:14px 22px;
  .pms-msg{max-width:96%}
 }
 @media print{#pms-fab,#pms-chat{display:none!important}}
+/* ---------- Saved shortlist + recommendations ---------- */
+.bm-btn{display:inline-flex;align-items:center;gap:6px;flex:none;border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;min-height:38px;line-height:1}
+.bm-btn .ico{width:17px;height:17px}
+.bm-btn:hover{color:var(--acc);border-color:var(--acc);background:var(--accsoft2)}
+.bm-btn.on{color:var(--acc);border-color:transparent;background:var(--accsoft2)}
+.bm-btn.on .ico{fill:currentColor}
+.bm-btn.lg{padding:12px 22px;font-size:15px;min-height:48px}
+.bm-btn.lg .ico{width:19px;height:19px}
+.card h3 .cardtitle{flex:1;min-width:0}
+.card h3 .bm-btn{margin-top:1px}
+.saved-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--acc);color:var(--accink);font-size:12.5px;font-weight:700;vertical-align:2px;margin-left:6px}
+.topnav button[aria-selected="true"] .saved-badge{background:var(--acc);color:var(--accink)}
+.savedchip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+body.savedview #mfab{display:none!important}
+@media (max-width:900px){
+ .bottomnav{grid-template-columns:repeat(5,1fr)}
+ .bottomnav .saved-badge{position:absolute;margin:-4px 0 0 34px;min-width:19px;height:19px;font-size:11px}
+ .bottomnav button{position:relative}
+ .mseg{grid-template-columns:1fr 1.05fr 1.2fr .85fr}
+ .mseg button{font-size:14px;padding:11px 2px}
+}
+.simsec{margin:26px 0 8px}
+.simsec>h2{margin:0 0 4px;font-size:23px}
+.simsec .sim-sub{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.simgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.simgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.simgrid{grid-template-columns:minmax(0,1fr)}}
+.simcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.simcard:hover{box-shadow:var(--shadow);border-color:transparent}
+.simcard h3{margin:0;font-size:16.5px;display:flex;gap:8px;align-items:flex-start}
+.simcard .cardtitle{font-size:16.5px}
+.sim-meta{color:var(--mut);font-size:13.5px;line-height:1.45}
+.sim-facts{font-size:13.5px;line-height:1.5}
+.sim-why{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.sim-why .chip{background:var(--accsoft2);color:var(--acc)}
+.sim-go{margin-top:auto;padding-top:8px;color:var(--acc);font-weight:500;font-size:14.5px;text-align:left;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.typechip{background:var(--tierBsoft);color:var(--tierB)}
+.typechip.pre{background:var(--tierAsoft);color:var(--tierA)}
+#home-recs{margin-top:16px}
+#mhome-recs{margin-top:22px;text-align:left}
+.recs-card{background:var(--accsoft2);border-radius:28px;padding:24px}
+.recs-card>h2{margin:0 0 4px;font-size:21px}
+.recs-card .sim-sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.recs-card .simgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.recs-card{padding:18px}.recs-card .simgrid{grid-template-columns:minmax(0,1fr)}}
+.savedpage{padding-top:40px}
+.savedpage h1{font-size:clamp(28px,4vw,40px)}
+.saved-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px;align-items:center}
+.saved-actions .ghost.danger{color:var(--risk)}
+.saved-actions .ghost.danger:hover{background:var(--riskbg)}
+.saved-empty{background:var(--surface);border-radius:28px;padding:30px 26px;margin:22px 0;text-align:left}
+.saved-empty h2{margin:0 0 8px;font-size:22px}
+.saved-empty p{color:var(--mut);max-width:38em}
+.saved-empty .saved-actions{margin-bottom:0}
+.saved-list{display:grid;gap:12px;margin:18px 0}
+.saved-item{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px 20px}
+.saved-item h3{margin:0;font-size:18px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.saved-item .sim-meta{margin-top:4px}
+.saved-item .sim-facts{margin-top:8px}
+.saved-item .cardactions{margin-left:0}
+.removebtn{color:var(--risk);font-weight:500;padding:10px 4px;min-height:44px}
+.removebtn:hover{text-decoration:underline}
+.cmp-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.cmp-table th,.cmp-table td{padding:12px 14px;border-bottom:1px solid var(--line);width:auto;min-width:0;vertical-align:top}
+.cmp-table thead th{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;background:var(--surface)}
+.cmp-table tbody tr:last-child td{border-bottom:none}
+.cmp-name{font-weight:500;text-align:left;padding:2px 0;color:var(--ink)}
+.cmp-name:hover{color:var(--acc)}
+@media (max-width:700px){
+ .cmp-table,.cmp-table tbody,.cmp-table tr,.cmp-table td{display:block;width:100%}
+ .cmp-table thead{display:none}
+ .cmp-table tr{padding:10px 4px;border-bottom:1px solid var(--line)}
+ .cmp-table tbody tr:last-child{border-bottom:none}
+ .cmp-table td{border-bottom:none;padding:5px 14px;display:flex;gap:12px;justify-content:space-between}
+ .cmp-table td::before{content:attr(data-label);color:var(--mut);font-size:12.5px;font-weight:500;flex:none;padding-top:2px}
+ .cmp-table td.cmp-main{display:block}
+ .cmp-table td.cmp-main::before{display:none}
+}
+.pms-result-wrap{position:relative}
+.pms-result-wrap .pms-result{padding-right:104px}
+.pms-result-wrap .bm-btn{position:absolute;top:10px;right:10px;padding:6px 10px;min-height:34px;font-size:12.5px}
+.pms-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:95;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 20px;font-size:14.5px;font-weight:500;box-shadow:var(--shadow2);max-width:calc(100vw - 32px);text-align:center}
+@media (min-width:901px){.pms-toast{bottom:28px}}
+@media print{#savedpage .saved-actions,.bm-btn{display:none!important}}
