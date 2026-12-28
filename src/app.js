@@ -997,6 +997,29 @@ function fbZoom(factor,cx,cy){
  });
 })();
 function srcLink(url,label){return url?' <a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||'source')+'</a>':''}
+/* "Open in maps" / Directions links, built inline so they never depend on
+   the MapHelpers script having loaded (previously the button silently
+   vanished when it had not). The query is name + area + city only: the
+   stored addresses carry research notes that Google Maps cannot match,
+   so name+full-address searches landed on no result. */
+function cleanMapsPart(v){return String(v||'').replace(/\([^)]*\)/g,' ')
+ .replace(/;.*$/,'').replace(/\s+/g,' ').replace(/[\s,\/-]+$/,'').trim()}
+function mapsQueryFor(rec){
+ var name=cleanMapsPart(rec.school_name||rec.preschool_name);
+ var area=cleanMapsPart(rec.area||rec.branch_area).split(' - ')[0].trim();
+ var addr=rec.full_address||rec.address||'';
+ var city=/gandhinagar/i.test(area+' '+addr)?'Gandhinagar':'Ahmedabad';
+ var parts=[name];
+ if(area&&name.toLowerCase().indexOf(area.toLowerCase())<0)parts.push(area);
+ if(parts.join(', ').toLowerCase().indexOf(city.toLowerCase())<0)parts.push(city);
+ return parts.filter(Boolean).join(', ');
+}
+function mapsSearchUrlFor(rec){
+ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapsQueryFor(rec));
+}
+function mapsDirectionsUrlFor(rec){
+ return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(mapsQueryFor(rec));
+}
 function trunc(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s}
 function bullets(arr,cls){arr=(arr||[]).filter(Boolean);return arr.length?'<ul class="'+(cls||'tight')+'">'+arr.map(function(x){return '<li>'+esc(cleanTierText(x))+'</li>'}).join('')+'</ul>':'<p class="nv">Not publicly verified</p>'}
 function feeChart(s){
@@ -1055,9 +1078,8 @@ function derived(s){
 function yesNo(v){return v===true?'Yes':v===false?'No':'<span class="nv">Not publicly verified</span>'}
 function schoolPageHTML(s){
  var a=s.pedagogy_audit,t=a.new_tier,d=derived(s),p=s.profile||{},m=p.management||{},ad=p.admissions||{},ct=p.contact||{};
- var place={label:s.school_name,address:ct.address||s.full_address,locality:/gandhinagar/i.test(s.area+' '+s.full_address)?'Gandhinagar':'Ahmedabad',lat:s.lat,lng:s.lng};
- var searchUrl=window.MapHelpers?MapHelpers.mapsSearchUrl(place):null;
- var dirUrl=window.MapHelpers?MapHelpers.mapsDirectionsUrl(place):null;
+ var searchUrl=mapsSearchUrlFor(s);
+ var dirUrl=mapsDirectionsUrlFor(s);
  var website=ct.website||s.official_website;
  var flags=riskFlags(s);
  var sources=Array.from(new Set([].concat(s.all_source_urls||[],a.source_urls||[],p.profile_source_urls||[],ad.source_url?[ad.source_url]:[])));
@@ -1074,7 +1096,7 @@ function schoolPageHTML(s){
  +'<div class="tagrow">'+tagChips(s)+'</div>'
  +'<p class="herocta">'+bookmarkBtnHTML(s,'lg')+(website?'<a class="btnlink" href="'+esc(website)+'" target="_blank" rel="noopener">Official website ↗</a>':'')
    +(ct.phone?' <a class="btnlink ghostlink" href="tel:'+esc(String(ct.phone).replace(/[^+\d]/g,''))+'">Call '+esc(ct.phone)+'</a>':'')
-   +(searchUrl?' <a class="btnlink ghostlink" href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps ↗</a>':'')
+   +' <a class="btnlink ghostlink" href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps ↗</a>'
    +'</p>'
  +'</div>'
  +flags.map(function(f){return '<div class="alert risk"><b>⚠ '+esc(f)+'</b></div>'}).join('')
@@ -1137,7 +1159,7 @@ function schoolPageHTML(s){
  +row('Phone',ct.phone?'<a href="tel:'+esc(String(ct.phone).replace(/[^+\d]/g,''))+'">'+esc(ct.phone)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Alternate phone',txt(ct.alternate_phone))
  +row('Address',esc(ct.address||s.full_address))
- +row('Map',searchUrl?'<a href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps</a> · <a href="'+esc(dirUrl)+'" target="_blank" rel="noopener">Directions</a>':'<span class="nv">Not publicly verified</span>')
+ +row('Map','<a href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps</a> · <a href="'+esc(dirUrl)+'" target="_blank" rel="noopener">Directions</a>')
  +'</table><p class="small">'+esc(s.pin_note||'')+'</p></details>'
  +'<details id="sec-sources"><summary>Sources</summary>'
  +'<h3>All sources</h3><ul class="src">'+sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>'
@@ -1152,8 +1174,8 @@ function listOrText(v){
 function prePageHTML(p){
  var cd=p.curriculum_details||{},f=p.fees||{},fac=p.facilities||{},
      mg=p.management||{},ad=p.admissions||{};
- var place={label:p.preschool_name,address:p.address,locality:/gandhinagar/i.test(p.branch_area+' '+p.address)?'Gandhinagar':'Ahmedabad',lat:p.lat,lng:p.lng};
- var searchUrl=window.MapHelpers?MapHelpers.mapsSearchUrl(place):null;
+ var searchUrl=mapsSearchUrlFor(p);
+ var dirUrl=mapsDirectionsUrlFor(p);
  var ratioShort=p.teacher_student_ratio?String(p.teacher_student_ratio).split('(')[0].trim():null;
  var ratioKind=p.teacher_student_ratio&&/chain claim/i.test(p.teacher_student_ratio)
    ?'Chain claim — not branch-verified':(p.teacher_student_ratio?'As published — verify at branch':'Not publicly verified');
@@ -1173,7 +1195,7 @@ function prePageHTML(p){
  +'<div class="tagrow">'+tagChips(p)+'</div>'
  +'<p class="herocta">'+bookmarkBtnHTML(p,'lg')+(p.website?'<a class="btnlink" href="'+esc(p.website)+'" target="_blank" rel="noopener">Official website ↗</a> ':'')
  +(p.phone?' <a class="btnlink ghostlink" href="tel:'+esc(String(p.phone).replace(/[^+\d]/g,''))+'">Call '+esc(p.phone)+'</a>':'')
- +(searchUrl?' <a class="btnlink ghostlink" href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps ↗</a>':'')
+ +' <a class="btnlink ghostlink" href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps ↗</a>'
  +'</p>'
  +'</div>'
  +'<nav class="subnav sans" aria-label="Preschool page sections">'
@@ -1237,6 +1259,7 @@ function prePageHTML(p){
  +row('Phone',p.phone?'<a href="tel:'+esc(String(p.phone).replace(/[^+\d]/g,''))+'">'+esc(p.phone)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Email',p.email?'<a href="mailto:'+esc(p.email)+'">'+esc(p.email)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Website',p.website?'<a href="'+esc(p.website)+'" target="_blank" rel="noopener">'+esc(p.website)+'</a>':'<span class="nv">Not publicly verified</span>')
+ +row('Map','<a href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps</a> · <a href="'+esc(dirUrl)+'" target="_blank" rel="noopener">Directions</a>')
  +'</table></details>'
  +'<details id="sec-pre-sources"><summary>Sources</summary>'
  +'<h3>Sources</h3>'+((p.sources&&p.sources.length)?'<ul class="tight">'+p.sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>':'<p class="nv">Not publicly verified</p>')
