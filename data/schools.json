@@ -702,10 +702,10 @@
   "full_address": "Nr Cliantha Research Limited, Opp Applewoods Township, S.P. Ring Road, Ahmedabad, Gujarat 380058",
   "area_elite_score_1_to_10": 8,
   "area_score_rationale": "Rubric: Vastrapur would be 9, but verified campus is an outskirts premium corridor on S.P. Ring Road near Applewoods/Shela-Bopal side, so 8; subjective neighbourhood score, not school quality.",
-  "google_rating": 4.9,
-  "google_review_count": 343,
-  "google_rating_source_url": "https://candidschools.com/ib-schools-in-ahmedabad/",
-  "google_rating_checked_date": "2026-12-27",
+  "google_rating": 4.8,
+  "google_review_count": 449,
+  "google_rating_source_url": "https://www.google.com/maps/search/?api=1&query=Geneva+Liberal+School+Ahmedabad",
+  "google_rating_checked_date": "2026-12-28",
   "board_affiliation": "CBSE (affiliation 430609, senior secondary, 2025-2030 per CBSE SARAS); IB PYP/MYP/DP proposed/candidate on official site with conflicting aggregator claims of authorisation; Cambridge IGCSE option Grades 9-10",
   "classes_offered": "Nursery/Early Years to Grade 12 (first-year admissions reportedly to Grade 8; verify current Grade 1-12 cohort fill)",
   "curriculum_pedagogy": "Dual pathway: IB continuum inquiry (Montessori-integrated Early Years, PYP 1-5, MYP 6-10, DP 11-12) and CBSE competency/experiential NEP-aligned; multilingual French/Hindi/Gujarati, STEM, arts, entrepreneurship",
@@ -765,8 +765,8 @@
    "intl"
   ],
   "zone": "Outskirts",
-  "lat": null,
-  "lng": null,
+  "lat": 22.9904538,
+  "lng": 72.4743418,
   "pin_note": "No pin: this campus could not be resolved in the places graph, so no coordinates are shown rather than an invented location. Use “Open in maps” for directions.",
   "profile": {
    "about_school": "Geneva Liberal School on S.P. Ring Road near Applewoods is a new inquiry-led international school on a 6 lakh sq ft campus, offering Early Years (Nursery-UKG), IB PYP/MYP/DP pathway as a proposed/candidate IB continuum school, plus parallel CBSE and Cambridge IGCSE (Grades 9-10) pathways. Early Years integrates Montessori principles with IB PYP. It highlights extensive sports, arts, STEM/robotics and college advisory.",
@@ -6867,8 +6867,8 @@
   "area_score_rationale": "Adalaj SG corridor, Chharodi-comparable band (7); Gandhinagar district serving Ahmedabad catchment.",
   "google_rating": null,
   "google_review_count": null,
-  "google_rating_source_url": null,
-  "google_rating_checked_date": "2026-12-27",
+  "google_rating_source_url": "https://www.google.com/maps/search/?api=1&query=Unitedworld+International+School+%28UIS%29+Ahmedabad",
+  "google_rating_checked_date": "2026-12-28",
   "board_affiliation": "CBSE proposed/applied for (opened 2026); Karnavati University",
   "classes_offered": "Playgroup to Grade 6/7 at launch, expanding to Grade 12",
   "curriculum_pedagogy": "CBSE with Indian Knowledge Systems integrated, project-over-worksheet emphasis, play-based Foundation Nursery-Class 2, storytelling/pottery/folk arts Classes 3-5, life-management skills",
@@ -6917,8 +6917,8 @@
    "other"
   ],
   "zone": "Outskirts",
-  "lat": null,
-  "lng": null,
+  "lat": 23.1609089,
+  "lng": 72.5912702,
   "pin_note": "No pin: this new school could not be resolved in the places graph, so no coordinates are shown rather than an invented location. Use “Open in maps” for directions.",
   "profile": {
    "about_school": "New CBSE-proposed K-12 school in Adalaj, parent institution Karnavati University, which commenced operations in 2026 on a 4-acre campus per its official FAQ. It blends Indian Knowledge Systems with experiential learning under a five-pillars pedagogy, with a Foundation stage from Nursery to Class 2. Official pages conflict on affiliation wording: homepage/brochure say CBSE proposed/applied for, while some brochure text says CBSE-affiliated — verify affiliation status in writing.",
@@ -11026,10 +11026,10 @@
   "full_address": "Near Kesar Vatika, Opp. Vatrika Residency, Nana Chiloda, Ahmedabad - 382330",
   "area_elite_score_1_to_10": 6,
   "area_score_rationale": "Rubric: Shahibaug=6; Nana Chiloda is a developing north-east periphery near Hansol/Naroda, not prime west Ahmedabad.",
-  "google_rating": null,
-  "google_review_count": null,
-  "google_rating_source_url": null,
-  "google_rating_checked_date": "2026-12-27",
+  "google_rating": 4.8,
+  "google_review_count": 133,
+  "google_rating_source_url": "https://www.google.com/maps/search/?api=1&query=GyanHills+International+School+Ahmedabad",
+  "google_rating_checked_date": "2026-12-28",
   "board_affiliation": "CBSE claimed by official site/aggregator; no CBSE affiliation number retrieved - verify (school commenced inaugural session June 2026)",
   "classes_offered": "Pre-primary to Class 12 claimed; founding batch 2026-27, one source says first year Pre-Primary+Primary (1-5) expanding upward - Class 1 entry available, pathway to 10 not yet operating",
   "curriculum_pedagogy": "Claimed NEP-aligned CBSE, conceptual/application learning, STEM/robotics/AI coding, 50+ clubs; no timetable/student-work evidence retrieved for a school in its first year.",
@@ -11115,8 +11115,8 @@
    "evidence_strength": "Weak",
    "source_urls": []
   },
-  "lat": null,
-  "lng": null,
+  "lat": 23.1027358,
+  "lng": 72.664552,
   "pin_note": "No pin: this campus could not be resolved in the places graph, so no coordinates are shown rather than an invented location. Use “Open in maps” for directions.",
   "profile": {
    "about_school": "GyanHills International School at Nana Chiloda is a newly opened school (inaugural session June 2026) marketing CBSE education from Nursery upward, beginning with pre-primary and Grades 1-5 in 2026-27 and expanding to higher grades in later years. It promotes NEP-aligned curriculum, STEM/robotics labs, digital classrooms, sports and GPS transport; CBSE affiliation number was not retrieved, so affiliation claims need verification.",
@@ -13149,8 +13149,8 @@
   "area_score_rationale": "Shilaj premium corridor is rubric 9, discounted to 8 because the campus is at rural Rancharda/Nandoli beyond premium Shilaj; affluence proxy only.",
   "google_rating": null,
   "google_review_count": null,
-  "google_rating_source_url": null,
-  "google_rating_checked_date": "2026-12-27",
+  "google_rating_source_url": "https://www.google.com/maps/search/?api=1&query=Khyati+World+School+Ahmedabad",
+  "google_rating_checked_date": "2026-12-28",
   "board_affiliation": "CBSE affiliation no. 430344, senior-secondary level, 01/04/2023-31/03/2028 (SARAS; district recorded as Gandhinagar)",
   "classes_offered": "Class 1 to Class 12 in UDISE-derived records (Primary with Upper Primary, Secondary and Higher Secondary); kindergarten claims in aggregators; Class 1 entry available; day-cum-boarding claimed",
   "curriculum_pedagogy": "Mainstream CBSE English-medium with Tata Edge digital classrooms and a broad sports/boarding enrichment offer; no distinctive named primary pedagogy evidenced.",
@@ -13241,8 +13241,8 @@
    "evidence_strength": "Moderate for mainstream classification; weak for current practice detail",
    "source_urls": []
   },
-  "lat": null,
-  "lng": null,
+  "lat": 23.0673957,
+  "lng": 72.4524611,
   "pin_note": "No pin: this campus could not be resolved in the places graph, so no coordinates are shown rather than an invented location. Use “Open in maps” for directions.",
   "profile": {
    "about_school": "Khyati World School (KWS), Shilaj-Rancharda Road near Nandoli, is a CBSE Nursery to Grade 12 school presenting itself as an integrated school combining CBSE academics with career preparation and focused JEE/NEET-aligned coaching, experienced faculty, personalised learning and a green campus. Science, Commerce and Humanities streams are listed in senior secondary.",
@@ -19559,8 +19559,8 @@
   "area_score_rationale": "Rubric: Danilimda 3-5; low-income south Ahmedabad locality = 4.",
   "google_rating": null,
   "google_review_count": null,
-  "google_rating_source_url": null,
-  "google_rating_checked_date": null,
+  "google_rating_source_url": "https://www.google.com/maps/search/?api=1&query=Brighton+School+Ahmedabad",
+  "google_rating_checked_date": "2026-12-28",
   "board_affiliation": "Gujarat State Board pathway presumed for Classes 9-10 in group listings, but English unit retrieved is Classes 1-8 with board shown NA by aggregator; verify recognition/board in writing",
   "classes_offered": "Classes 1-8 English Medium per UDISE-derived aggregator (1,053 students); Class 1 entry available; ends at Class 8 in retrieved unit - flag. Separate Gujarati Medium unit listed in same pincode.",
   "curriculum_pedagogy": "Mainstream English-medium primary/upper-primary curriculum; no distinctive pedagogy evidenced.",
@@ -19678,8 +19678,8 @@
   "boards": [
    "gseb"
   ],
-  "lat": null,
-  "lng": null,
+  "lat": 22.9794322,
+  "lng": 72.5729637,
   "pin_note": "No pin: coordinates could not be verified against the school name and address, so none are invented. Use “Open in maps” with the address above.",
   "pedagogy_audit": {
    "new_tier": "C",
@@ -20752,8 +20752,8 @@
   "area_score_rationale": "Institutional Air Force station campus, Gandhinagar edge = 6.",
   "google_rating": null,
   "google_review_count": null,
-  "google_rating_source_url": null,
-  "google_rating_checked_date": null,
+  "google_rating_source_url": "https://www.google.com/maps/search/?api=1&query=Air+Force+School+Gandhinagar+Ahmedabad",
+  "google_rating_checked_date": "2026-12-28",
   "board_affiliation": "CBSE Senior Secondary, affiliation 420101, 01/04/2026-31/03/2031 (SARAS); IAF Educational and Cultural Society. CONFLICT: aggregator lists Nursery-Class 8 only and official FAQ focuses LKG-VIII - verify highest class currently running.",
   "classes_offered": "Nursery/LKG to Class 12 per SARAS status; Class 1 exists. Civilian/Non-Air-Force admission open in LKG only per official FAQ, UKG-VIII only if vacancies in April; priority to Air Force wards.",
   "curriculum_pedagogy": "Mainstream CBSE with Air Headquarters-prescribed syllabus/textbooks LKG-VIII per official FAQ.",
@@ -20885,8 +20885,8 @@
   "boards": [
    "cbse"
   ],
-  "lat": null,
-  "lng": null,
+  "lat": 23.2408824,
+  "lng": 72.7003907,
   "pin_note": "No pin: coordinates could not be verified against the school name and address, so none are invented. Use “Open in maps” with the address above.",
   "pedagogy_audit": {
    "new_tier": "C",
@@ -25316,8 +25316,8 @@
   "area_score_rationale": "Village-edge east Ahmedabad (Huka/Daskroi) beyond Nikol/Vastral rubric band 5-6; green semi-rural setting, lower affluence proxy.",
   "google_rating": null,
   "google_review_count": null,
-  "google_rating_source_url": null,
-  "google_rating_checked_date": null,
+  "google_rating_source_url": "https://www.google.com/maps/search/?api=1&query=Shreemad+School+of+Education+Ahmedabad",
+  "google_rating_checked_date": "2026-12-28",
   "board_affiliation": "CBSE, affiliation no. 430654 (official site; SARAS page not retrieved - verify)",
   "classes_offered": "Pre-Primary (Nursery, Jr KG, Sr KG, Balvatika) to Std 12, Science and Commerce (official)",
   "curriculum_pedagogy": "Mainstream concept-based CBSE aligned to NEP 2020/NCF 2023 per official guide, with sanskar/values, yoga and cricket-academy enrichment; not a distinctive school-level pedagogy.",
@@ -25454,8 +25454,8 @@
   "boards": [
    "cbse"
   ],
-  "lat": null,
-  "lng": null,
+  "lat": 23.0727372,
+  "lng": 72.7422434,
   "pin_note": "No pin: coordinates could not be verified against the school name and address, so none are invented. Use “Open in maps” with the address above.",
   "pedagogy_audit": {
    "new_tier": "C",
@@ -25783,8 +25783,8 @@
   "area_score_rationale": "Rubric: SG Highway corridor 8-9 prime, discounted for Vadsar fringe location to 7.",
   "google_rating": null,
   "google_review_count": null,
-  "google_rating_source_url": null,
-  "google_rating_checked_date": null,
+  "google_rating_source_url": "https://www.google.com/maps/search/?api=1&query=Mother+Teresa+World+School+Ahmedabad",
+  "google_rating_checked_date": "2026-12-28",
   "board_affiliation": "CONFLICT: aggregators claim ICSE and/or Gujarat State Board (GSHSEB); UDISE-derived record does not state board. Verify affiliation letter before admission.",
   "classes_offered": "Pre-KG/Nursery to Class 12 claimed by aggregators; Class 1 entry available",
   "curriculum_pedagogy": "Mainstream English-medium curriculum with day-cum-boarding claims; board conflict prevents firmer classification.",
@@ -25907,8 +25907,8 @@
   "boards": [
    "other"
   ],
-  "lat": null,
-  "lng": null,
+  "lat": 23.1567022,
+  "lng": 72.4552171,
   "pin_note": "No pin: coordinates could not be verified against the school name and address, so none are invented. Use “Open in maps” with the address above.",
   "pedagogy_audit": {
    "new_tier": "C",
