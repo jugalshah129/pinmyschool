@@ -41,7 +41,7 @@ function prePedagogy(p){
  var txt2=(p.pedagogy||'')+' '+(((p.curriculum_details||{}).curriculum_name)||'');
  var labels=PED_RULES.filter(function(r){return r[1].test(txt2)}).map(function(r){return r[0]});
  var fr=null;FRANCHISE_PED.forEach(function(r){if(!fr&&r[0].test(txt2))fr=r[1]});
- var cats=labels.slice();if(fr)cats.push('Franchise curriculum');
+ var cats=labels.slice();if(fr)cats.push(fr);
  if(!cats.length)cats=['Others'];
  var chips=labels.slice(0,3);if(!chips.length&&fr)chips=[fr];if(!chips.length)chips=['Others'];
  p._ped={labels:labels,cats:cats,chips:chips,franchise:fr};return p._ped}
@@ -117,7 +117,7 @@ function fillPreCounts(){
  $('pre-stat-pins').textContent=st.pins;
  $('pre-stat-pins-l').textContent='on the map';
  $('pre-stat-unique').textContent=st.uniqueUnion;
- var pedCats=PED_RULES.map(function(r){return r[0]}).concat(['Franchise curriculum','Others']);
+ var pedCats=PED_RULES.map(function(r){return r[0]}).concat(FRANCHISE_PED.map(function(r){return r[1]}),['Others']);
  $('preped').innerHTML='<option value="all">All pedagogies ('+st.total+')</option>'
   +pedCats.map(function(c){var n=PRE.filter(function(p){return prePedagogy(p).cats.indexOf(c)>=0}).length;
    return n?'<option value="'+esc(c)+'">'+esc(c)+' ('+n+')</option>':''}).join('');
