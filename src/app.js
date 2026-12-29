@@ -1084,7 +1084,7 @@ function schoolPageHTML(s){
  var flags=riskFlags(s);
  var sources=Array.from(new Set([].concat(s.all_source_urls||[],a.source_urls||[],p.profile_source_urls||[],ad.source_url?[ad.source_url]:[])));
  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>'}
- return '<div class="hero"><p class="crumb"><button type="button" class="ghost backbtn">← PinMySchool · All 200 schools</button></p>'
+ return '<div class="hero"><p class="crumb"><button type="button" class="ghost backbtn">← PinMySchool · All 300 schools</button></p>'
  +'<div class="titlerow"><h1>'+esc(s.school_name)+'</h1>'+instaCard(s)+'</div>'+instaPanel(s)
  +'<p class="herometa">'+ico('pin')+esc(s.campus_branch)+' · '+esc(s.area)+' · '+esc(s.zone)+' zone</p>'
  +'<p>'+schoolPedChip(s)
@@ -1163,7 +1163,7 @@ function schoolPageHTML(s){
  +'</table><p class="small">'+esc(s.pin_note||'')+'</p></details>'
  +'<details id="sec-sources"><summary>Sources</summary>'
  +'<h3>All sources</h3><ul class="src">'+sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>'
- +'<p><button type="button" class="ghost backbtn">← Back to all 200 schools</button></p></details>';
+ +'<p><button type="button" class="ghost backbtn">← Back to all 300 schools</button></p></details>';
 }
 
 function listOrText(v){
@@ -1736,7 +1736,7 @@ function quizResult(){
  html+=switchPlanHtml(r,ranked);
  var filterMap={gseb:'gseb',cbse:'cbse',cisce:'icse',cambridge:'intl',ib:'intl'};
  html+='<div class="qnav qnavresult"><button type="button" class="qbtn ghost2" id="qback2">← Change answers</button>'
- +(filterMap[top]?'<button type="button" class="qbtn" id="qsee">See '+BNAMES[top]+' schools in the 200 →</button>'
+ +(filterMap[top]?'<button type="button" class="qbtn" id="qsee">See '+BNAMES[top]+' schools in the 300 →</button>'
    :'<button type="button" class="qbtn" id="qsee">Read homeschooling guidance ↑</button>')
  +'<button type="button" class="qbtn ghost2" id="qrestart">Restart quiz</button></div>'
  +'<p class="small" style="margin-top:18px">'+esc(QUIZ.disclaimer)+'</p>';
@@ -3030,7 +3030,7 @@ function rankNote(c,res){
 function answerHTML(raw){
  var q=canonical(norm(raw));
  if(/^(hi|hello|hey|namaste)\b/.test(q)&&q.length<24)
-  return botMsg('<p>Hello! Tell me what you are looking for — board, area, budget, or the feel of the school (“holistic, low-pressure”, “strict and disciplined”) — and I will search the 200 schools and 198 preschools for you.</p>'+suggBtns(EXAMPLES));
+  return botMsg('<p>Hello! Tell me what you are looking for — board, area, budget, or the feel of the school (“holistic, low-pressure”, “strict and disciplined”) — and I will search the 300 schools and 298 preschools for you.</p>'+suggBtns(EXAMPLES));
  if(/report|correction|correct (the|this)|add (a |my )?(school|preschool)|wrong (info|information|fee|number)/.test(q))
   return botMsg('<p>That belongs in <b>Help / Report</b> — tap the tab above and I will take your email, then the correction or the school you want added.</p>'
    +'<div class="pms-sugg"><button type="button" data-goto="help">Open Help / Report</button></div>');
@@ -3342,7 +3342,7 @@ function renderHelpFoot(errs){
   var f=help.fields,inner='';
   if(help.type==='correction'){
    inner=fieldHTML('pms-f-school','School or preschool name',
-     '<input id="pms-f-school" list="pms-schools-list" autocomplete="off" placeholder="Start typing to search 200 schools + 198 preschools" value="'+esc(f.school||'')+'">'
+     '<input id="pms-f-school" list="pms-schools-list" autocomplete="off" placeholder="Start typing to search 300 schools + 298 preschools" value="'+esc(f.school||'')+'">'
      +'<datalist id="pms-schools-list"></datalist>',errs.school)
     +fieldHTML('pms-f-field','What needs correcting?',
      '<select id="pms-f-field">'+['Fees','Board / affiliation','Phone / email / contact',
@@ -3471,7 +3471,7 @@ function startAsk(){
  askStarted=true;
  body.innerHTML=botMsg('<p>Ask me in plain English and I will search for you — no filters to set. '
   +'Mention a <b>board</b>, an <b>area</b>, a <b>budget</b>, or the <b>feel</b> you want — “holistic and low-pressure”, “strict and disciplined”, “creative”. '
-  +'This is smart search over the 200 school and 198 preschool profiles: it matches your words against what each profile actually says, and applies hard filters for board, area and fees. '
+  +'This is smart search over the 300 school and 198 preschool profiles: it matches your words against what each profile actually says, and applies hard filters for board, area and fees. '
   +'Then refine me — “only in Bopal”, “cheaper ones”, “show preschools instead”.</p>'
   +suggBtns(EXAMPLES));
  askHTML=body.innerHTML;
@@ -3486,7 +3486,7 @@ function setMode(next){
  $('pms-tab-help').setAttribute('aria-selected',mode==='help'?'true':'false');
  $('pms-title').textContent=mode==='ask'?'Ask PinMySchool':'Help / Report';
  $('pms-sub').textContent=mode==='ask'
-  ?'Smart search in plain English — 200 schools and 198 preschools, no filters to touch.'
+  ?'Smart search in plain English — 300 schools and 298 preschools, no filters to touch.'
   :'Correct school info, request a school, or ask for help.';
  if(mode==='ask'){
   if(!askStarted)startAsk();else body.innerHTML=askHTML;

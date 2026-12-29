@@ -5,8 +5,8 @@ Find the right school near you.
 PinMySchool helps parents in Ahmedabad choose schools and preschools with
 structured, verified-or-flagged data:
 
-- 200 schools with home pages, fees, pedagogy, admissions, management, contacts
-- 198 preschools, franchise branches listed separately, plus unique-pedagogy additions
+- 300 schools with home pages, fees, pedagogy, admissions, management, contacts
+- 298 preschools, franchise branches listed separately, plus unique-pedagogy additions
 - Board guide + quiz: GSEB, CBSE, CISCE (ICSE/ISC), Cambridge, IB, NIOS, board-switching, homeschooling
 - Interactive filter-synced maps, searchable tags, strict pedagogy classification
 - Unpublished data marked "Not publicly verified" rather than estimated
@@ -30,7 +30,7 @@ dist/                       Generated output (gitignored, built by Actions)
 
 ## Edit data
 
-Edit the JSON files in `data/`. Keep counts exact (200 schools / 198
+Edit the JSON files in `data/`. Keep counts exact (300 schools / 198
 preschools) and `id`/`slug` unique — `build.mjs` fails the build otherwise.
 Leave unknown facts `null`; the site shows "Not publicly verified".
 

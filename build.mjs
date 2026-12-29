@@ -19,8 +19,8 @@ readJson('data/boards.json');
 /* ---------- validation (fail build on violation) ---------- */
 const errors = [];
 const check = (cond, msg) => { if (!cond) errors.push(msg); };
-check(Array.isArray(schools) && schools.length === 200, `schools.json must contain exactly 200 records, found ${schools?.length}`);
-check(Array.isArray(preschools) && preschools.length === 198, `preschools.json must contain exactly 198 records, found ${preschools?.length}`);
+check(Array.isArray(schools) && schools.length === 300, `schools.json must contain exactly 300 records, found ${schools?.length}`);
+check(Array.isArray(preschools) && preschools.length === 298, `preschools.json must contain exactly 298 records, found ${preschools?.length}`);
 const uniq = (arr, key, label) => {
   const seen = new Set();
   for (const r of arr) {
@@ -69,7 +69,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 </head><body><div class="wrap">
 <header style="padding:18px 0"><a href="${path.includes('/') ? '../../' : ''}"><b>PinMySchool</b> — Find the right school near you</a></header>
 ${body}
-<footer style="padding:28px 0" class="small">PinMySchool · 200 schools · 198 preschools · Verify fees, affiliation and admissions directly with the school.</footer>
+<footer style="padding:28px 0" class="small">PinMySchool · 300 schools · 298 preschools · Verify fees, affiliation and admissions directly with the school.</footer>
 </div></body></html>`;
 }
 const facts = rows => `<table>${rows.map(([k, v]) => `<tr><th style="text-align:left;padding:6px 12px 6px 0">${esc(k)}</th><td style="padding:6px 0">${v}</td></tr>`).join('')}</table>`;
@@ -171,8 +171,8 @@ const landings = [
   {
     path: 'best-schools-in-ahmedabad/',
     title: 'Best Schools in Ahmedabad — 200 Schools Compared | PinMySchool',
-    desc: 'Compare 200 Ahmedabad schools by board, Class 1 fees, pedagogy, rating and area, with an interactive map and board quiz.',
-    body: `<h1>Best schools in Ahmedabad</h1><p>200 schools compared on board, fees, pedagogy and admissions.</p><p><a href="../"><b>Filter all 200 schools on the map →</b></a></p>${schoolList(schools.slice(0, 40))}`,
+    desc: 'Compare 300 Ahmedabad schools by board, Class 1 fees, pedagogy, rating and area, with an interactive map and board quiz.',
+    body: `<h1>Best schools in Ahmedabad</h1><p>300 schools compared on board, fees, pedagogy and admissions.</p><p><a href="../"><b>Filter all 300 schools on the map →</b></a></p>${schoolList(schools.slice(0, 40))}`,
   },
   {
     path: 'best-cbse-schools-in-ahmedabad/',
@@ -183,8 +183,8 @@ const landings = [
   {
     path: 'best-preschools-in-ahmedabad/',
     title: 'Best Preschools in Ahmedabad — 198 Branches Compared | PinMySchool',
-    desc: '198 Ahmedabad preschool branches compared: programmes, pedagogy, ratio, daycare and fees where published.',
-    body: `<h1>Best preschools in Ahmedabad</h1><p>198 branches across Ahmedabad.</p><p><a href="../#preschools"><b>Filter all 198 preschools on the map →</b></a></p><ul>${preschools.map(p => `<li><a href="../preschools/${p.slug}/">${esc(p.preschool_name)}</a> — ${esc(p.branch_area)} · ${esc(prePed(p))}</li>`).join('')}</ul>`,
+    desc: '298 Ahmedabad preschool branches compared: programmes, pedagogy, ratio, daycare and fees where published.',
+    body: `<h1>Best preschools in Ahmedabad</h1><p>298 branches across Ahmedabad.</p><p><a href="../#preschools"><b>Filter all 298 preschools on the map →</b></a></p><ul>${preschools.map(p => `<li><a href="../preschools/${p.slug}/">${esc(p.preschool_name)}</a> — ${esc(p.branch_area)} · ${esc(prePed(p))}</li>`).join('')}</ul>`,
   },
   {
     path: 'board-guide/',
