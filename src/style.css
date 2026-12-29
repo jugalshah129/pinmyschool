@@ -765,3 +765,21 @@ body.savedview #mfab{display:none!important}
 .ins-btn.primary{background:var(--acc);color:var(--accink);border-color:transparent}
 .ins-btn[disabled]{opacity:.45;cursor:default}
 @media (max-width:560px){.ins-report{padding:16px}.ins-report-controls label{flex:1 1 140px}.ins-report-controls select{width:100%}}
+
+/* Similar schools: single-row manual carousel at page bottom, before Sources */
+.sim-carousel-wrap{position:relative}
+.sim-carousel-nav{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}
+.sim-arrow{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--acc);font-size:26px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.sim-arrow:hover{background:var(--accsoft2)}
+.simgrid.sim-carousel{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:12px;padding:2px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.sim-carousel .simcard{flex:0 0 calc((100% - 24px)/3);min-width:0;scroll-snap-align:start}
+@media (max-width:700px){
+ .simsec{margin:22px 0 6px}.simsec>h2{font-size:20px}
+ .sim-carousel .simcard{flex-basis:calc((100% - 10px)/2);padding:12px;border-radius:16px;gap:5px}
+ .simgrid.sim-carousel{gap:10px}
+ .simcard h3,.simcard .cardtitle{font-size:14.5px;line-height:1.3}
+ .sim-meta{font-size:12px}.sim-facts{font-size:12.5px}
+ .sim-why .chip{font-size:11px;padding:3px 7px}
+ .sim-go{font-size:13px;min-height:36px}
+ .sim-arrow{width:38px;height:38px}
+}

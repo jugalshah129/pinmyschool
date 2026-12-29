@@ -248,14 +248,19 @@ function simCardHTML(item){
    +item.why.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join('')+'</div>':'')
   +'<button type="button" class="sim-go" data-sim-open="'+recKeyOf(r)+'">View '
   +(r.isPre?'preschool':'school')+' '+ico('arrow')+'</button></article>'}
+function simCarouselHTML(items,label){
+ return '<div class="sim-carousel-wrap"><div class="sim-carousel-nav">'
+  +'<button type="button" class="sim-arrow" data-sim-scroll="-1" aria-label="Previous '+esc(label)+'">‹</button>'
+  +'<button type="button" class="sim-arrow" data-sim-scroll="1" aria-label="Next '+esc(label)+'">›</button></div>'
+  +'<div class="simgrid sim-carousel" tabindex="0" aria-label="'+esc(label)+' carousel">'
+  +items.map(simCardHTML).join('')+'</div></div>'}
 function similarSectionHTML(r){
  var items=similarTo(r,6);if(!items.length)return '';
- return '<section class="simsec" id="sec-similar" aria-label="'
-  +(r.isPre?'Preschools':'Schools')+' like this"><h2>'
-  +(r.isPre?'Preschools':'Schools')+' like this</h2>'
+ var label=(r.isPre?'Preschools':'Schools')+' like this';
+ return '<section class="simsec" id="sec-similar" aria-label="'+label+'"><h2>'+label+'</h2>'
   +'<p class="sim-sub">Closest matches on '+(r.isPre?'pedagogy':'board and pedagogy')
-  +', area, fee band, rating and profile. Save the ones worth comparing.</p>'
-  +'<div class="simgrid">'+items.map(simCardHTML).join('')+'</div></section>'}
+  +', area, fee band, rating and profile. Swipe or use arrows to see all 6.</p>'
+  +simCarouselHTML(items,label)+'</section>'}
 function recsHTML(){
  var saved=savedRecs();if(!saved.length)return '';
  var items=becauseYouSaved(6);if(!items.length)return '';
@@ -263,7 +268,7 @@ function recsHTML(){
  return '<div class="recs-card"><h2>Because you saved '+esc(latest.school_name)+'</h2>'
   +'<p class="sim-sub">More like your shortlist of '+saved.length
   +' — matched on board, pedagogy, area, fees and profile.</p>'
-  +'<div class="simgrid">'+items.map(simCardHTML).join('')+'</div></div>'}
+  +simCarouselHTML(items,'Recommended schools and preschools')+'</div>'}
 function shortlistText(){
  var saved=savedRecs();
  var lines=['My PinMySchool shortlist ('+saved.length+')',''];
@@ -385,6 +390,11 @@ function navFromSaved(which){
 /* delegation: bookmarks, similar/saved open, remove, saved nav + actions */
 document.addEventListener('click',function(e){
  if(!e.target.closest)return;
+ var simArrow=e.target.closest('[data-sim-scroll]');
+ if(simArrow){var wrap=simArrow.closest('.sim-carousel-wrap');
+  var track=wrap&&wrap.querySelector('.sim-carousel');
+  if(track)track.scrollBy({left:(+simArrow.dataset.simScroll)*track.clientWidth*0.9,behavior:'smooth'});
+  return}
  var bm=e.target.closest('[data-bookmark]');
  if(bm){e.preventDefault();e.stopPropagation();
   var r=recByKey(bm.dataset.bookmark);if(r)toggleSaved(r);return}
@@ -1106,7 +1116,7 @@ function schoolPageHTML(s){
  +'<section class="summarysec"><h2>Overview</h2>'+bullets(d.highlights)+'<p><b>Best for:</b> '+esc(d.best)+'</p>'
  +'<div class="proscons"><div class="pc-good"><h4>Strengths</h4>'+bullets(d.pros)+'</div>'
  +'<div class="pc-watch"><h4>Watch-outs</h4>'+bullets(d.cons)+'</div></div>'
- +'<h3>Verify before admission</h3>'+bullets(d.verify,'checklist')+'</section>'+similarSectionHTML(s)
+ +'<h3>Verify before admission</h3>'+bullets(d.verify,'checklist')+'</section>'
  +'<details id="sec-about"><summary>About the school</summary><p>'+txt(p.about_school)+'</p>'
  +'<h3>Vision / mission</h3><p>'+txt(p.vision_mission)+'</p>'
  +'<div class="hl"><h3>Highlights</h3>'+bullets(d.highlights)+'</div>'
@@ -1161,7 +1171,7 @@ function schoolPageHTML(s){
  +row('Address',esc(ct.address||s.full_address))
  +row('Map','<a href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps</a> · <a href="'+esc(dirUrl)+'" target="_blank" rel="noopener">Directions</a>')
  +'</table><p class="small">'+esc(s.pin_note||'')+'</p></details>'
- +'<details id="sec-sources"><summary>Sources</summary>'
+ +similarSectionHTML(s)+'<details id="sec-sources"><summary>Sources</summary>'
  +'<h3>All sources</h3><ul class="src">'+sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>'
  +'<p><button type="button" class="ghost backbtn">← Back to all 312 schools</button></p></details>';
 }
@@ -1205,7 +1215,7 @@ function prePageHTML(p){
  +'<p><b>Best for:</b> '+esc(p.best_for)+'</p>'
  +'<div class="proscons"><div class="pc-good"><h4>Strengths</h4>'+bullets(p.pros)+'</div>'
  +'<div class="pc-watch"><h4>Watch-outs</h4>'+bullets(p.cons_or_watchouts)+'</div></div>'
- +'<h3>Verify before admission</h3>'+bullets(p.verify_before_admission,'checklist')+'</section>'+similarSectionHTML(p)
+ +'<h3>Verify before admission</h3>'+bullets(p.verify_before_admission,'checklist')+'</section>'
  +'<details id="sec-pre-programmes" open><summary>Programmes &amp; age criteria</summary><table>'
  +row('Age groups served',txt(p.age_groups_served))
  +row('Admission age criteria',txt(p.admission_age_criteria))+'</table>'
@@ -1261,7 +1271,7 @@ function prePageHTML(p){
  +row('Website',p.website?'<a href="'+esc(p.website)+'" target="_blank" rel="noopener">'+esc(p.website)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Map','<a href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps</a> · <a href="'+esc(dirUrl)+'" target="_blank" rel="noopener">Directions</a>')
  +'</table></details>'
- +'<details id="sec-pre-sources"><summary>Sources</summary>'
+ +similarSectionHTML(p)+'<details id="sec-pre-sources"><summary>Sources</summary>'
  +'<h3>Sources</h3>'+((p.sources&&p.sources.length)?'<ul class="tight">'+p.sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>':'<p class="nv">Not publicly verified</p>')
  +'</details>';
 }
