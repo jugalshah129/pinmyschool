@@ -82,6 +82,7 @@ for (const item of ['index.html', 'src', 'data', 'assets', '.nojekyll'])
   if (existsSync(join(root, item))) cpSync(join(root, item), join(dist, item), { recursive: true });
 // Basemap is stored base64-encoded so the repo stays text-only; decode for dist.
 for (const f of readdirSync(join(dist,'assets','brand'))) if (f.endsWith('.b64')) { writeFileSync(join(dist,'assets','brand',f.slice(0,-4)), Buffer.from(readFileSync(join(dist,'assets','brand',f),'utf8').trim(),'base64')); rmSync(join(dist,'assets','brand',f)); }
+if (existsSync(join(root,'favicon.ico.b64'))) writeFileSync(join(dist,'favicon.ico'), Buffer.from(readFileSync(join(root,'favicon.ico.b64'),'utf8').trim(),'base64'));
 const b64Path = join(dist, 'assets', 'basemap-ahmedabad.png.b64');
 if (existsSync(b64Path)) {
   writeFileSync(join(dist, 'assets', 'basemap-ahmedabad.png'),
