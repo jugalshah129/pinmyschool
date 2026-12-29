@@ -50,6 +50,12 @@ function txt(s){return s?esc(cleanTierText(s)):'<span class="nv">Not publicly ve
 function rating(s){return s.google_rating==null?'<span class="nv">No rating found</span>':'★ '+Number(s.google_rating).toFixed(2).replace(/0$/,'')+' ('+s.google_review_count+' reviews)'}
 function $(id){return document.getElementById(id)}
 function tagsOf(s){return ((s.profile&&s.profile.tags)||[]).filter(function(t){return !/^tier [abcu]\b/i.test(t)&&!/tier-[abcu]/i.test(t)})}
+function adm2728(r){return (r&&r.admissions_2027_28)||{status:'no_info'}}
+function admStatusGroup(r){var s=adm2728(r).status;return s==='open'?'open':s==='closed'?'closed':'not_announced'}
+function admBadge(r){var g=admStatusGroup(r);var label=g==='open'?'Admissions open 2027-28':g==='closed'?'Admissions closed 2027-28':'Admissions not announced';return '<span class="chip adm-'+g+'">'+label+'</span>'}
+function admDetailRows(r){var a=adm2728(r),g=admStatusGroup(r);var label=g==='open'?'Open — inviting applications for 2027-28':g==='closed'?'Closed / stopped for 2027-28':'Not announced / no 2027-28 info on official website';var h=row('Admissions 2027-28 status',admBadge(r)+' '+esc(label));if(a.classes)h+=row('Classes / programmes',txt(a.classes));if(a.dates)h+=row('Dates / deadline',txt(a.dates));if(a.evidence)h+=row('What official site says',txt(a.evidence));if(a.apply_url)h+=row('Apply / enquiry link','<a href="'+esc(a.apply_url)+'" target="_blank" rel="noopener">Apply / enquiry</a>');if(a.source_url)h+=row('Admission status source','<a href="'+esc(a.source_url)+'" target="_blank" rel="noopener">'+esc(a.source_url)+'</a>');h+=row('Status checked',txt(a.checked_date||'2026-12-29'));return h}
+function fillAdmCounts(){[['adm2728',DATA],['preadm2728',PRE]].forEach(function(pair){var el=$(pair[0]);if(!el)return;var c={open:0,closed:0,not_announced:0};pair[1].forEach(function(r){c[admStatusGroup(r)]++});el.innerHTML='<option value="all">All admission statuses ('+pair[1].length+')</option><option value="open">Admissions open 2027-28 ('+c.open+')</option><option value="closed">Admissions closed 2027-28 ('+c.closed+')</option><option value="not_announced">Admissions not announced ('+c.not_announced+')</option>'})}
+
 function normTag(t){return String(t).toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim()}
 var filtered=[],places=[],mapHandle=null,mapDead=false,selectedSchool=null,shownCount=24,currentSchool=null,lastScroll=0;
 var mode='schools';var nearPos=null;
@@ -441,18 +447,19 @@ function searchText(s){
  var p=s.profile||{},m=p.management||{};
  s._search=(s.school_name+' '+s.campus_branch+' '+s.area+' '+s.zone+' '+GROUP[s.group]+' '
   +s.boards.map(function(b){return BOARD[b]}).join(' ')+' '+tagsOf(s).join(' ')+' '
-  +(m.principal||'')+' '+(m.trust_or_group||'')+' '+areaCat(s)).toLowerCase();
+  +(m.principal||'')+' '+(m.trust_or_group||'')+' '+areaCat(s)+' admissions-'+admStatusGroup(s).replace('_','-')+'-2027-28 admissions '+admStatusGroup(s).replace('_',' ')+' 2027-28').toLowerCase();
  return s._search;
 }
 function applyFilters(keepShown){
  if(mode==='preschools'){applyPreFilters(keepShown);return}
  var q=$('q').value.trim().toLowerCase(),tag=normTag($('tagq').value),p=$('ped').value,b=$('board').value,z=$('zone').value,
- ac=$('areacat').value,fee=+$('fee').value,rat=+$('rating').value;
+ ac=$('areacat').value,fee=+$('fee').value,rat=+$('rating').value,adm=$('adm2728')?$('adm2728').value:'all';
  filtered=DATA.filter(function(s){
   if(savedOnly&&!isSaved(s))return false;
   var t=s.pedagogy_audit.new_tier;
   if(p==='unique'&&t!=='A')return false;
   if(p==='mainstream'&&t==='A')return false;
+  if(adm!=='all'&&admStatusGroup(s)!==adm)return false;
   if(b!=='all'&&s.boards.indexOf(b)<0)return false;
   if(z!=='all'&&s.zone!==z)return false;
   if(ac!=='all'&&areaCat(s)!==ac)return false;
@@ -511,14 +518,15 @@ function preSearchText(p){
  if(p._psearch)return p._psearch;
  p._psearch=(p.preschool_name+' '+p._chain+' '+p.brand_chain+' '+p.branch_area+' '+p._zone+' '+p.zone+' '
   +p.programmes.join(' ')+' '+p.pedagogy+' '+((p.curriculum_details||{}).curriculum_name||'')+' '
-  +(p.tags||[]).join(' ')+(p._daycare?' daycare':'')+(isUniquePre(p)?' unique learning environment':'')+' '+prePedagogy(p).cats.join(' ')+' '+areaCat(p)).toLowerCase();
+  +(p.tags||[]).join(' ')+' admissions-'+admStatusGroup(p).replace('_','-')+'-2027-28 admissions '+admStatusGroup(p).replace('_',' ')+' 2027-28'+(p._daycare?' daycare':'')+(isUniquePre(p)?' unique learning environment':'')+' '+prePedagogy(p).cats.join(' ')+' '+areaCat(p)).toLowerCase();
  return p._psearch;
 }
 function applyPreFilters(keepShown){
  var q=$('preq').value.trim().toLowerCase(),tag=normTag($('pretag').value),ch=$('prechain').value,
- prog=$('preprog').value,ped=$('preped').value,uniq=$('preunique').value,z=$('prezone').value,day=$('preday').value;
+ prog=$('preprog').value,ped=$('preped').value,uniq=$('preunique').value,z=$('prezone').value,day=$('preday').value,adm=$('preadm2728')?$('preadm2728').value:'all';
  filtered=PRE.filter(function(p){
   if(savedOnly&&!isSaved(p))return false;
+  if(adm!=='all'&&admStatusGroup(p)!==adm)return false;
   if(ch!=='all'&&p._chain!==ch)return false;
   if(prog!=='all'&&p._cats.indexOf(prog)<0)return false;
   if(ped!=='all'&&prePedagogy(p).cats.indexOf(ped)<0)return false;
@@ -685,7 +693,7 @@ function preCardHTML(p,i){
  +'</div>'
  +'<div class="kv">'+prePedChips(p)
  +(isUniquePre(p)?'<span class="chip unique">Unique learning environment</span>':'')
- +(p._daycare?'<span class="chip">Daycare listed</span>':'')+areaCatChip(p)+'</div>'
+ +(p._daycare?'<span class="chip">Daycare listed</span>':'')+admBadge(p)+areaCatChip(p)+'</div>'
  +'<div class="tagrow">'+tagChips(p,3)+((p.tags||[]).length>3?'<span class="small">+'+(p.tags.length-3)+' tags</span>':'')+'</div>'
  +'<div class="cardactions"><button type="button" class="openbtn" data-open="'+i+'">View preschool '+ico('arrow')+'</button>'
  +(p.lat!=null?'<button type="button" class="locatebtn" data-locate="'+i+'">'+ico('pin')+'Show on map</button>':'<span class="nopin-note">No verified map point</span>')+'</div></article>';
@@ -703,7 +711,7 @@ function cardHTML(s,i){
  +fact('star','Google rating',rating(s))
  +fact('pin','Neighbourhood',esc(areaCat(s)))
  +'</div>'
- +'<div class="kv">'+schoolPedChip(s)+evidenceBadge(s)+'</div>'
+ +'<div class="kv">'+schoolPedChip(s)+admBadge(s)+evidenceBadge(s)+'</div>'
  +'<div class="tagrow">'+tagChips(s,3)+(tagsOf(s).length>3?'<span class="small">+'+(tagsOf(s).length-3)+' tags</span>':'')+'</div>'
  +'<div class="cardactions"><button type="button" class="openbtn" data-open="'+i+'">View school '+ico('arrow')+'</button>'
  +(s.lat!=null?'<button type="button" class="locatebtn" data-locate="'+i+'">'+ico('pin')+'Show on map</button>':'<span class="nopin-note">No verified map point</span>')+'</div></article>';
@@ -1126,7 +1134,7 @@ function schoolPageHTML(s){
  +row('Principal',txt(m.principal))+row('Director / CEO',txt(m.director_or_ceo))
  +row('Management notes',txt(m.management_notes))+'</table>'
  +'</details>'
- +'<details id="sec-admissions" open><summary>Admissions — next year, including nursery</summary>'
+ +'<details id="sec-admissions" open><summary>Admissions — 2027-28 status, next year, including nursery</summary><table>'+admDetailRows(s)+'</table>'
  +'<table>'
  +row('Academic year (as stated by school)',txt(ad.academic_year))
  +row('Admission status',txt(ad.status_note))
@@ -1251,7 +1259,7 @@ function prePageHTML(p){
  +row('Inclusions',txt(f.inclusions))+'</table>'
  +(f.notes?'<p><b>Fee note:</b> '+esc(f.notes)+'</p>':'')
  +'<p class="small">Ask for the written fee card with inclusions, refund terms and annual escalation.</p></details>'
- +'<details id="sec-pre-admissions" open><summary>Admissions &amp; trial class</summary>'
+ +'<details id="sec-pre-admissions" open><summary>Admissions 2027-28 &amp; trial class</summary><table>'+admDetailRows(p)+'</table>'
  +'<h3>Admission steps</h3>'+listOrText(ad.steps)
  +'<h3>Documents required</h3>'+listOrText(ad.documents)
  +'<table>'+row('Timeline',txt(ad.timeline))+row('Trial class',txt(ad.trial_class))+'</table></details>'
@@ -1354,22 +1362,22 @@ function renderCharts(){
   +'<div class="chartcard"><h3>Rating vs Class 1 fee</h3>'+scatter
   +'<p class="small">'+both.length+' of '+n+' schools with both values.</p></div>';
 }
-['q','tagq','ped','board','zone','areacat','fee','rating','sort','incfee','incrating'].forEach(function(id){
+['q','tagq','ped','board','zone','areacat','fee','rating','adm2728','sort','incfee','incrating'].forEach(function(id){
  $(id).addEventListener('input',function(){applyFilters()});$(id).addEventListener('change',function(){applyFilters()})});
 $('reset').addEventListener('click',function(){
  $('q').value='';$('tagq').value='';$('ped').value='all';$('board').value='all';$('zone').value='all';
- $('areacat').value='all';$('fee').value='0';$('rating').value='0';$('sort').value='ped';
+ $('areacat').value='all';$('fee').value='0';$('rating').value='0';$('adm2728').value='all';$('sort').value='ped';
  $('incfee').checked=true;$('incrating').checked=true;applyFilters()});
 $('showmore').addEventListener('click',function(){shownCount+=24;renderCards()});
 
 /* Preschool filter wiring */
-['preq','pretag','prechain','preprog','preped','preunique','prezone','preday','presort'].forEach(function(id){
+['preq','pretag','prechain','preprog','preped','preunique','prezone','preday','preadm2728','presort'].forEach(function(id){
  $(id).addEventListener('input',function(){applyFilters()});$(id).addEventListener('change',function(){applyFilters()})});
 $('prereset').addEventListener('click',function(){
  $('preq').value='';$('pretag').value='';$('prechain').value='all';$('preprog').value='all';
- $('preped').value='all';$('preunique').value='all';$('prezone').value='all';$('preday').value='all';$('presort').value='ped';applyFilters()});
+ $('preped').value='all';$('preunique').value='all';$('prezone').value='all';$('preday').value='all';$('preadm2728').value='all';$('presort').value='ped';applyFilters()});
 (function(){
- fillPreCounts();
+ fillPreCounts();fillAdmCounts();
  var chains={},zones={},tc={};
  PRE.forEach(function(p){chains[p._chain]=(chains[p._chain]||0)+1;zones[p._zone]=(zones[p._zone]||0)+1;
   (p.tags||[]).forEach(function(t){var k=normTag(t);tc[k]=(tc[k]||0)+1})});
@@ -1886,9 +1894,9 @@ quizRender();
  /* Active-filter chips with per-chip clear + clear all */
  var SCHOOL_F=[['q','Search',''],['tagq','Tag',''],['ped','Pedagogy','all'],
   ['board','Board','all'],['zone','Zone','all'],['areacat','Neighbourhood','all'],['fee','Class 1 fee ≤','0'],
-  ['rating','Rating ≥','0']];
+  ['rating','Rating ≥','0'],['adm2728','Admissions 2027-28','all']];
  var PRE_F=[['preq','Search',''],['pretag','Tag',''],['prechain','Chain','all'],['preprog','Programme','all'],
-  ['preped','Pedagogy','all'],['preunique','Environment','all'],['prezone','Zone','all'],['preday','Daycare','all']];
+  ['preped','Pedagogy','all'],['preunique','Environment','all'],['prezone','Zone','all'],['preday','Daycare','all'],['preadm2728','Admissions 2027-28','all']];
  function chipLabel(id,label){
   var el=$(id);
   if(el.tagName==='SELECT'){var o=el.options[el.selectedIndex];return label+': '+(o?o.textContent:el.value)}

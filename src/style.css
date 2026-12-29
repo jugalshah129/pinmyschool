@@ -783,3 +783,5 @@ body.savedview #mfab{display:none!important}
  .sim-go{font-size:13px;min-height:36px}
  .sim-arrow{width:38px;height:38px}
 }
+
+.chip.adm-open{background:#e6f4ea;color:#137333;border-color:#a8dab5;font-weight:600}.chip.adm-closed{background:#fce8e6;color:#a50e0e;border-color:#f2b8b5;font-weight:600}.chip.adm-not_announced{background:#f1f3f4;color:#5f6368;border-color:#dadce0}

@@ -1,0 +1,112 @@
+schools 312 Counter({'no_info': 128, 'not_yet_announced': 61, 'no_website': 52, 'open': 36, 'unreachable': 31, 'closed': 4})
+filter groups Counter({'not_announced': 272, 'open': 36, 'closed': 4})
+open list
+- Ahmedabad International School | Bodakdev | Grades 1-8, Grade 11 IBDP/AS Level | Forms from 7 September 2026; open until seats available; Grade 11 GHSEB after Grade 10 results
+- Adani International School | Shantigram, SG Highway (near Vaishnodevi Circle) | Grade 5, Grade 6, Grade 9, Grade 11 | Academic year beginning July 2027
+- Geneva Liberal School | S.P. Ring Road, Sarkhej-Okaf / Applewoods | Grade 5 onwards (boarding enquiry) | None
+- Redbricks School | Rancharda-Santej, via Shilaj-Rancharda Road | Nursery to Senior KG (Satellite EYP), Class 1 to 12 (Santej) | Rolling, first-come-first-served subject to seats; event listing to 28 February 2027
+- The New Tulip International School | Bopal (Sterling City, Bopal-Ghuma Road) | Nursery to Class 12 | None
+- Delhi Public School Bopal | Bopal (Bopal Square, near Bopal-Ambli railway crossing) | Pre-Primary, Primary | None
+- SGVP International School | Chharodi | Nursery, Jr KG, Grades 6-8, Sr KG and Grades 1-5 waiting only, no vacancies | Nursery/Jr KG from 12 October; Sr KG/Grades 1-5 from 22 October; Grades 6-8 from 16 November
+- Ananda Global School | Vejalpur | Nursery onwards (2027-28 age criteria published) | None
+- Podar International School | Chandkheda | Nursery, Junior KG, Senior KG, School classes subject to seats | None
+- DAV International School | Makarba / Prahladnagar Corporate Road | Nursery, Junior KG, Senior KG, Class I, Class II to IX | Google form from 4-5 November 2026; process continues till seats available
+- Kalorex Future School | Ghatlodia | Nursery to Grade 12 | None
+- Mount Carmel High School | Ashram Road / Navrangpura | Junior KG, Std 1-4 enquiries | Announced November 2026; closing date not stated
+- Delhi Public School East Ahmedabad | Hirapur (Hathijan / Maninagar-Mehmedabad Road) | Class I to XII (age table); pre-primary not confirmed | None
+- GEMS Genesis International School (GGIS) | Vaishnodevi Circle, SG Highway north | Nursery & LKG | None
+- Shree Swaminarayan Gurukul International School | Nikol | Day School I to XII (chain portal; Nikol branch page lists English/Gujarati Medium I-XII, boys only) | None
+- Shree Swaminarayan Gurukul International School | Shantigram / S.G. Highway, near Narmada Canal | Class I to VIII (CBSE English medium, boys only per apply form) | None
+- Divine Child International School | Adalaj, off S.P. Ring Road | None | None
+- IDP School | South Bopal | None | None
+- Podar International School | Vastral | Nursery, Junior KG, Senior KG (age norms) and Std 2 onwards (documents); full range not stated on page | None
+- Doon Blossom Academy | Chandkheda | None | None
+- Narayana e-Techno School | Tragad | Nursery to Class 12 | None
+- GD Goenka International School | Ognaj | Nursery to Grade IX (site also states Nursery to Grade VIII in campaign text) | None
+- R.P. Vasani International School | Nava Naroda | Morning shift: Nursery and Grades 6-9; Noon shift: Nursery, Jr KG, Sr KG and Grades 1-6 | Registrations open; enquiries 8:00am-2:30pm working days; no closing date stated
+- Mount Litera Zee School | Raipur / Naroda-Dehgam Road | Nursery to Grade 12 | None
+- Amrit Jyoti School | Ambawadi | Nursery | Admissions open for 2027-2028 (no closing date stated); eligibility: children born 02-Jun-2023 to 01-Jun-2024
+- Shreemad School of Education | Huka / Daskroi | Nursery, Junior KG, Senior KG, Balvatika and Std 1 to 12 (Science & Commerce) | None
+- Green Valley School for Children | Lekawada, Gandhinagar | Junior KG, Senior KG, Grade 1 to Grade 12 | None
+- Swaminarayan Dham International School | Randesan, Gandhinagar | Pre-primary to Class 10 (ICSE & GSEB English); to Class 8 (GSEB Gujarati) per 2027-28 fee tables | None
+- R. P. Vasani International School | Sargasan, Gandhinagar | Nursery, Jr. KG, Sr. KG, Grades 1-8 (Morning Shift, Gandhinagar) | No closing date stated; enquiries 8am-3pm working days
+- School of Achiever | Kudasan, Gandhinagar | Kindergarten to Class 12 | None
+- Ananya Vidyalaya | New Zundal / Chandkheda | Pre-primary to senior secondary (group programmes; branch classes not specified) | None
+- Narayana Schools (eTechno) | Vavol, Gandhinagar | Nursery to Class 12 | None
+- Ankur International School | Krishnanagar | Nursery-XII | None
+- Ankur International School | New Maninagar | Nursery-XII (per prior official check; verify) | None
+- Maruti Suzuki Podar Learn School | Sitapur | Nursery/Jr KG/Sr KG age norms stated; school classes per application form | None
+- New Life International School | Sector 25, Gandhinagar | Nursery-Grade 12 | None
+closed list
+- The Riverside School | Official admissions page: 2027-2028 admissions completed/closed with no vacancies except Grade 11 open.
+- Eklavya School | Existing admissions record gives explicit 2027-28 October 2026 window now passed; official page confirms procedure/first-come basis but search snippet shows no current year, so re-verify with office.
+- Shreyas Foundation / Shreyas School | Existing record of school 2027-28 notice gives submission/interaction end 8 Dec 2026; official admissions page exists but its content was not retrievable in search snippet.
+- Jamnabai Narsee School | Official page: 'Admission Procedure (2027-2028)', date 1-11 Oct 2026 (passed by 2026-12-29); age 3/4/5/6 completed on/before 1 Jun 2027.
+preschools 298 Counter({'no_info': 145, 'not_yet_announced': 69, 'open': 63, 'no_website': 20, 'closed': 1})
+filter groups Counter({'not_announced': 234, 'open': 63, 'closed': 1})
+open list
+- EuroKids Preschool Ambawadi | Ambawadi | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Ghatlodia II (Kendriya Karamchari Nagar) | Ghatlodia / KK Nagar | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Gota Chandlodiya | Gota | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Hathijan | Hathijan / Vinzol | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Kathwada | Kathwada | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Maninagar, Daxini Society Road | Maninagar | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Naranpura | Naranpura | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Narol | Narol | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Chandkheda II (IOC Road) | New Chandkheda / IOC Road | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool New Vastral | New Vastral | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Nikol Dmart | Nikol | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Nikol S.P. Ring Road | Nikol / S.P. Ring Road | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Sabarmati | Sabarmati / Ramnagar | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Shela | Shela | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Thaltej | Thaltej | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Vastral | Vastral | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- Mother's Pet Preschool | Navrangpura | Playgroup, Nursery, Junior KG, Senior KG | None
+- Makoons Play School - Naroda | Naroda | Toddlers Club, Playgroup, Nursery, Junior KG (LKG), Senior KG (UKG) | None
+- Podar Jumbo Kids - Bodakdev | Bodakdev | Playgroup, Nursery, Junior KG, Senior KG | None
+- Podar Jumbo Kids - Bopal | Bopal | Playgroup, Nursery, Junior KG, Senior KG | None
+- Podar Jumbo Kids - Gota Chandlodiya | Gota | Playgroup, Nursery, Junior KG, Senior KG | None
+- Podar Jumbo Kids - Isanpur | Isanpur | Playgroup, Nursery, Junior KG, Senior KG | None
+- Podar Jumbo Kids - K.K. Nagar Road | K.K. Nagar Road / Ghatlodia side | Playgroup, Nursery, Junior KG, Senior KG | None
+- Podar Jumbo Kids - Maninagar | Maninagar / Kankaria | Playgroup, Nursery, Junior KG, Senior KG | None
+- Podar Jumbo Kids - Sardar Chowk (New Ranip side) | Sardar Chowk / New Ranip | Playgroup, Nursery, Junior KG, Senior KG | None
+- Podar Jumbo Kids - Shahibaug | Shahibaug | Playgroup, Nursery, Junior KG, Senior KG | None
+- Redbricks EYP School | Satellite | Nursery / EYP Stage 2, Junior KG, Senior KG | None
+- SIS Prep - Gulbai Tekra | Ambawadi (Gulbai Tekra) | Tot&You (8-18 months), Minis (18-30 months), Nursery 1, Nursery 2, Kindergarten 1, Kindergarten 2 | None
+- EuroKids Preschool Bhadaj | Bhadaj | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Godrej Garden City | Godrej Garden City, Jagatpur | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool New Science City | New Science City | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Gurukul, Memnagar | Memnagar / Gurukul Road | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Satellite | Satellite / Anandnagar | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Shilaj | Shilaj | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Motera-1 | Motera | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Zundal | Zundal | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Nana Chiloda | Nana Chiloda / New Shahibaug | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Nobel Nagar | Nobel Nagar / Kotarpur | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Isanpur | Isanpur / Maninagar | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Sardarnagar | Sardarnagar | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool New Gota | New Gota | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool New C.G. Road, Chandkheda | Chandkheda / New C.G. Road | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Adalaj | Adalaj | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Juhapura | Juhapura | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool South Bopal | South Bopal | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- EuroKids Preschool Jodhpur Cross Road | Satellite / Jodhpur Cross Road | PlayGroup, Nursery, EuroJunior (Jr KG), EuroSenior (Sr KG) | None
+- Podar Prep Preschool - Chandkheda (Part of Podar International School) | Chandkheda | Playgroup (Seeds), Nursery (Emerging Roots), Junior Kindergarten (Budding Plants), Senior Kindergarten (Growing Plants) | None
+- Podar Prep Preschool - Vastral (Part of Podar International School) | Vastral | Playgroup (Seeds), Nursery (Emerging Roots), Junior Kindergarten (Budding Plants), Senior Kindergarten (Growing Plants) | None
+- Discoveryland Preschool - Satellite | Satellite | Tiny Steps, Blooming Buds, Junior Kindergarten, Senior Kindergarten, Balvatika | Admissions typically open October-January; no branch closing date published
+- Discoveryland Preschool - South Bopal | South Bopal | Tiny Steps, Blooming Buds, Junior Kindergarten, Senior Kindergarten, Balvatika | Admissions typically open October-January; no branch closing date published
+- Discoveryland Preschool - Chandkheda | Chandkheda | Tiny Steps, Blooming Buds, Junior Kindergarten, Senior Kindergarten, Balvatika | Admissions typically open October-January; no branch closing date published
+- SIS Prep - S.P. Ring Road, Ambli | Ambli / S.P. Ring Road | Tot&You (8-18 months), Minis (18-30 months), Nursery 1 (30-42 months), Nursery 2 (42-48 months), Kindergarten 1 (4-5 years), Kindergarten 2 (5-6 years) | None
+- Vedant International Preschool - Jivraj Park | Jivraj Park | Parent Toddler, Toddler Care, Pre-K (Nursery), Junior KG, Senior KG | None
+- Vedant International Preschool - North Bopal | North Bopal | Parent Toddler, Toddler Care, Pre-K (Nursery), Junior KG, Senior KG | None
+- Vedant International Preschool - Vastral | Vastral | Parent Toddler, Toddler Care, Pre-K (Nursery), Junior KG, Senior KG | None
+- BLISS Inclusive Preschool (Butterfly Learnings) - Ahmedabad | Thaltej (verify centre hosting BLISS pre-primary) | Inclusive preschool / BLISS (Nursery onwards; NIOS Nursery-Class 8 on chain page) | None
+- Ananya Tots - Zundal | Zundal | Mother-Infant, Playgroup, Nursery, LKG (K1), UKG (K2) | None
+- Ananya Tots - Lilapur | Lilapur | Mother-Infant, Playgroup, Nursery, LKG (K1), UKG (K2) | None
+- Vedant International Preschool - Satellite | Satellite / Jodhpur Gam | Parent Toddler, Toddler Care, Pre-K (Nursery), Junior KG, Senior KG | None
+- Vedant International Preschool - Shilaj | Shilaj | Parent Toddler, Toddler Care, Pre-K (Nursery), Junior KG, Senior KG | None
+- Discoveryland Preschool - Jagatpur | Jagatpur / Godrej Garden City | Tiny Steps, Blooming Buds, Junior Kindergarten, Senior Kindergarten, Balvatika | Admissions typically open October-January; no branch closing date published
+- Discoveryland Preschool - Khodiyar | Khodiyar / Vaishnodevi Circle | Tiny Steps, Blooming Buds, Junior Kindergarten, Senior Kindergarten, Balvatika | Admissions typically open October-January; no branch closing date published
+- Discoveryland Preschool - Bhadaj | Bhadaj | Tiny Steps, Blooming Buds, Junior Kindergarten, Senior Kindergarten, Balvatika | Admissions typically open October-January; no branch closing date published
+closed list
+- The Riverside School - Pre-K to K2 (Cantonment) | Official admissions page: Pre-K 2027-2028 DOB 1 Apr 2023-31 Mar 2024 and 'admissions are completed for the academic year 2027-2028'; K1-Grade2 admissions for 2027-2028 'currently closed, as we do not have vacancies'.
