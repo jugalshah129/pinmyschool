@@ -3501,6 +3501,736 @@ window.PinMySchoolChat={open:openChat,close:closeChat,parse:parseQuery,ask:askQu
  resolve:resolveCriteria,
  run:function(q){var c=resolveCriteria(q);return c?runCriteria(c):null}};
 })();
+/* =====================================================================
+   PinMySchool privacy-light analytics (static site, no backend)
+   ---------------------------------------------------------------------
+   Counters only, via the existing CountAPI service
+   (countapi.mileshilliard.com). No names, emails, precise location or
+   per-person records are stored anywhere: every metric is an aggregate
+   integer counter namespaced "pinmyschool-*".
+   Geography: one IP-based city/region lookup per browser (ipwho.is,
+   falling back to geojs / ipapi.co); only the resulting Gujarat
+   district (or "outside Gujarat" / "unknown") counter is incremented.
+   The IP address itself is never stored by this page.
+   Owner dashboard: direct #insights URL only, not linked anywhere.
+   The password gate below is a client-side deterrent, NOT server
+   security: anyone who knows a counter key can read that public
+   counter directly from CountAPI. It keeps casual visitors out of
+   the dashboard; it does not make the numbers secret.
+   ===================================================================== */
+(function(){
+'use strict';
+/* Owner: replace this SHA-256 hash to change the #insights password.
+   Generate one with:  printf %s 'your-password' | sha256sum            */
+var INSIGHTS_PASSWORD_HASH='69e62ea6ec1e1e35959c97f5631d02c93286c13410c20895fb8b5118cf644ef0';
+var TRACKING_SINCE='29 Dec 2026';
+var API='https://countapi.mileshilliard.com/api/v1/';
+var PREFIX='pinmyschool-';
+var UNIQUE_KEY='pinmyschool-unique-visitors-jugalshah129'; /* pre-existing footer counter */
+var host=location.hostname||'';
+var isLocal=/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(host)||/\.local$/.test(host)||location.protocol==='file:'
+ ||/^\d+\.\d+\.\d+\.\d+$/.test(host)||!!navigator.webdriver; /* previews, IP hosts, bots/audits */
+var onInsights=location.hash==='#insights';
+/* Count real visits only: not local previews, not the dashboard itself. */
+var COUNTING=!isLocal&&!onInsights&&!!window.fetch;
+
+function slug(s){return String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function hash6(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
+/* Record ids can be 80 chars; keep counter keys short and collision-safe. */
+function recSlug(r){var id=String(r.id||r.school_name||'');return slug(id).slice(0,44)+'-'+hash6(id)}
+function recKind(r){return r.isPre?'pre':'sch'}
+function viewKey(r){return PREFIX+recKind(r)+'-view-'+recSlug(r)}
+function bmKey(r){return PREFIX+recKind(r)+'-bm-'+recSlug(r)}
+function outKey(r){return PREFIX+recKind(r)+'-out-'+recSlug(r)}
+
+var hitSeen={};
+function hit(key,opts){
+ opts=opts||{};
+ if(!COUNTING)return Promise.resolve(null);
+ var now=Date.now();
+ if(opts.dedupeMs&&hitSeen[key]&&now-hitSeen[key]<opts.dedupeMs)return Promise.resolve(null);
+ hitSeen[key]=now;
+ return fetch(API+'hit/'+encodeURIComponent(key),{keepalive:!!opts.keepalive})
+  .then(function(r){return r.ok?r.json():null})
+  .then(function(d){var v=d?parseInt(d.value!=null?d.value:d.count,10):NaN;return isFinite(v)?v:null})
+  .catch(function(){return null});
+}
+var getCache={};
+function getCount(key,force){
+ var c=getCache[key];
+ if(c&&!force&&Date.now()-c.t<5*60*1000)return Promise.resolve(c.v);
+ if(!window.fetch)return Promise.resolve(null);
+ return fetch(API+'get/'+encodeURIComponent(key))
+  .then(function(r){if(r.status===404)return{value:0};return r.ok?r.json():null})
+  .then(function(d){var v=d?parseInt(d.value!=null?d.value:d.count,10):NaN;
+   v=isFinite(v)?v:null;getCache[key]={v:v,t:Date.now()};return v})
+  .catch(function(){return null});
+}
+function getMany(keys,force,onProgress){
+ var out={},i=0,done=0,total=keys.length;
+ return new Promise(function(resolve){
+  if(!total){resolve(out);return}
+  function worker(){
+   if(i>=total)return;
+   var k=keys[i++];
+   getCount(k,force).then(function(v){
+    out[k]=v;done++;
+    if(onProgress)onProgress(done,total);
+    if(done>=total)resolve(out);else worker();
+   });
+  }
+  for(var w=0;w<Math.min(12,total);w++)worker();
+ });
+}
+function fmt(n){return n==null?'—':Number(n).toLocaleString('en-IN')}
+function escA(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------------- visit-level counting ---------------- */
+var visitedBefore=false;
+try{visitedBefore=window.localStorage.getItem('pms-visited')==='1'}catch(e){}
+(function countVisit(){
+ var el=document.getElementById('visitor-count');
+ if(isLocal||onInsights){
+  /* Still show the footer number on previews/dashboard, without counting. */
+  if(el)getCount(UNIQUE_KEY).then(function(v){
+   if(v!=null){el.textContent=' · '+fmt(v)+(v===1?' visitor':' visitors');el.hidden=false}});
+  return;
+ }
+ if(!COUNTING)return;
+ hit(PREFIX+'total-visits');
+ /* Unique visitors: count each browser once (existing behaviour). */
+ var url=API+(visitedBefore?'get/':'hit/')+UNIQUE_KEY;
+ fetch(url).then(function(r){return r.ok?r.json():null}).then(function(d){
+  var v=d?parseInt(d.value!=null?d.value:d.count,10):NaN;
+  if(!isFinite(v))return;
+  getCache[UNIQUE_KEY]={v:v,t:Date.now()};
+  if(!visitedBefore){try{window.localStorage.setItem('pms-visited','1')}catch(e){}}
+  if(el){el.textContent=' · '+fmt(v)+(v===1?' visitor':' visitors');el.hidden=false}
+ }).catch(function(){});
+ /* Referrer bucket + device, once per page load. */
+ var ref='direct';
+ try{
+  var rh=document.referrer?new URL(document.referrer).hostname.toLowerCase():'';
+  if(/(^|\.)google\./.test(rh))ref='google';
+  else if(/whatsapp|wa\.me/.test(rh))ref='whatsapp';
+  else if(rh&&rh!==host)ref='other';
+ }catch(e){}
+ hit(PREFIX+'ref-'+ref);
+ var mobile=window.matchMedia('(max-width:900px)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent||'');
+ hit(PREFIX+'device-'+(mobile?'mobile':'desktop'));
+})();
+
+/* ---------------- geography (once per browser) ---------------- */
+var DISTRICTS=['Ahmedabad','Amreli','Anand','Aravalli','Banaskantha','Bharuch','Bhavnagar','Botad',
+ 'Chhota Udaipur','Dahod','Dang','Devbhoomi Dwarka','Gandhinagar','Gir Somnath','Jamnagar','Junagadh',
+ 'Kheda','Kutch','Mahisagar','Mehsana','Morbi','Narmada','Navsari','Panchmahal','Patan','Porbandar',
+ 'Rajkot','Sabarkantha','Surat','Surendranagar','Tapi','Vadodara','Valsad'];
+var CITY_DISTRICT={
+ 'ahmedabad':'Ahmedabad','sanand':'Ahmedabad','bavla':'Ahmedabad','dholka':'Ahmedabad','viramgam':'Ahmedabad',
+ 'gandhinagar':'Gandhinagar','kalol':'Gandhinagar','mansa':'Gandhinagar','dehgam':'Gandhinagar',
+ 'surat':'Surat','bardoli':'Surat','vadodara':'Vadodara','baroda':'Vadodara','dabhoi':'Vadodara','karjan':'Vadodara',
+ 'rajkot':'Rajkot','gondal':'Rajkot','jetpur':'Rajkot','dhoraji':'Rajkot',
+ 'bhavnagar':'Bhavnagar','palitana':'Bhavnagar','mahuva':'Bhavnagar',
+ 'jamnagar':'Jamnagar','khambhalia':'Devbhoomi Dwarka','dwarka':'Devbhoomi Dwarka','okha':'Devbhoomi Dwarka',
+ 'junagadh':'Junagadh','keshod':'Junagadh','veraval':'Gir Somnath','somnath':'Gir Somnath','una':'Gir Somnath',
+ 'anand':'Anand','vallabh vidyanagar':'Anand','borsad':'Anand','petlad':'Anand','khambhat':'Anand',
+ 'nadiad':'Kheda','kheda':'Kheda','kapadvanj':'Kheda',
+ 'bharuch':'Bharuch','ankleshwar':'Bharuch','jambusar':'Bharuch',
+ 'navsari':'Navsari','bilimora':'Navsari','valsad':'Valsad','vapi':'Valsad','pardi':'Valsad','dharampur':'Valsad',
+ 'mehsana':'Mehsana','visnagar':'Mehsana','kadi':'Mehsana','unjha':'Mehsana',
+ 'patan':'Patan','siddhpur':'Patan','radhanpur':'Patan',
+ 'palanpur':'Banaskantha','deesa':'Banaskantha','dhanera':'Banaskantha',
+ 'himmatnagar':'Sabarkantha','idar':'Sabarkantha','khedbrahma':'Sabarkantha',
+ 'modasa':'Aravalli','bayad':'Aravalli','dhansura':'Aravalli',
+ 'godhra':'Panchmahal','halol':'Panchmahal','lunawada':'Mahisagar','santrampur':'Mahisagar',
+ 'dahod':'Dahod','zalod':'Dahod','chhota udaipur':'Chhota Udaipur','bodeli':'Chhota Udaipur',
+ 'rajpipla':'Narmada','kevadiya':'Narmada','vyara':'Tapi','songadh':'Tapi','ahwa':'Dang','saputara':'Dang',
+ 'amreli':'Amreli','savarkundla':'Amreli','botad':'Botad','surendranagar':'Surendranagar','wadhwan':'Surendranagar',
+ 'morbi':'Morbi','wankaner':'Morbi','porbandar':'Porbandar','bhuj':'Kutch','gandhidham':'Kutch',
+ 'anjar':'Kutch','mandvi':'Kutch','nakhatrana':'Kutch'};
+function geoKeyFor(city,region,country){
+ var c=String(city||'').toLowerCase().trim(),r=String(region||'').toLowerCase().trim(),
+     co=String(country||'').toLowerCase().trim();
+ if(CITY_DISTRICT[c])return PREFIX+'geo-district-'+slug(CITY_DISTRICT[c]);
+ for(var i=0;i<DISTRICTS.length;i++)
+  if(c===DISTRICTS[i].toLowerCase())return PREFIX+'geo-district-'+slug(DISTRICTS[i]);
+ if(r==='gujarat')return PREFIX+'geo-gujarat-unknown-district';
+ if(r||co)return PREFIX+'geo-outside-gujarat';
+ return PREFIX+'geo-unknown';
+}
+(function countGeo(){
+ if(!COUNTING)return;
+ var done=false;
+ try{done=window.localStorage.getItem('pms-geo-v1')==='1'}catch(e){}
+ if(done)return;
+ function finish(key){
+  hit(key);
+  try{window.localStorage.setItem('pms-geo-v1','1')}catch(e){}
+ }
+ function tryUrl(url,parse,next){
+  fetch(url).then(function(r){return r.ok?r.json():null}).then(function(d){
+   var g=d?parse(d):null;
+   if(g&&(g.city||g.region||g.country))finish(geoKeyFor(g.city,g.region,g.country));
+   else if(next)next();else finish(PREFIX+'geo-unknown');
+  }).catch(function(){if(next)next();else finish(PREFIX+'geo-unknown')});
+ }
+ tryUrl('https://ipwho.is/',function(d){
+   return d&&d.success!==false?{city:d.city,region:d.region,country:d.country}:null;
+  },function(){
+   tryUrl('https://get.geojs.io/v1/ip/geo.json',function(d){
+     return d?{city:d.city,region:d.region,country:d.country}:null;
+    },function(){
+     tryUrl('https://ipapi.co/json/',function(d){
+       return d&&!d.error?{city:d.city,region:d.region,country:d.country_name||d.country}:null;
+      },null);
+    });
+  });
+})();
+
+/* ---------------- time spent (bucketed, approximate) ---------------- */
+var TIME_BUCKETS=[
+ {key:'lt10',label:'Under 10 sec',lo:0,hi:10,mid:5},
+ {key:'10-30',label:'10–30 sec',lo:10,hi:30,mid:20},
+ {key:'30-60',label:'30–60 sec',lo:30,hi:60,mid:45},
+ {key:'1-2m',label:'1–2 min',lo:60,hi:120,mid:90},
+ {key:'2-5m',label:'2–5 min',lo:120,hi:300,mid:210},
+ {key:'5-10m',label:'5–10 min',lo:300,hi:600,mid:450},
+ {key:'10-20m',label:'10–20 min',lo:600,hi:1200,mid:900},
+ {key:'20m-plus',label:'20 min+',lo:1200,hi:null,mid:1500}];
+(function trackTime(){
+ if(!COUNTING)return;
+ var visibleMs=0,since=document.visibilityState==='visible'?Date.now():null,sent=false;
+ function elapsedSec(){
+  var ms=visibleMs+(since?Date.now()-since:0);
+  return ms/1000;
+ }
+ function send(){
+  if(sent)return;
+  var sec=elapsedSec();
+  if(sec<2)return; /* accidental bounces tell us nothing */
+  sent=true;
+  var b=TIME_BUCKETS[TIME_BUCKETS.length-1];
+  for(var i=0;i<TIME_BUCKETS.length;i++)
+   if(sec>=TIME_BUCKETS[i].lo&&(TIME_BUCKETS[i].hi==null||sec<TIME_BUCKETS[i].hi)){b=TIME_BUCKETS[i];break}
+  hit(PREFIX+'time-'+b.key,{keepalive:true});
+ }
+ document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden'){
+   if(since){visibleMs+=Date.now()-since;since=null}
+   if(elapsedSec()>=20)send(); /* likely session end; short tab-switches keep counting */
+  }else if(!sent){since=Date.now()}
+ });
+ window.addEventListener('pagehide',send);
+ window.addEventListener('beforeunload',send);
+})();
+
+/* ---------------- page / board / quiz hooks ---------------- */
+var BOARD_IDS=['gseb','cbse','icse','cambridge','ib','nios'];
+var BOARD_LABELS={gseb:'GSEB',cbse:'CBSE',icse:'CISCE (ICSE/ISC)',cambridge:'Cambridge',ib:'IB',nios:'NIOS'};
+
+if(typeof openSchool==='function'){
+ var _openSchool=openSchool,lastViewKey='',lastViewAt=0;
+ openSchool=function(s,push){
+  _openSchool(s,push);
+  hideInsights();
+  if(!s)return;
+  var key=viewKey(s),now=Date.now();
+  var page=document.getElementById('schoolpage');
+  var meta=page?page.querySelector('.herometa'):null;
+  var badge=null;
+  if(meta){
+   badge=document.createElement('p');
+   badge.className='pms-viewcount';
+   badge.setAttribute('aria-label','Page views');
+   meta.parentNode.insertBefore(badge,meta.nextSibling);
+  }
+  if(key===lastViewKey&&now-lastViewAt<3000){
+   getCount(key).then(function(v){if(badge&&v!=null)badge.textContent=fmt(v)+' page views'});
+   return;
+  }
+  lastViewKey=key;lastViewAt=now;
+  if(COUNTING){
+   hit(key).then(function(v){if(badge&&v!=null)badge.textContent=fmt(v)+' page views'});
+  }else if(badge){
+   getCount(key).then(function(v){if(v!=null)badge.textContent=fmt(v)+' page views'});
+  }
+ };
+}
+if(typeof setTab==='function'){
+ var _setTab=setTab;
+ setTab=function(which){
+  var bp=document.getElementById('boardpage');
+  var wasHidden=!bp||bp.hidden;
+  _setTab(which);
+  hideInsights();
+  if(which==='board'&&wasHidden)hit(PREFIX+'boardpage-views',{dedupeMs:5000});
+ };
+}
+if(typeof goBoardProfile==='function'){
+ var _goBoardProfile=goBoardProfile;
+ goBoardProfile=function(id){
+  _goBoardProfile(id);
+  if(BOARD_IDS.indexOf(id)>=0)hit(PREFIX+'board-'+id,{dedupeMs:3000});
+ };
+}
+if(typeof goSaved==='function'){
+ var _goSaved=goSaved;
+ goSaved=function(push){hideInsights();return _goSaved(push)};
+}
+
+/* Quiz: start on first answer, answered-question funnel, completion +
+   winning board once per attempt. Restart resets the attempt. */
+var quizStarted=false,quizCounted=false,quizAnswered={};
+document.addEventListener('click',function(e){
+ if(!e.target.closest)return;
+ if(e.target.closest('#qrestart')){quizStarted=false;quizCounted=false;quizAnswered={};return}
+ var opt=e.target.closest('.qopt');
+ if(opt&&typeof qStep==='number'){
+  var step=qStep;
+  if(step===0&&!quizStarted){quizStarted=true;hit(PREFIX+'quiz-starts')}
+  if(!quizAnswered[step]){quizAnswered[step]=1;hit(PREFIX+'quiz-q-'+(step+1))}
+ }
+});
+if(typeof quizResult==='function'){
+ var _quizResult=quizResult;
+ quizResult=function(){
+  _quizResult();
+  if(quizCounted)return;
+  quizCounted=true;
+  hit(PREFIX+'quiz-completions');
+  try{
+   var r=quizScores();
+   var top=Object.keys(r.sc).sort(function(a,b){return r.sc[b]-r.sc[a]})[0];
+   if(top)hit(PREFIX+'quiz-result-'+top);
+  }catch(e){}
+ };
+}
+
+/* ---------------- bookmarks + outbound clicks ---------------- */
+if(typeof toggleSaved==='function'){
+ var _toggleSaved=toggleSaved;
+ toggleSaved=function(r){
+  var was=typeof isSaved==='function'?isSaved(r):false;
+  _toggleSaved(r);
+  if(r&&!was){hit(PREFIX+'bm-total');hit(bmKey(r))}
+ };
+}
+document.addEventListener('click',function(e){
+ if(!e.target.closest)return;
+ var helpBtn=e.target.closest('[data-help-type]');
+ if(helpBtn){
+  var t=helpBtn.dataset.helpType;
+  if(['correction','request','suggestion'].indexOf(t)>=0)
+   hit(PREFIX+'help-'+t,{dedupeMs:10000});
+  return;
+ }
+ var a=e.target.closest('a[href]');
+ if(!a)return;
+ var page=document.getElementById('schoolpage');
+ if(!page||page.hidden||!page.contains(a)||!currentSchool)return;
+ var href=a.getAttribute('href')||'',type=null;
+ if(/^tel:/i.test(href))type='call';
+ else if(/instagram\.com/i.test(href))type='instagram';
+ else if(/google\.[^/]+\/maps|maps\.google|google\.com\/maps/i.test(href))type='maps';
+ else if(/^https?:\/\//i.test(href)&&a.closest('.herocta'))type='website';
+ if(!type)return;
+ var r=currentSchool;
+ hit(PREFIX+'out-'+type);
+ hit(PREFIX+'out-'+type+'-'+recKind(r));
+ hit(outKey(r));
+},true);
+
+/* ---------------- filters + zero-result searches ---------------- */
+var FILTER_DEFS=[
+ {id:'board',group:'board',label:'Board',skip:['all']},
+ {id:'fee',group:'fee',label:'Fee cap',skip:['0']},
+ {id:'zone',group:'zone',label:'School zone',skip:['all']},
+ {id:'ped',group:'pedagogy',label:'School pedagogy',skip:['all']},
+ {id:'preped',group:'pre-pedagogy',label:'Preschool pedagogy',skip:['all']},
+ {id:'prezone',group:'pre-zone',label:'Preschool zone',skip:['all']}];
+var filterPrev={};
+FILTER_DEFS.forEach(function(d){
+ var el=document.getElementById(d.id);
+ filterPrev[d.id]=el?el.value:null;
+});
+var zeroTimer=null,zeroSeen={};
+function recordZeroTerm(raw){
+ var term=String(raw||'').toLowerCase().replace(/\s+/g,' ').trim();
+ if(term.length<3||term.length>80)return;
+ /* Hashed key only: the search term itself never appears in a counter
+    name stored on the counter service. */
+ var key=PREFIX+'zero-term-'+hash6(term)+hash6(term.split('').reverse().join(''));
+ if(zeroSeen[key])return;
+ zeroSeen[key]=1;
+ hit(PREFIX+'zero-total');
+ hit(key);
+ /* Counter services cannot list arbitrary keys, so keep a small local
+    registry of terms seen in this browser for the dashboard top list.
+    The per-term counters themselves are global. */
+ try{
+  var reg=JSON.parse(window.localStorage.getItem('pms-zero-terms-v1')||'[]');
+  if(!Array.isArray(reg))reg=[];
+  reg=reg.filter(function(x){return x&&x.key!==key});
+  reg.unshift({term:term,key:key});
+  window.localStorage.setItem('pms-zero-terms-v1',JSON.stringify(reg.slice(0,50)));
+ }catch(e){}
+}
+if(typeof applyFilters==='function'){
+ var _applyFilters=applyFilters;
+ applyFilters=function(keepShown){
+  _applyFilters(keepShown);
+  FILTER_DEFS.forEach(function(d){
+   var el=document.getElementById(d.id);
+   if(!el)return;
+   var v=el.value;
+   if(filterPrev[d.id]!==v){
+    filterPrev[d.id]=v;
+    if(d.skip.indexOf(v)<0)hit(PREFIX+'filter-'+d.group+'-'+slug(v));
+   }
+  });
+  clearTimeout(zeroTimer);
+  zeroTimer=setTimeout(function(){
+   if(!filtered||filtered.length!==0)return;
+   var pre=mode==='preschools';
+   var q=document.getElementById(pre?'preq':'q');
+   var tag=document.getElementById(pre?'pretag':'tagq');
+   var term=(q?q.value.trim():'')||(tag?tag.value.trim():'');
+   if(term)recordZeroTerm(term);
+  },1200);
+ };
+}
+/* Zero-result answers in the Ask chat. */
+(function watchAskZero(){
+ var body=document.getElementById('pms-body');
+ if(!body||!window.MutationObserver)return;
+ var obs=new MutationObserver(function(){
+  var bots=body.querySelectorAll('.pms-msg.bot');
+  Array.prototype.forEach.call(bots,function(b){
+   if(b.dataset.pmsZeroSeen)return;
+   if(/match all of that together/i.test(b.textContent||'')){
+    b.dataset.pmsZeroSeen='1';
+    var prev=b.previousElementSibling;
+    while(prev&&!(prev.classList&&prev.classList.contains('user')))prev=prev.previousElementSibling;
+    if(prev)recordZeroTerm(prev.textContent);
+   }
+  });
+ });
+ obs.observe(body,{childList:true});
+})();
+
+/* ---------------- #insights dashboard (owner only, unlinked) ---------------- */
+var TILE_POS={ /* schematic tile-grid of Gujarat, roughly geographic */
+ 'Banaskantha':[4,0],'Sabarkantha':[5,0],'Aravalli':[6,0],
+ 'Kutch':[0,1],'Patan':[3,1],'Mehsana':[4,1],'Gandhinagar':[5,1],'Mahisagar':[6,1],'Panchmahal':[7,1],
+ 'Devbhoomi Dwarka':[1,2],'Jamnagar':[2,2],'Morbi':[3,2],'Surendranagar':[4,2],'Ahmedabad':[5,2],
+ 'Kheda':[6,2],'Chhota Udaipur':[7,2],'Dahod':[8,2],
+ 'Porbandar':[1,3],'Rajkot':[2,3],'Botad':[3,3],'Anand':[6,3],'Vadodara':[7,3],'Narmada':[8,3],
+ 'Junagadh':[1,4],'Gir Somnath':[2,4],'Amreli':[3,4],'Bhavnagar':[4,4],'Bharuch':[7,4],
+ 'Surat':[7,5],'Tapi':[8,5],'Navsari':[7,6],'Dang':[8,6],'Valsad':[7,7]};
+var FILTER_VALUES=[
+ {group:'board',label:'Board filter',values:[['intl','Cambridge / IB'],['cbse','CBSE'],['icse','ICSE / CISCE'],['gseb','GSEB / State'],['other','Other']]},
+ {group:'fee',label:'Fee cap filter',values:[['50000','Up to ₹50k'],['75000','Up to ₹75k'],['100000','Up to ₹1 lakh'],['125000','Up to ₹1.25 lakh'],['150000','Up to ₹1.5 lakh'],['200000','Up to ₹2 lakh'],['250000','Up to ₹2.5 lakh']]},
+ {group:'zone',label:'School zone filter',values:['East','West','North','Central','Outskirts'].map(function(z){return[slug(z),z]})},
+ {group:'pedagogy',label:'School pedagogy filter',values:[['unique','Unique pedagogy'],['mainstream','Mainstream']]},
+ {group:'pre-zone',label:'Preschool zone filter',values:['East','West','North','Central','Outskirts'].map(function(z){return[slug(z),z]})},
+ {group:'pre-pedagogy',label:'Preschool pedagogy filter',values:
+  ['Montessori','Reggio Emilia','Waldorf','Finnish','HighScope','Multiple Intelligences','RIE','Nature-based',
+   'Inclusive','EYFS','Design thinking','Play-based','EuroKids Heureka','Kidzee Pentemind','Bachpan SPROUT',
+   'FirstCry Intelli-C','Little Millennium BLOOM','Podar Kiducation','Rangoli E4','H3 3H','Shemrock ShemEduMAX',
+   'KLAY KLAYEdge','Kangaroo Kids iCan','JoyJumperz','Makoons ACMES','Shanti Juniors I-Cube','eduMETA',
+   'Little Genius A-S-K','Nurtureland E3','Others'].map(function(z){return[slug(z),z]})}];
+
+function barsHTML(pairs,sortDesc){
+ var list=pairs.slice();
+ if(sortDesc)list.sort(function(a,b){return (b[1]||0)-(a[1]||0)});
+ var max=1;
+ list.forEach(function(p){if((p[1]||0)>max)max=p[1]});
+ if(!list.length||list.every(function(p){return !p[1]}))
+  return '<p class="ins-empty">No counts yet — numbers appear here as visitors use the site.</p>';
+ return list.map(function(p){
+  return '<div class="bar-row"><span>'+escA(p[0])+'</span>'
+   +'<span class="bar-track"><span class="bar-fill" style="display:block;width:'
+   +Math.round(100*(p[1]||0)/max)+'%"></span></span><b>'+fmt(p[1])+'</b></div>';
+ }).join('');
+}
+function cardHTML(title,inner){return '<section class="ins-card"><h3>'+escA(title)+'</h3>'+inner+'</section>'}
+function kpiHTML(label,value){return '<div class="ins-kpi"><div class="n">'+escA(value)+'</div><div class="l">'+escA(label)+'</div></div>'}
+function fmtDur(sec){
+ if(sec==null||!isFinite(sec))return '—';
+ if(sec<60)return Math.round(sec)+' sec';
+ if(sec<3600)return (Math.round(sec/6)/10)+' min';
+ return (Math.round(sec/360)/10)+' hr';
+}
+
+var insightsEl=document.getElementById('insights');
+var insightsRoot=document.getElementById('insights-root');
+var insightsUnlocked=false;
+try{insightsUnlocked=window.sessionStorage.getItem('pms-insights-unlocked')==='1'}catch(e){}
+
+function sha256Hex(text){
+ if(!window.crypto||!crypto.subtle)return Promise.reject(new Error('no-subtle'));
+ return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(function(buf){
+  return Array.prototype.map.call(new Uint8Array(buf),function(b){
+   return ('0'+b.toString(16)).slice(-2)}).join('');
+ });
+}
+function renderGate(err){
+ if(!insightsRoot)return;
+ insightsRoot.innerHTML='<div class="ins-gate"><h1>PinMySchool Insights</h1>'
+  +'<p class="ins-note">Owner dashboard. Enter the password to view visit analytics.</p>'
+  +'<form id="ins-gate-form"><label for="ins-password">Password</label>'
+  +'<input type="password" id="ins-password" autocomplete="current-password" required>'
+  +(err?'<p class="ins-err" role="alert">'+escA(err)+'</p>':'')
+  +'<button type="submit" class="qbtn">Unlock Insights</button></form></div>';
+ var form=document.getElementById('ins-gate-form');
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var pw=document.getElementById('ins-password').value;
+  sha256Hex(pw).then(function(h){
+   if(h===INSIGHTS_PASSWORD_HASH){
+    insightsUnlocked=true;
+    try{window.sessionStorage.setItem('pms-insights-unlocked','1')}catch(err2){}
+    renderDashboard(false);
+   }else renderGate('Wrong password. Try again.');
+  }).catch(function(){
+   renderGate('Password check needs a secure (https) page in this browser.');
+  });
+ });
+ var input=document.getElementById('ins-password');
+ if(input)input.focus();
+}
+function lockInsights(){
+ insightsUnlocked=false;
+ try{window.sessionStorage.removeItem('pms-insights-unlocked')}catch(e){}
+ renderGate('');
+}
+function showInsights(){
+ if(!insightsEl)return;
+ ['home','schoolpage','boardpage','savedpage'].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.hidden=true});
+ insightsEl.hidden=false;
+ document.title='Insights | PinMySchool';
+ window.scrollTo(0,0);
+ if(insightsUnlocked)renderDashboard(false);else renderGate('');
+}
+function hideInsights(){
+ if(!insightsEl||insightsEl.hidden)return;
+ insightsEl.hidden=true;
+ if(location.hash==='#insights')
+  history.replaceState(null,'',location.pathname+location.search);
+}
+window.addEventListener('hashchange',function(){
+ if(location.hash==='#insights')showInsights();else hideInsights();
+});
+
+var dashboardLoading=false;
+function renderDashboard(force){
+ if(!insightsRoot||dashboardLoading)return;
+ dashboardLoading=true;
+ insightsRoot.innerHTML='<h1>PinMySchool Insights</h1>'
+  +'<p class="ins-note">Anonymous aggregate counters since tracking launched on '+TRACKING_SINCE
+  +'. Unique visitors = browsers counted once (that counter predates the rest). '
+  +'Geography is approximate, from IP city/region, counted once per browser; no precise location or personal data is stored. '
+  +'Time spent is bucketed, so its statistics are approximate. Visits to this dashboard are not counted.</p>'
+  +'<div class="ins-actions"><button type="button" class="ins-btn" id="ins-refresh">Refresh numbers</button>'
+  +'<button type="button" class="ins-btn" id="ins-lock">Lock</button>'
+  +'<button type="button" class="ins-btn" id="ins-back">Back to site</button></div>'
+  +'<p class="ins-progress" id="ins-progress" role="status">Loading counters…</p>'
+  +'<div id="ins-body"></div>';
+ document.getElementById('ins-refresh').addEventListener('click',function(){renderDashboard(true)});
+ document.getElementById('ins-lock').addEventListener('click',lockInsights);
+ document.getElementById('ins-back').addEventListener('click',function(){
+  hideInsights();
+  if(typeof setTab==='function')setTab('schools');
+  var home=document.getElementById('home');if(home)home.hidden=false;
+  window.scrollTo(0,0);
+ });
+ var progress=document.getElementById('ins-progress');
+ var body=document.getElementById('ins-body');
+
+ /* ---- core counter keys ---- */
+ var coreKeys=[PREFIX+'total-visits',UNIQUE_KEY,PREFIX+'boardpage-views',
+  PREFIX+'quiz-starts',PREFIX+'quiz-completions',PREFIX+'zero-total',PREFIX+'bm-total',
+  PREFIX+'geo-outside-gujarat',PREFIX+'geo-unknown',PREFIX+'geo-gujarat-unknown-district'];
+ BOARD_IDS.forEach(function(b){coreKeys.push(PREFIX+'board-'+b,PREFIX+'quiz-result-'+b)});
+ for(var q=1;q<=20;q++)coreKeys.push(PREFIX+'quiz-q-'+q);
+ DISTRICTS.forEach(function(d){coreKeys.push(PREFIX+'geo-district-'+slug(d))});
+ TIME_BUCKETS.forEach(function(b){coreKeys.push(PREFIX+'time-'+b.key)});
+ FILTER_VALUES.forEach(function(g){g.values.forEach(function(v){
+  coreKeys.push(PREFIX+'filter-'+g.group+'-'+v[0])})});
+ ['call','website','instagram','maps'].forEach(function(t){
+  coreKeys.push(PREFIX+'out-'+t,PREFIX+'out-'+t+'-sch',PREFIX+'out-'+t+'-pre')});
+ ['correction','request','suggestion'].forEach(function(t){coreKeys.push(PREFIX+'help-'+t)});
+ ['google','whatsapp','direct','other'].forEach(function(t){coreKeys.push(PREFIX+'ref-'+t)});
+ ['mobile','desktop'].forEach(function(t){coreKeys.push(PREFIX+'device-'+t)});
+ var zeroReg=[];
+ try{zeroReg=JSON.parse(window.localStorage.getItem('pms-zero-terms-v1')||'[]')}catch(e){}
+ if(!Array.isArray(zeroReg))zeroReg=[];
+ zeroReg.forEach(function(z){if(z&&z.key)coreKeys.push(z.key)});
+
+ getMany(coreKeys,force,function(done,total){
+  if(progress)progress.textContent='Loading counters… '+done+' / '+total;
+ }).then(function(c){
+  var v=function(k){return c[PREFIX+k]};
+  /* time statistics from buckets */
+  var timeCounts=TIME_BUCKETS.map(function(b){return v('time-'+b.key)||0});
+  var timeTotal=timeCounts.reduce(function(a,b){return a+b},0);
+  var mean=null,median=null,tmin=null,tmax=null;
+  if(timeTotal){
+   mean=TIME_BUCKETS.reduce(function(a,b,i){return a+b.mid*timeCounts[i]},0)/timeTotal;
+   var half=timeTotal/2,acc=0;
+   for(var i=0;i<TIME_BUCKETS.length;i++){
+    acc+=timeCounts[i];
+    if(median==null&&acc>=half)median=TIME_BUCKETS[i].mid;
+    if(timeCounts[i]&&tmin==null)tmin=TIME_BUCKETS[i].lo;
+    if(timeCounts[i])tmax=TIME_BUCKETS[i].hi; /* null = 20 min+ bucket */
+   }
+  }
+  var starts=v('quiz-starts')||0,completions=v('quiz-completions')||0;
+  var html='<div class="ins-kpis">'
+   +kpiHTML('Total visits',fmt(v('total-visits')))
+   +kpiHTML('Unique visitors (browsers)',fmt(c[UNIQUE_KEY]))
+   +kpiHTML('Board page views',fmt(v('boardpage-views')))
+   +kpiHTML('Quiz completions',fmt(completions)+(starts?' of '+fmt(starts)+' starts':''))
+   +kpiHTML('Avg time on site (approx.)',fmtDur(mean))
+   +kpiHTML('Visitors outside Gujarat',fmt(v('geo-outside-gujarat')))
+   +'</div>';
+
+  html+='<h2>Most visited</h2><div class="ins-grid" id="ins-records">'
+   +cardHTML('Top 10 schools','<p class="ins-empty">Loading school counters…</p>')
+   +cardHTML('Top 10 preschools','<p class="ins-empty">Loading preschool counters…</p>')
+   +'</div>';
+
+  html+='<h2>Boards &amp; quiz</h2><div class="ins-grid">'
+   +cardHTML('Board page views by board',barsHTML(BOARD_IDS.map(function(b){
+      return[BOARD_LABELS[b],v('board-'+b)]}),true))
+   +cardHTML('Quiz results — winning board ('+fmt(completions)+' completed)',barsHTML(BOARD_IDS.map(function(b){
+      return[BOARD_LABELS[b],v('quiz-result-'+b)]}),true))
+   +cardHTML('Quiz drop-off — answered each question',
+      '<p class="ins-note" style="margin-top:0">Starts: '+fmt(starts)+' · Completed: '+fmt(completions)
+      +(starts?' ('+Math.round(100*completions/starts)+'% finish)':'')
+      +'. The quiz runs 15–20 questions depending on the switching branch.</p>'
+      +barsHTML(Array.apply(null,{length:20}).map(function(_,i){
+        return['Question '+(i+1),v('quiz-q-'+(i+1))]}),false))
+   +'</div>';
+
+  /* geography tile map */
+  var districtPairs=DISTRICTS.map(function(d){return[d,v('geo-district-'+slug(d))||0]});
+  var dmax=Math.max.apply(null,districtPairs.map(function(p){return p[1]}).concat([1]));
+  var tiles=DISTRICTS.map(function(d){
+   var pos=TILE_POS[d]||[0,0],n=v('geo-district-'+slug(d))||0;
+   var pct=n?Math.round(18+72*n/dmax):0;
+   var style='grid-column:'+(pos[0]+1)+';grid-row:'+(pos[1]+1)
+    +(n?';background:color-mix(in srgb,var(--acc) '+pct+'%,var(--surface))':'');
+   return '<div class="ins-tile'+(n?' hot':'')+'" style="'+style+'" title="'+escA(d)+': '+fmt(n)+'">'
+    +'<b>'+fmt(n)+'</b><span>'+escA(d)+'</span></div>';
+  }).join('');
+  html+='<h2>Where visitors come from</h2><div class="ins-grid">'
+   +cardHTML('Gujarat, district-wise (schematic tile map)',
+      '<div class="ins-tilemap">'+tiles+'</div>'
+      +'<p class="ins-note">Each tile is one district, placed roughly where it sits in Gujarat. '
+      +'Darker = more visitors. Counted once per browser from IP location, so treat it as approximate.</p>')
+   +cardHTML('Geography summary',barsHTML(
+      districtPairs.filter(function(p){return p[1]>0})
+       .concat([['Gujarat, district unknown',v('geo-gujarat-unknown-district')||0],
+                ['Outside Gujarat',v('geo-outside-gujarat')||0],
+                ['Unknown',v('geo-unknown')||0]]),true))
+   +'</div>';
+
+  html+='<h2>Time on site</h2><div class="ins-grid">'
+   +cardHTML('Session length (approx., bucketed)',
+      '<div class="ins-kpis" style="margin-top:0">'
+      +kpiHTML('Lowest (bucket floor)',tmin==null?'—':fmtDur(tmin))
+      +kpiHTML('Median (approx.)',fmtDur(median))
+      +kpiHTML('Mean (approx.)',fmtDur(mean))
+      +kpiHTML('Highest',timeTotal?(tmax==null?'20 min+':fmtDur(tmax)):'—')
+      +'</div><p class="ins-note">From '+fmt(timeTotal)+' measured sessions. '
+      +'Sessions are timed while the tab is visible and recorded when it is hidden or closed.</p>')
+   +cardHTML('Sessions by length',barsHTML(TIME_BUCKETS.map(function(b,i){
+      return[b.label,timeCounts[i]]}),false))
+   +'</div>';
+
+  var zeroPairs=zeroReg.filter(function(z){return z&&z.term&&z.key})
+   .map(function(z){return[z.term,c[z.key]||0]});
+  html+='<h2>Search &amp; filters</h2><div class="ins-grid">'
+   +cardHTML('Zero-result searches',
+      '<p class="ins-note" style="margin-top:0">Total zero-result searches: <b>'+fmt(v('zero-total'))+'</b>. '
+      +'Term counters are global, but the counter service cannot list arbitrary terms, so the ranking below '
+      +'covers terms recorded in this browser. Searches that found nothing are the clearest signal of a missing school or area name.</p>'
+      +barsHTML(zeroPairs,true))
+   +FILTER_VALUES.map(function(g){
+      return cardHTML(g.label,barsHTML(g.values.map(function(val){
+       return[val[1],v('filter-'+g.group+'-'+val[0])]}),true));
+     }).join('')
+   +'</div>';
+
+  html+='<h2>Actions</h2><div class="ins-grid" id="ins-actions">'
+   +cardHTML('Outbound clicks',barsHTML([
+      ['Call (schools)',v('out-call-sch')],['Call (preschools)',v('out-call-pre')],
+      ['Website (schools)',v('out-website-sch')],['Website (preschools)',v('out-website-pre')],
+      ['Instagram (schools)',v('out-instagram-sch')],['Instagram (preschools)',v('out-instagram-pre')],
+      ['Maps (schools)',v('out-maps-sch')],['Maps (preschools)',v('out-maps-pre')]],true))
+   +cardHTML('Bookmarks','<p class="ins-note" style="margin-top:0">Total bookmark adds: <b>'
+      +fmt(v('bm-total'))+'</b></p><div id="ins-bm-top"><p class="ins-empty">Loading per-school bookmarks…</p></div>')
+   +cardHTML('Most outbound clicks by school / preschool',
+      '<div id="ins-out-top"><p class="ins-empty">Loading per-school outbound clicks…</p></div>')
+   +cardHTML('Help / Report categories',barsHTML([
+      ['Info correction',v('help-correction')],['Request a school',v('help-request')],
+      ['Help / suggestion',v('help-suggestion')]],true))
+   +cardHTML('Arrived from',barsHTML([
+      ['Google',v('ref-google')],['WhatsApp',v('ref-whatsapp')],
+      ['Direct / no referrer',v('ref-direct')],['Other sites',v('ref-other')]],true)
+      +'<p class="ins-note">WhatsApp and many apps send no referrer, so they land in Direct.</p>')
+   +cardHTML('Device',barsHTML([['Mobile',v('device-mobile')],['Desktop',v('device-desktop')]],true))
+   +'</div>';
+
+  body.innerHTML=html;
+  if(progress)progress.textContent='Loading per-school counters (398 pages)…';
+  return loadRecordCounters(force,progress);
+ }).then(function(){
+  dashboardLoading=false;
+  if(progress)progress.textContent='';
+ }).catch(function(){
+  dashboardLoading=false;
+  if(progress)progress.textContent='Counters could not be loaded — check the connection and Refresh.';
+ });
+}
+
+function loadRecordCounters(force,progress){
+ var schools=(DATA||[]).slice(),pres=(PRE||[]).slice();
+ var viewKeys=schools.map(viewKey).concat(pres.map(viewKey));
+ return getMany(viewKeys,force,function(done,total){
+  if(progress)progress.textContent='Loading page-view counters… '+done+' / '+total;
+ }).then(function(views){
+  function topPairs(list){
+   return list.map(function(r){
+     return[r.school_name+' · '+r.area,views[viewKey(r)]||0]})
+    .sort(function(a,b){return b[1]-a[1]}).slice(0,10);
+  }
+  var grid=document.getElementById('ins-records');
+  if(grid)grid.innerHTML=cardHTML('Top 10 schools',barsHTML(topPairs(schools),false))
+   +cardHTML('Top 10 preschools',barsHTML(topPairs(pres),false));
+  var bmKeys=schools.map(bmKey).concat(pres.map(bmKey));
+  var outKeys=schools.map(outKey).concat(pres.map(outKey));
+  return getMany(bmKeys.concat(outKeys),force,function(done,total){
+   if(progress)progress.textContent='Loading bookmark & outbound counters… '+done+' / '+total;
+  }).then(function(m){
+   var all=schools.concat(pres);
+   function topBy(keyFn){
+    return all.map(function(r){
+      return[r.school_name+' · '+r.area,m[keyFn(r)]||0]})
+     .sort(function(a,b){return b[1]-a[1]}).slice(0,10);
+   }
+   var bmEl=document.getElementById('ins-bm-top');
+   if(bmEl)bmEl.innerHTML=barsHTML(topBy(bmKey),false);
+   var outEl=document.getElementById('ins-out-top');
+   if(outEl)outEl.innerHTML=barsHTML(topBy(outKey),false);
+  });
+ });
+}
+
+if(location.hash==='#insights')showInsights();
+})();
 }
 /* Bootstrap: load JSON data, then start the app. Works from repo root and dist/. */
 (function(){
