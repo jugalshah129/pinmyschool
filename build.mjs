@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* PinMySchool build: validates data/*.json and generates dist/ with the app
    plus SEO pre-rendered static pages. No dependencies. Node 18+. */
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -81,6 +81,7 @@ mkdirSync(dist, { recursive: true });
 for (const item of ['index.html', 'src', 'data', 'assets', '.nojekyll'])
   if (existsSync(join(root, item))) cpSync(join(root, item), join(dist, item), { recursive: true });
 // Basemap is stored base64-encoded so the repo stays text-only; decode for dist.
+for (const f of readdirSync(join(dist,'assets','brand'))) if (f.endsWith('.b64')) { writeFileSync(join(dist,'assets','brand',f.slice(0,-4)), Buffer.from(readFileSync(join(dist,'assets','brand',f),'utf8').trim(),'base64')); rmSync(join(dist,'assets','brand',f)); }
 const b64Path = join(dist, 'assets', 'basemap-ahmedabad.png.b64');
 if (existsSync(b64Path)) {
   writeFileSync(join(dist, 'assets', 'basemap-ahmedabad.png'),
