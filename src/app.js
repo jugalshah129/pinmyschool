@@ -2086,8 +2086,9 @@ quizRender();
 /* Ask / Help chat: one panel, two modes.
    Ask = plain-English search parsed in the browser over DATA + PRE (no external service).
    Help / Report = email-first correction / request-a-school / suggestion flow.
-   This is a static page, so Help hands the finished message to the visitor's own
-   email app (mailto) and offers Copy as a fallback. Nothing is sent by the page. */
+   Submitting saves one JSON record via window.PMSReports (see the store above:
+   POST to REPORTS_ENDPOINT when configured, otherwise localStorage in this
+   browser only), with the visitor's email app (mailto) and Copy as fallbacks. */
 (function(){
 "use strict";
 /* CONFIGURE: set this to the PinMySchool inbox that should receive reports,
@@ -3175,7 +3176,7 @@ function answerHTML(raw){
 }
 
 /* ---------------- Help / Report flow ---------------- */
-var help={step:1,email:'',type:null,fields:{},sent:false};
+var help={step:1,email:'',type:null,fields:{},sent:false,recordId:null,createdAt:null,saved:false,saving:false,saveState:'',saveError:''};
 var HELP_TYPES={
  correction:{label:'School info edit / correction',sub:'A fee, phone number, board, address or anything else that is wrong or missing.'},
  request:{label:'Request a school',sub:'A school or preschool that should be on PinMySchool but is not.'},
@@ -3197,8 +3198,29 @@ function helpTranscript(){
   h+=botMsg(ask);
  }
  if(help.step>=4){
-  h+=botMsg('<p>Here is your message. Check it, then send it from your email app — '
-   +'this page cannot send mail itself, so nothing is submitted until you press Send there.</p>');
+  ensureReportIdentity();
+  var endpointOn=window.PMSReports&&PMSReports.isEndpoint();
+  if(help.saveState==='remote')
+   h+=botMsg('<p><b>Saved — thank you.</b> Your report was saved as a JSON record '
+    +'for the PinMySchool team. We will reply to '+esc(help.email)+'.</p>');
+  else if(help.saveState==='local')
+   h+=botMsg('<p><b>Saved as JSON in this browser only.</b> No reports inbox is '
+    +'connected to this site yet, so it has <b>not</b> reached the PinMySchool team. '
+    +'Please also open your email app below and press Send there'
+    +(PINMYSCHOOL_HELP_EMAIL?' to '+esc(PINMYSCHOOL_HELP_EMAIL):'')+'.</p>');
+  else if(help.saveState==='error')
+   h+=botMsg('<p><b>We could not reach the reports inbox</b>'
+    +(help.saveError?' ('+esc(help.saveError)+')':'')
+    +', so a JSON backup was saved in this browser. Please also send it by email below '
+    +'so the PinMySchool team receives it.</p>');
+  else if(endpointOn)
+   h+=botMsg('<p>Here is your report. Check it, then tap <b>Submit report</b> — '
+    +'it is saved as a JSON record for the PinMySchool team. '
+    +'Sending it by email as well is optional.</p>');
+  else
+   h+=botMsg('<p>Here is your report. Check it, then tap <b>Submit report</b> to save it '
+    +'as a JSON record in this browser. No reports inbox is connected to this site yet, '
+    +'so please also send it from your email app for the PinMySchool team to receive it.</p>');
   h+='<div class="pms-review">'+esc(helpBodyText())+'</div>';
   if(help.sent)h+=botMsg('<p><b>Your email app should have opened</b> with this message ready. '
    +'Press Send there and we will reply to '+esc(help.email)+'.</p>'
@@ -3230,8 +3252,59 @@ function helpBodyText(){
  }else lines.push(f.message||'');
  if(typeof currentSchool!=='undefined'&&currentSchool)
   lines.push('','Page being viewed: '+currentSchool.school_name+' ('+currentSchool.area+')');
+ if(help.recordId)lines.push('','Report ID: '+help.recordId);
  lines.push('','Sent from the PinMySchool Help chat.');
  return lines.join('\n');
+}
+function ensureReportIdentity(){
+ if(!help.recordId&&window.PMSReports)help.recordId=PMSReports.makeId();
+ if(!help.createdAt)help.createdAt=new Date().toISOString();
+}
+function buildReportRecord(){
+ ensureReportIdentity();
+ var f=help.fields,details={};
+ if(help.type==='correction')
+  details={field:f.field||'',info:f.info||'',source:f.source||''};
+ else if(help.type==='request')
+  details={area:f.area||'',board:f.board||'',link:f.link||'',note:f.note||''};
+ else details={message:f.message||''};
+ if(typeof currentSchool!=='undefined'&&currentSchool)
+  details.page_viewed=currentSchool.school_name+' ('+currentSchool.area+')';
+ details.summary=helpBodyText();
+ return {
+  id:help.recordId,
+  created_at:help.createdAt,
+  email:help.email,
+  category:help.type||'suggestion',
+  school:f.school||((typeof currentSchool!=='undefined'&&currentSchool)
+   ?currentSchool.school_name+' — '+currentSchool.area:''),
+  details:details,
+  source:'help-chat',
+  status:'new'
+ };
+}
+function submitHelpReport(quiet){
+ if(!window.PMSReports||help.saving||help.saved)return Promise.resolve(null);
+ var isUpdate=!!help.everSaved;
+ help.saving=true;
+ if(!quiet)renderHelp();
+ return PMSReports.submit(buildReportRecord(),isUpdate).then(function(result){
+  help.saving=false;
+  if(result&&result.record){
+   help.recordId=result.record.id;
+   help.createdAt=result.record.created_at;
+  }
+  if(result&&result.ok){
+   help.saved=true;help.everSaved=true;
+   help.saveState=result.mode==='endpoint'?'remote':'local';help.saveError='';
+  }else{
+   /* JSON backup is in this browser; email is the delivery path now. */
+   help.saved=true;help.everSaved=true;
+   help.saveState='error';help.saveError=(result&&result.error)||'';
+  }
+  if(!quiet)renderHelp();
+  return result;
+ });
 }
 function fieldHTML(id,label,inner,err){
  return '<label for="'+id+'">'+label+inner
@@ -3317,24 +3390,31 @@ function renderHelpFoot(errs){
     if(ff.link&&!/^https?:\/\/\S+\.\S+/.test(ff.link))er.link='That link does not look complete — it should start with https://';
    }else if(!ff.message)er.message='Write your message first.';
    if(Object.keys(er).length){renderHelp(er);return}
-   help.step=4;help.sent=false;renderHelp()});
+   help.step=4;help.sent=false;ensureReportIdentity();renderHelp()});
   setTimeout(function(){var el=foot.querySelector('input,textarea');if(el)el.focus()},60);
  }else{
   var mailto='mailto:'+encodeURIComponent(PINMYSCHOOL_HELP_EMAIL)
    +'?subject='+encodeURIComponent(helpSubject())
    +'&body='+encodeURIComponent(helpBodyText());
-  foot.innerHTML='<div class="pms-form-scroll"><p class="pms-step" style="margin:0">Step 4 of 4 · Review and send'
-   +(PINMYSCHOOL_HELP_EMAIL?' · To: '+esc(PINMYSCHOOL_HELP_EMAIL)
-     :' · Add the PinMySchool team address as the recipient in your email app')+'</p></div>'
+  ensureReportIdentity();
+  foot.innerHTML='<div class="pms-form-scroll"><p class="pms-step" style="margin:0">Step 4 of 4 · Review and submit'
+   +(PINMYSCHOOL_HELP_EMAIL?' · Email copy to: '+esc(PINMYSCHOOL_HELP_EMAIL):'')+'</p></div>'
    +'<div class="pms-actions-sticky"><div class="pms-actions">'
-   +'<a class="qbtn" id="pms-mailto" href="'+mailto+'" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Open email app to send</a>'
-   +'<button type="button" class="qbtn ghost2" id="pms-copy">Copy message</button></div>'
+   +'<button type="button" class="qbtn" id="pms-help-save"'
+   +((help.saving||help.saved)?' disabled':'')+'>'
+   +(help.saving?'Saving…':help.saved?'Saved ✓':'Submit report')+'</button>'
+   +'<a class="qbtn ghost2" id="pms-mailto" href="'+mailto+'" aria-label="Open email app to send" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Send by email</a></div>'
    +'<div class="pms-actions" style="margin-top:9px">'
+   +'<button type="button" class="qbtn ghost2" id="pms-copy" aria-label="Copy message">Copy</button>'
    +'<button type="button" class="qbtn ghost2" id="pms-help-back">← Edit</button>'
-   +(help.sent?'<button type="button" class="qbtn ghost2" id="pms-help-again">Start another</button>'
+   +((help.sent||help.saved)?'<button type="button" class="qbtn ghost2" id="pms-help-again" aria-label="Start another report">Another</button>'
               +'<button type="button" class="qbtn" id="pms-help-done">Done</button>':'')
    +'</div><p class="pms-step" id="pms-copy-note" role="status" style="margin:10px 0 0"></p></div>';
+  $('pms-help-save').addEventListener('click',function(){submitHelpReport(false)});
   $('pms-mailto').addEventListener('click',function(){
+   /* Sending by email counts as submitting: save the JSON record too,
+      quietly so the mailto navigation is not disturbed. */
+   submitHelpReport(true);
    setTimeout(function(){help.sent=true;renderHelp()},350)});
   $('pms-copy').addEventListener('click',function(){
    var text=helpSubject()+'\n\n'+helpBodyText(),note=$('pms-copy-note');
@@ -3347,10 +3427,10 @@ function renderHelpFoot(errs){
     ta.select();try{document.execCommand('copy');done()}
     catch(e){note.textContent='Copy did not work here — the message above can be selected and copied manually.'}
     document.body.removeChild(ta)}});
-  $('pms-help-back').addEventListener('click',function(){help.step=3;help.sent=false;renderHelp()});
+  $('pms-help-back').addEventListener('click',function(){help.step=3;help.sent=false;help.saved=false;help.saveState='';help.saveError='';renderHelp()});
   var again=$('pms-help-again'),doneBtn=$('pms-help-done');
   if(again)again.addEventListener('click',function(){
-   help={step:2,email:help.email,type:null,fields:{},sent:false};renderHelp()});
+   help={step:2,email:help.email,type:null,fields:{},sent:false,recordId:null,createdAt:null,saved:false,saving:false,saveState:'',saveError:'',everSaved:false};renderHelp()});
   if(doneBtn)doneBtn.addEventListener('click',closeChat);
  }
 }
@@ -3501,13 +3581,16 @@ window.PinMySchoolChat={open:openChat,close:closeChat,parse:parseQuery,ask:askQu
  resolve:resolveCriteria,
  run:function(q){var c=resolveCriteria(q);return c?runCriteria(c):null}};
 })();
+
 /* =====================================================================
    PinMySchool privacy-light analytics (static site, no backend)
    ---------------------------------------------------------------------
    Counters only, via the existing CountAPI service
    (countapi.mileshilliard.com). No names, emails, precise location or
-   per-person records are stored anywhere: every metric is an aggregate
-   integer counter namespaced "pinmyschool-*".
+   per-person records go into the counters: every metric is an aggregate
+   integer counter namespaced "pinmyschool-*". Help / Report submissions
+   are separate JSON records (see window.PMSReports above) and are listed
+   for triage in Insights > Reports.
    Geography: one IP-based city/region lookup per browser (ipwho.is,
    falling back to geojs / ipapi.co); only the resulting Gujarat
    district (or "outside Gujarat" / "unknown") counter is incremented.
@@ -3977,7 +4060,7 @@ function sha256Hex(text){
 function renderGate(err){
  if(!insightsRoot)return;
  insightsRoot.innerHTML='<div class="ins-gate"><h1>PinMySchool Insights</h1>'
-  +'<p class="ins-note">Owner dashboard. Enter the password to view visit analytics.</p>'
+  +'<p class="ins-note">Owner dashboard. Enter the password to view analytics and Help / Report submissions.</p>'
   +'<form id="ins-gate-form"><label for="ins-password">Password</label>'
   +'<input type="password" id="ins-password" autocomplete="current-password" required>'
   +(err?'<p class="ins-err" role="alert">'+escA(err)+'</p>':'')
@@ -4006,6 +4089,7 @@ function lockInsights(){
 }
 function showInsights(){
  if(!insightsEl)return;
+ var chatEl=document.getElementById('pms-chat');if(chatEl)chatEl.hidden=true;
  ['home','schoolpage','boardpage','savedpage'].forEach(function(id){
   var el=document.getElementById(id);if(el)el.hidden=true});
  insightsEl.hidden=false;
@@ -4023,21 +4107,45 @@ window.addEventListener('hashchange',function(){
  if(location.hash==='#insights')showInsights();else hideInsights();
 });
 
-var dashboardLoading=false;
-function renderDashboard(force){
- if(!insightsRoot||dashboardLoading)return;
- dashboardLoading=true;
- insightsRoot.innerHTML='<h1>PinMySchool Insights</h1>'
-  +'<p class="ins-note">Anonymous aggregate counters since tracking launched on '+TRACKING_SINCE
-  +'. Unique visitors = browsers counted once (that counter predates the rest). '
-  +'Geography is approximate, from IP city/region, counted once per browser; no precise location or personal data is stored. '
-  +'Time spent is bucketed, so its statistics are approximate. Visits to this dashboard are not counted.</p>'
-  +'<div class="ins-actions"><button type="button" class="ins-btn" id="ins-refresh">Refresh numbers</button>'
+
+/* ---------------- Insights tabs: Analytics | Reports ---------------- */
+var insightsTab='analytics';
+var reportsState={records:null,loading:false,error:'',msg:'',status:'all',category:'all'};
+var REPORT_CATEGORY_LABELS={correction:'Info correction',request:'Request a school',
+ suggestion:'Help / suggestion'};
+var REPORT_STATUS_LABELS={new:'New',done:'Done',no_action:'No action needed'};
+
+function insightsHeaderHTML(active){
+ var newCount=reportsState.records
+  ?reportsState.records.filter(function(r){return r.status==='new'}).length:0;
+ var note=active==='reports'
+  ?'<p class="ins-note">Help / Report submissions, saved as JSON records '
+   +'{id, created_at, email, category, school, details, source, status}. '
+   +'Triage each one as <b>Done</b> or <b>No action needed</b>, or reopen it. '
+   +'Export or import the JSON to move records between browsers.</p>'
+  :'<p class="ins-note">Anonymous aggregate counters since tracking launched on '+TRACKING_SINCE
+   +'. Unique visitors = browsers counted once (that counter predates the rest). '
+   +'Geography is approximate, from IP city/region, counted once per browser; '
+   +'the counters store no personal data or precise location. '
+   +'Time spent is bucketed, so its statistics are approximate. '
+   +'Visits to this dashboard are not counted. '
+   +'Help / Report submissions are under the <b>Reports</b> tab.</p>';
+ return '<h1>PinMySchool Insights</h1>'+note
+  +'<div class="ins-tabs" role="tablist" aria-label="Insights sections">'
+  +'<button type="button" class="ins-tab" id="ins-tab-analytics" role="tab" aria-selected="'
+  +(active==='analytics')+'">Analytics</button>'
+  +'<button type="button" class="ins-tab" id="ins-tab-reports" role="tab" aria-selected="'
+  +(active==='reports')+'">Reports'+(newCount?' ('+newCount+' new)':'')+'</button>'
+  +'</div>'
+  +'<div class="ins-actions"><button type="button" class="ins-btn" id="ins-refresh">'
+  +(active==='reports'?'Refresh reports':'Refresh numbers')+'</button>'
   +'<button type="button" class="ins-btn" id="ins-lock">Lock</button>'
-  +'<button type="button" class="ins-btn" id="ins-back">Back to site</button></div>'
-  +'<p class="ins-progress" id="ins-progress" role="status">Loading counters…</p>'
-  +'<div id="ins-body"></div>';
- document.getElementById('ins-refresh').addEventListener('click',function(){renderDashboard(true)});
+  +'<button type="button" class="ins-btn" id="ins-back">Back to site</button></div>';
+}
+function bindInsightsHeader(active){
+ document.getElementById('ins-refresh').addEventListener('click',function(){
+  if(active==='reports')renderReportsTab(true);else renderDashboard(true);
+ });
  document.getElementById('ins-lock').addEventListener('click',lockInsights);
  document.getElementById('ins-back').addEventListener('click',function(){
   hideInsights();
@@ -4045,6 +4153,263 @@ function renderDashboard(force){
   var home=document.getElementById('home');if(home)home.hidden=false;
   window.scrollTo(0,0);
  });
+ document.getElementById('ins-tab-analytics').addEventListener('click',function(){
+  if(active!=='analytics'){insightsTab='analytics';renderDashboard(false)}
+ });
+ document.getElementById('ins-tab-reports').addEventListener('click',function(){
+  if(active!=='reports')renderReportsTab(false);
+ });
+}
+
+/* ---------------- Insights > Reports (Help / Report triage) ---------------- */
+function renderReportsTab(force){
+ if(!insightsRoot)return;
+ insightsTab='reports';
+ insightsRoot.innerHTML=insightsHeaderHTML('reports')+'<div id="ins-reports-body"></div>';
+ bindInsightsHeader('reports');
+ if(reportsState.records&&!force){paintReports();return}
+ loadReports();
+}
+function loadReports(){
+ if(reportsState.loading){paintReports();return}
+ reportsState.loading=true;reportsState.error='';
+ paintReports();
+ function done(records,error){
+  reportsState.loading=false;
+  reportsState.records=records;
+  reportsState.error=error||'';
+  paintReports();
+ }
+ if(window.PMSReports&&PMSReports.isEndpoint()){
+  PMSReports.fetchRemote().then(function(remote){
+   done(PMSReports.mergeForDisplay(remote),'');
+  }).catch(function(err){
+   done(PMSReports.loadLocal(),
+    'Could not load reports from the endpoint ('+((err&&err.message)||err)
+    +'). Showing records saved or imported in this browser only.');
+  });
+ }else{
+  done(window.PMSReports?PMSReports.loadLocal():[],'');
+ }
+}
+function reportsModeHTML(){
+ if(window.PMSReports&&PMSReports.isEndpoint())
+  return '<div class="ins-mode"><b>Reports endpoint connected.</b> '
+   +'Submissions are POSTed as JSON to the configured REPORTS_ENDPOINT and this list '
+   +'is loaded from it (GET); status changes are sent back with PATCH. '
+   +'Records marked “Local / imported” exist only in this browser.</div>';
+ return '<div class="ins-mode"><b>Local-only mode — no reports endpoint connected.</b> '
+  +'REPORTS_ENDPOINT is not configured, so each submission is saved as JSON in the '
+  +'submitter’s own browser and delivered by email. This list shows only reports '
+  +'saved or imported in <b>this</b> browser — reports from other people’s browsers '
+  +'do not appear here until you import their JSON or connect an endpoint.</div>';
+}
+function formatReportDate(v){
+ var d=new Date(v);
+ if(isNaN(d.getTime()))return String(v||'');
+ return d.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',
+  hour:'numeric',minute:'2-digit'});
+}
+function reportCardHTML(r){
+ var title=r.school||REPORT_CATEGORY_LABELS[r.category]||'Report';
+ var details=window.PMSReports?PMSReports.detailsText(r):'';
+ var actions='';
+ if(r.status!=='done')
+  actions+='<button type="button" class="ins-btn primary" data-report-id="'+escA(r.id)
+   +'" data-report-status="done">Mark done</button>';
+ if(r.status!=='no_action')
+  actions+='<button type="button" class="ins-btn" data-report-id="'+escA(r.id)
+   +'" data-report-status="no_action">No action needed</button>';
+ if(r.status!=='new')
+  actions+='<button type="button" class="ins-btn" data-report-id="'+escA(r.id)
+   +'" data-report-status="new">Reopen</button>';
+ return '<article class="ins-report">'
+  +'<div class="ins-report-head">'
+  +'<span class="ins-badge">'+escA(REPORT_CATEGORY_LABELS[r.category]||r.category)+'</span>'
+  +'<span class="ins-badge status-'+escA(r.status)+'">'
+  +escA(REPORT_STATUS_LABELS[r.status]||r.status)+'</span>'
+  +(r._localOnly?'<span class="ins-badge">Local / imported</span>':'')
+  +(r._syncPending?'<span class="ins-badge">Status not synced</span>':'')
+  +'</div>'
+  +'<h3>'+escA(title)+'</h3>'
+  +'<p class="ins-report-meta">Received '+escA(formatReportDate(r.created_at))
+  +' · From '+(r.email
+    ?'<a href="mailto:'+encodeURIComponent(r.email)+'">'+escA(r.email)+'</a>'
+    :'no email given')
+  +' · Source: '+escA(r.source||'—')+' · ID: '+escA(r.id)+'</p>'
+  +'<div class="ins-report-details">'+escA(details||'(no details)')+'</div>'
+  +'<div class="ins-report-actions">'+actions+'</div>'
+  +'</article>';
+}
+function paintReports(){
+ var el=document.getElementById('ins-reports-body');
+ if(!el||insightsTab!=='reports')return;
+ var records=reportsState.records||[];
+ var counts={new:0,done:0,no_action:0};
+ records.forEach(function(r){if(counts[r.status]!=null)counts[r.status]++});
+ var tab=document.getElementById('ins-tab-reports');
+ if(tab)tab.textContent='Reports'+(counts.new?' ('+counts.new+' new)':'');
+ var filtered=records.filter(function(r){
+  return (reportsState.status==='all'||r.status===reportsState.status)
+   &&(reportsState.category==='all'||r.category===reportsState.category);
+ });
+ function opt(value,label,current){
+  return '<option value="'+value+'"'+(current===value?' selected':'')+'>'+label+'</option>';
+ }
+ var html=reportsModeHTML()
+  +(reportsState.error
+    ?'<p class="ins-err" role="alert">'+escA(reportsState.error)+'</p>':'')
+  +'<div class="ins-kpis">'
+  +kpiHTML('Total reports',String(records.length))
+  +kpiHTML('New',String(counts.new))
+  +kpiHTML('Done',String(counts.done))
+  +kpiHTML('No action needed',String(counts.no_action))
+  +'</div>'
+  +'<div class="ins-report-controls">'
+  +'<label>Status<select id="ins-report-status-filter">'
+  +opt('all','All statuses',reportsState.status)
+  +opt('new','New',reportsState.status)
+  +opt('done','Done',reportsState.status)
+  +opt('no_action','No action needed',reportsState.status)
+  +'</select></label>'
+  +'<label>Category<select id="ins-report-category-filter">'
+  +opt('all','All categories',reportsState.category)
+  +opt('correction','Info correction',reportsState.category)
+  +opt('request','Request a school',reportsState.category)
+  +opt('suggestion','Help / suggestion',reportsState.category)
+  +'</select></label>'
+  +'<button type="button" class="ins-btn" id="ins-report-export">Export JSON</button>'
+  +'<button type="button" class="ins-btn" id="ins-report-import">Import JSON</button>'
+  +'<input type="file" id="ins-report-file" accept=".json,application/json" hidden>'
+  +'</div>'
+  +'<p class="ins-progress" id="ins-report-msg" role="status">'
+  +escA(reportsState.loading?'Loading reports…':reportsState.msg)+'</p>';
+ if(!records.length&&!reportsState.loading)
+  html+='<p class="ins-empty">No reports here yet. '
+   +((window.PMSReports&&PMSReports.isEndpoint())
+     ?'New Help / Report submissions will appear here as parents send them.'
+     :'Submit one from Help / Report in this browser, or import a JSON export, '
+      +'and it will appear here for triage.')
+   +'</p>';
+ else if(!filtered.length&&!reportsState.loading)
+  html+='<p class="ins-empty">No reports match these filters.</p>';
+ else
+  html+='<div class="ins-report-list">'
+   +filtered.map(reportCardHTML).join('')+'</div>';
+ el.innerHTML=html;
+ bindReportsControls();
+}
+function bindReportsControls(){
+ var statusSel=document.getElementById('ins-report-status-filter');
+ if(statusSel)statusSel.addEventListener('change',function(){
+  reportsState.status=statusSel.value;paintReports();
+ });
+ var catSel=document.getElementById('ins-report-category-filter');
+ if(catSel)catSel.addEventListener('change',function(){
+  reportsState.category=catSel.value;paintReports();
+ });
+ var exportBtn=document.getElementById('ins-report-export');
+ if(exportBtn)exportBtn.addEventListener('click',exportReports);
+ var importBtn=document.getElementById('ins-report-import');
+ var fileInput=document.getElementById('ins-report-file');
+ if(importBtn&&fileInput){
+  importBtn.addEventListener('click',function(){fileInput.click()});
+  fileInput.addEventListener('change',function(){
+   var file=fileInput.files&&fileInput.files[0];
+   if(file)importReportsFile(file,function(){fileInput.value=''});
+  });
+ }
+ Array.prototype.forEach.call(
+  document.querySelectorAll('[data-report-status]'),function(btn){
+   btn.addEventListener('click',function(){
+    setReportStatus(btn.getAttribute('data-report-id'),
+     btn.getAttribute('data-report-status'),btn);
+   });
+  });
+}
+function setReportStatus(id,status,btn){
+ var rec=null;
+ (reportsState.records||[]).forEach(function(r){if(r.id===id)rec=r});
+ if(!rec||!window.PMSReports)return;
+ if(btn)btn.disabled=true;
+ var msg=document.getElementById('ins-report-msg');
+ if(msg)msg.textContent='Saving…';
+ PMSReports.updateStatus(rec,status).then(function(result){
+  var updated=(result&&result.record)||rec;
+  updated.status=status;
+  reportsState.records=(reportsState.records||[]).map(function(r){
+   return r.id===updated.id?updated:r;
+  });
+  var label=REPORT_STATUS_LABELS[status]||status;
+  reportsState.msg=(result&&result.ok)
+   ?'Marked “'+(updated.school||REPORT_CATEGORY_LABELS[updated.category]||'report')
+    +'” as '+label+'.'
+   :'Status saved in this browser, but the endpoint did not accept it ('
+    +((result&&result.error)||'unknown error')+'). It shows as “Status not synced”.';
+  paintReports();
+ });
+}
+function exportReports(){
+ if(!window.PMSReports)return;
+ var list=PMSReports.cleanList(reportsState.records||[]);
+ var blob=new Blob([JSON.stringify(list,null,2)],{type:'application/json'});
+ var url=URL.createObjectURL(blob);
+ var a=document.createElement('a');
+ a.href=url;
+ a.download='pinmyschool-reports-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url)},1000);
+ reportsState.msg='Exported '+list.length+' report(s) as JSON.';
+ paintReports();
+}
+function importReportsFile(file,onDone){
+ if(!file||!window.PMSReports){if(onDone)onDone();return}
+ function finish(){if(onDone)onDone();paintReports()}
+ function handleText(text){
+  try{
+   var data=JSON.parse(String(text||''));
+   if(data&&!Array.isArray(data)&&data.id&&data.category)data=[data];
+   var list=PMSReports.parseList(data);
+   if(!list.length)throw new Error('No report records found in that file');
+   var res=PMSReports.importLocal(list);
+   if(PMSReports.isEndpoint()){
+    var remote=(reportsState.records||[]).filter(function(r){return !r._localOnly});
+    reportsState.records=PMSReports.mergeForDisplay(remote);
+    reportsState.msg='Imported '+res.total+' record(s) into this browser ('
+     +res.added+' new, '+res.updated+' updated). Imported records stay local '
+     +'unless they already exist on the endpoint.';
+   }else{
+    reportsState.records=PMSReports.loadLocal();
+    reportsState.msg='Imported '+res.total+' record(s) ('
+     +res.added+' new, '+res.updated+' updated).';
+   }
+  }catch(e){
+   reportsState.msg='Import failed: '+((e&&e.message)||e);
+  }
+  finish();
+ }
+ function readFailed(){
+  reportsState.msg='Import failed: could not read that file.';
+  finish();
+ }
+ if(file.text)file.text().then(handleText,readFailed);
+ else{
+  var reader=new FileReader();
+  reader.onload=function(){handleText(reader.result)};
+  reader.onerror=readFailed;
+  reader.readAsText(file);
+ }
+}
+
+var dashboardLoading=false;
+function renderDashboard(force){
+ if(!insightsRoot||dashboardLoading)return;
+ if(insightsTab==='reports'){renderReportsTab(force);return}
+ dashboardLoading=true;
+ insightsRoot.innerHTML=insightsHeaderHTML('analytics')
+  +'<p class="ins-progress" id="ins-progress" role="status">Loading counters…</p>'
+  +'<div id="ins-body"></div>';
+ bindInsightsHeader('analytics');
  var progress=document.getElementById('ins-progress');
  var body=document.getElementById('ins-body');
 
@@ -4176,7 +4541,9 @@ function renderDashboard(force){
       '<div id="ins-out-top"><p class="ins-empty">Loading per-school outbound clicks…</p></div>')
    +cardHTML('Help / Report categories',barsHTML([
       ['Info correction',v('help-correction')],['Request a school',v('help-request')],
-      ['Help / suggestion',v('help-suggestion')]],true))
+      ['Help / suggestion',v('help-suggestion')]],true)
+      +'<p class="ins-note">Individual submissions, with Done / No action needed '
+      +'triage, are in the <b>Reports</b> tab above.</p>')
    +cardHTML('Arrived from',barsHTML([
       ['Google',v('ref-google')],['WhatsApp',v('ref-whatsapp')],
       ['Direct / no referrer',v('ref-direct')],['Other sites',v('ref-other')]],true)
@@ -4232,6 +4599,201 @@ function loadRecordCounters(force,progress){
 if(location.hash==='#insights')showInsights();
 })();
 }
+
+/* =====================================================================
+   Help / Report JSON store
+   ---------------------------------------------------------------------
+   Every Help / Report submission becomes one JSON record:
+     {id, created_at, email, category, school, details, source, status}
+   category: "correction" | "request" | "suggestion"
+   status:   "new" | "done" | "no_action"   (triaged in Insights > Reports)
+
+   CONFIGURE: set REPORTS_ENDPOINT to a JSON collection URL to collect
+   submissions from every visitor. Contract when set:
+     POST   REPORTS_ENDPOINT          body: one report record (JSON)
+     GET    REPORTS_ENDPOINT          returns [record, ...] or {"reports":[...]}
+     PATCH  REPORTS_ENDPOINT/{id}     body: {"status":"done"} (triage),
+                                      or the full record (edited resubmit)
+
+   While REPORTS_ENDPOINT is empty the site is in LOCAL-ONLY mode: the
+   record is saved as JSON in the submitter's own browser
+   (localStorage "pms-reports-v1") and the visitor is asked to also send
+   it by email (mailto fallback). Insights > Reports then shows only
+   records saved or imported in the owner's browser. That is not global
+   storage and the UI says so; do not present it as an inbox.
+   ===================================================================== */
+var REPORTS_ENDPOINT='';
+window.PMSReports=(function(){
+ 'use strict';
+ var KEY='pms-reports-v1';
+ var STATUSES=['new','done','no_action'];
+ var CATEGORIES=['correction','request','suggestion'];
+ function endpoint(){return String(window.REPORTS_ENDPOINT||'').trim().replace(/\/+$/,'')}
+ function isEndpoint(){return !!endpoint()}
+ function makeId(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  return 'rpt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+ }
+ function normalize(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  var rec={
+   id:String(raw.id||makeId()),
+   created_at:String(raw.created_at||raw.createdAt||new Date().toISOString()),
+   email:String(raw.email||''),
+   category:CATEGORIES.indexOf(raw.category)>=0?raw.category:'suggestion',
+   school:String(raw.school||''),
+   details:(raw.details!=null?raw.details:(raw.message||'')),
+   source:String(raw.source||'import'),
+   status:STATUSES.indexOf(raw.status)>=0?raw.status:'new'
+  };
+  if(raw._localOnly)rec._localOnly=true;
+  if(raw._syncPending)rec._syncPending=true;
+  return rec;
+ }
+ function sortDesc(list){
+  return list.slice().sort(function(a,b){
+   return String(b.created_at).localeCompare(String(a.created_at))});
+ }
+ function loadLocal(){
+  try{
+   var v=JSON.parse(window.localStorage.getItem(KEY)||'[]');
+   if(!Array.isArray(v))return [];
+   return sortDesc(v.map(normalize).filter(Boolean));
+  }catch(e){return []}
+ }
+ function saveLocal(list){
+  try{
+   window.localStorage.setItem(KEY,JSON.stringify(
+    sortDesc((list||[]).map(normalize).filter(Boolean))));
+   return true;
+  }catch(e){return false}
+ }
+ function upsertLocal(record,allowReopen){
+  var rec=normalize(record);if(!rec)return null;
+  var found=false;
+  var list=loadLocal().map(function(r){
+   if(r.id!==rec.id)return r;
+   found=true;
+   /* A triaged status is never silently reopened by a resubmit/import;
+      only an explicit Reopen in Insights (allowReopen) may do that. */
+   if(!allowReopen&&r.status!=='new'&&rec.status==='new')rec.status=r.status;
+   return rec;
+  });
+  if(!found)list.push(rec);
+  return saveLocal(list)?rec:null;
+ }
+ function clean(record){
+  var r=normalize(record);if(!r)return null;
+  delete r._localOnly;delete r._syncPending;
+  return r;
+ }
+ function cleanList(list){return sortDesc((list||[]).map(clean).filter(Boolean))}
+ function parseList(data){
+  var arr=Array.isArray(data)?data:(data&&(data.reports||data.data||data.items));
+  if(!Array.isArray(arr))throw new Error('Endpoint did not return a JSON list of reports');
+  return sortDesc(arr.map(normalize).filter(Boolean));
+ }
+ function fetchRemote(){
+  return fetch(endpoint(),{headers:{'Accept':'application/json'}})
+   .then(function(res){
+    if(!res.ok)throw new Error('Reports endpoint returned '+res.status);
+    return res.json();
+   }).then(parseList);
+ }
+ /* Endpoint records plus anything only this browser holds (failed posts,
+    imports, unsynced triage), so nothing silently disappears. */
+ function mergeForDisplay(remote){
+  var byId={},out=[];
+  (remote||[]).forEach(function(r){
+   var rec=normalize(r);
+   if(rec){byId[rec.id]=rec;out.push(rec)}
+  });
+  loadLocal().forEach(function(local){
+   var existing=byId[local.id];
+   if(!existing){local._localOnly=true;out.push(local)}
+   else if(local._syncPending){
+    existing.status=local.status;existing._syncPending=true;
+   }
+  });
+  return sortDesc(out);
+ }
+ function submit(record,isUpdate){
+  var rec=normalize(record);
+  if(!rec)return Promise.resolve({ok:false,mode:isEndpoint()?'endpoint':'local',
+   savedLocal:false,error:'Invalid report'});
+  /* Always keep the JSON copy in this browser first, so nothing is lost
+     if the endpoint is unreachable or not configured. */
+  var saved=upsertLocal(rec);if(saved)rec=saved;
+  if(!isEndpoint())
+   return Promise.resolve({ok:!!saved,mode:'local',savedLocal:!!saved,record:rec});
+  var url=isUpdate?endpoint()+'/'+encodeURIComponent(rec.id):endpoint();
+  return fetch(url,{method:isUpdate?'PATCH':'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(clean(rec)),keepalive:true})
+   .then(function(res){
+    if(!res.ok)throw new Error('Reports endpoint returned '+res.status);
+    delete rec._localOnly;delete rec._syncPending;upsertLocal(rec);
+    return {ok:true,mode:'endpoint',savedLocal:true,record:rec};
+   })
+   .catch(function(err){
+    rec._localOnly=true;upsertLocal(rec);
+    return {ok:false,mode:'endpoint',savedLocal:true,record:rec,
+     error:String((err&&err.message)||err)};
+   });
+ }
+ function updateStatus(record,status){
+  var rec=normalize(record);
+  if(!rec||STATUSES.indexOf(status)<0)
+   return Promise.resolve({ok:false,error:'Invalid status'});
+  rec.status=status;
+  if(!isEndpoint()||rec._localOnly){
+   delete rec._syncPending;upsertLocal(rec,true);
+   return Promise.resolve({ok:true,mode:'local',record:rec});
+  }
+  return fetch(endpoint()+'/'+encodeURIComponent(rec.id),{method:'PATCH',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({status:status})})
+   .then(function(res){
+    if(!res.ok)throw new Error('Reports endpoint returned '+res.status);
+    delete rec._syncPending;upsertLocal(rec,true);
+    return {ok:true,mode:'endpoint',record:rec};
+   })
+   .catch(function(err){
+    rec._syncPending=true;upsertLocal(rec,true);
+    return {ok:false,mode:'endpoint',record:rec,
+     error:String((err&&err.message)||err)};
+   });
+ }
+ function importLocal(list){
+  var incoming=(list||[]).map(normalize).filter(Boolean);
+  var existing={},added=0,updated=0;
+  loadLocal().forEach(function(r){existing[r.id]=1});
+  incoming.forEach(function(rec){
+   if(existing[rec.id])updated++;else{added++;existing[rec.id]=1}
+   upsertLocal(rec);
+  });
+  return {added:added,updated:updated,total:incoming.length};
+ }
+ function detailsText(record){
+  var d=record?record.details:'';
+  if(d==null)return '';
+  if(typeof d==='string')return d;
+  if(typeof d==='object'){
+   if(d.summary)return String(d.summary);
+   return Object.keys(d).filter(function(k){return d[k]!=null&&d[k]!==''})
+    .map(function(k){
+     var v=d[k];
+     return k.replace(/_/g,' ')+': '+(typeof v==='object'?JSON.stringify(v):String(v));
+    }).join('\n');
+  }
+  return String(d);
+ }
+ return {endpoint:endpoint,isEndpoint:isEndpoint,makeId:makeId,normalize:normalize,
+  loadLocal:loadLocal,saveLocal:saveLocal,upsertLocal:upsertLocal,cleanList:cleanList,
+  parseList:parseList,fetchRemote:fetchRemote,mergeForDisplay:mergeForDisplay,
+  submit:submit,updateStatus:updateStatus,importLocal:importLocal,
+  detailsText:detailsText,STATUSES:STATUSES,CATEGORIES:CATEGORIES,LOCAL_KEY:KEY};
+})();
 /* Bootstrap: load JSON data, then start the app. Works from repo root and dist/. */
 (function(){
   var base=document.currentScript?new URL('../',document.currentScript.src):new URL('.',location.href);
