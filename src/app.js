@@ -445,14 +445,14 @@ updateSavedUI();
 function searchText(s){
  if(s._search)return s._search;
  var p=s.profile||{},m=p.management||{};
- s._search=(s.school_name+' '+s.campus_branch+' '+s.area+' '+s.zone+' '+GROUP[s.group]+' '
+ s._search=(s.school_name+' '+s.campus_branch+' '+(s.city||'Ahmedabad')+' '+s.area+' '+s.zone+' '+GROUP[s.group]+' '
   +s.boards.map(function(b){return BOARD[b]}).join(' ')+' '+tagsOf(s).join(' ')+' '
   +(m.principal||'')+' '+(m.trust_or_group||'')+' '+areaCat(s)+' admissions-'+admStatusGroup(s).replace('_','-')+'-2027-28 admissions '+admStatusGroup(s).replace('_',' ')+' 2027-28').toLowerCase();
  return s._search;
 }
 function applyFilters(keepShown){
  if(mode==='preschools'){applyPreFilters(keepShown);return}
- var q=$('q').value.trim().toLowerCase(),tag=normTag($('tagq').value),p=$('ped').value,b=$('board').value,z=$('zone').value,
+ var q=$('q').value.trim().toLowerCase(),tag=normTag($('tagq').value),p=$('ped').value,b=$('board').value,z=$('zone').value,city=$('city')?$('city').value:'all',
  ac=$('areacat').value,fee=+$('fee').value,rat=+$('rating').value,adm=$('adm2728')?$('adm2728').value:'all';
  filtered=DATA.filter(function(s){
   if(savedOnly&&!isSaved(s))return false;
@@ -462,6 +462,7 @@ function applyFilters(keepShown){
   if(adm!=='all'&&admStatusGroup(s)!==adm)return false;
   if(b!=='all'&&s.boards.indexOf(b)<0)return false;
   if(z!=='all'&&s.zone!==z)return false;
+  if(city!=='all'&&(s.city||'Ahmedabad')!==city)return false;
   if(ac!=='all'&&areaCat(s)!==ac)return false;
   if(fee>0){if(s.fee_class_1_inr_annual==null){if(!$('incfee').checked)return false}else if(s.fee_class_1_inr_annual>fee)return false}
   if(rat>0){if(s.google_rating==null){if(!$('incrating').checked)return false}else if(s.google_rating<rat)return false}
@@ -1026,7 +1027,7 @@ function mapsQueryFor(rec){
  var name=cleanMapsPart(rec.school_name||rec.preschool_name);
  var area=cleanMapsPart(rec.area||rec.branch_area).split(' - ')[0].trim();
  var addr=rec.full_address||rec.address||'';
- var city=/gandhinagar/i.test(area+' '+addr)?'Gandhinagar':'Ahmedabad';
+ var city=s.city||(/gandhinagar/i.test(area+' '+addr)?'Gandhinagar':'Ahmedabad');
  var parts=[name];
  if(area&&name.toLowerCase().indexOf(area.toLowerCase())<0)parts.push(area);
  if(parts.join(', ').toLowerCase().indexOf(city.toLowerCase())<0)parts.push(city);
@@ -1362,10 +1363,10 @@ function renderCharts(){
   +'<div class="chartcard"><h3>Rating vs Class 1 fee</h3>'+scatter
   +'<p class="small">'+both.length+' of '+n+' schools with both values.</p></div>';
 }
-['q','tagq','ped','board','zone','areacat','fee','rating','adm2728','sort','incfee','incrating'].forEach(function(id){
+['q','tagq','ped','board','city','zone','areacat','fee','rating','adm2728','sort','incfee','incrating'].forEach(function(id){
  $(id).addEventListener('input',function(){applyFilters()});$(id).addEventListener('change',function(){applyFilters()})});
 $('reset').addEventListener('click',function(){
- $('q').value='';$('tagq').value='';$('ped').value='all';$('board').value='all';$('zone').value='all';
+ $('q').value='';$('tagq').value='';$('ped').value='all';$('board').value='all';if($('city'))$('city').value='all';$('zone').value='all';
  $('areacat').value='all';$('fee').value='0';$('rating').value='0';$('adm2728').value='all';$('sort').value='ped';
  $('incfee').checked=true;$('incrating').checked=true;applyFilters()});
 $('showmore').addEventListener('click',function(){shownCount+=24;renderCards()});
@@ -1893,7 +1894,7 @@ quizRender();
  syncToggle();
  /* Active-filter chips with per-chip clear + clear all */
  var SCHOOL_F=[['q','Search',''],['tagq','Tag',''],['ped','Pedagogy','all'],
-  ['board','Board','all'],['zone','Zone','all'],['areacat','Neighbourhood','all'],['fee','Class 1 fee ≤','0'],
+  ['board','Board','all'],['city','City','all'],['zone','Zone','all'],['areacat','Neighbourhood','all'],['fee','Class 1 fee ≤','0'],
   ['rating','Rating ≥','0'],['adm2728','Admissions 2027-28','all']];
  var PRE_F=[['preq','Search',''],['pretag','Tag',''],['prechain','Chain','all'],['preprog','Programme','all'],
   ['preped','Pedagogy','all'],['preunique','Environment','all'],['prezone','Zone','all'],['preday','Daycare','all'],['preadm2728','Admissions 2027-28','all']];
