@@ -1,0 +1,5 @@
+# India school portals: scraping research (2026-12-29)
+Verdict: lead-only for all; licensed/partnership if data wanted; official primary sources for published facts. No public API found at PickMySchool, SchoolMyKids, Edustoke, Ezyschooling, Skoodos, EducationWorld, JustDial.
+Explicit anti-scrape terms: SchoolMyKids (spiders/scrapers/data-mining bulk-harvest ban), Edustoke (spider/crawl/scrape ban), EducationWorld (robot/spider ban), JustDial (data mining/scraping/competing listing product ban), IndiaMART (systematic retrieval ban). PickMySchool/Ezyschooling no ban found, silence != licence. Skoodos robots contradictory treat disallow. SchoolWiser/SchoolDirectory defunct, Vidyalaya ERP private, Schoolkhoj unverified.
+Quality: Ezyschooling best methodology, PickMySchool clean but fee coverage minority, SchoolMyKids/Edustoke headline counts irreconcilable, Skoodos pay-to-display, JustDial messy, EducationWorld perception rankings.
+Use: discovery leads + gap detection only, verify official; outreach Skoodos/EducationWorld/Ezyschooling for licence.

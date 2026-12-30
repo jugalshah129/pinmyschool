@@ -59,6 +59,7 @@ function page({ title, desc, path, body, jsonld }) {
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<meta name="robots" content="index,follow,noai,noimageai">
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PinMySchool">
@@ -69,7 +70,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 </head><body><div class="wrap">
 <header style="padding:18px 0"><a href="${path.includes('/') ? '../../' : ''}"><b>PinMySchool</b> — Find the right school near you</a></header>
 ${body}
-<footer style="padding:28px 0" class="small">PinMySchool · 312 schools · 298 preschools · Verify fees, affiliation and admissions directly with the school.</footer>
+<footer style="padding:28px 0" class="small">PinMySchool · 312 schools · 298 preschools · Verify fees, affiliation and admissions directly with the school. <a href="${path.includes('/') ? '../../' : ''}terms/">Terms</a> · No scraping or data mining.</footer>
 </div></body></html>`;
 }
 const facts = rows => `<table>${rows.map(([k, v]) => `<tr><th style="text-align:left;padding:6px 12px 6px 0">${esc(k)}</th><td style="padding:6px 0">${v}</td></tr>`).join('')}</table>`;
@@ -200,6 +201,41 @@ for (const l of landings) { urls.push(`${SITE}/${l.path}`); write(join(l.path, '
 /* sitemap + robots */
 writeFileSync(join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(dist, 'robots.txt'), `# PinMySchool: search indexing of public pages welcome. Bulk harvesting prohibited by Terms: ${SITE}/terms/
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /trap/
+
+User-agent: Googlebot
+User-agent: Bingbot
+Allow: /
+Disallow: /trap/
+
+# AI training crawlers: no access
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: Bytespider
+Disallow: /
+
+# AI search crawlers: public pages yes, bulk data files no
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /data/
+Disallow: /trap/
+
+Sitemap: ${SITE}/sitemap.xml
+`);
+/* Terms + honeypot trap (noindex; only automated crawlers following hidden links reach it) */
+write(join('terms','index.html'), page({title:'Terms of Use | PinMySchool',desc:'PinMySchool terms: personal parent use only; automated scraping, spiders, data mining and bulk harvesting prohibited.',path:'terms/',body:`<h1>Terms of Use</h1><p>Last updated 29 December 2026.</p><h2>Personal use</h2><p>PinMySchool is provided free for parents and guardians researching schools and preschools for their own family. You may view, search, compare and save listings, and share links to individual pages.</p><h2>No scraping or data mining</h2><p>You must not, without prior written permission:</p><ul><li>use automated spiders, scrapers, crawlers, bots, data-mining tools or similar technology to access, copy, harvest or monitor any part of PinMySchool, including our school and preschool database, data files, pages, images or text;</li><li>bulk-download, reproduce, republish, resell or create a competing database, directory, API or product from PinMySchool content or compiled data;</li><li>use PinMySchool content or data to train, fine-tune or evaluate artificial-intelligence or machine-learning models;</li><li>circumvent rate limits, access controls or technical measures, or overload the service;</li><li>remove copyright, attribution or source notices.</li></ul><p>Search engines may index public pages in accordance with our robots.txt. That permission does not extend to bulk harvesting of the underlying database or data files.</p><h2>Our compilation</h2><p>Individual facts belong to their respective sources, but PinMySchool's selection, verification, classification, organisation, summaries, tags, scores and presentation are our compilation and intellectual property.</p><h2>Accuracy</h2><p>Fees, admissions, affiliation, ratings and facilities change. Verify directly with the school before deciding or paying. PinMySchool is not a school, board or admissions agent and does not guarantee admission.</p><h2>Enforcement</h2><p>We may block automated access, and pursue remedies available under Indian law, including the Information Technology Act, 2000 and the Copyright Act, 1957, for unauthorised bulk harvesting or reproduction.</p><h2>Licensing</h2><p>For data licensing, API access or partnership, contact PinMySchool through the Help / Report option on the home page.</p>`}));
+write(join('trap','index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noai,noimageai"><title>PinMySchool</title></head><body><p>Automated access to PinMySchool data is prohibited by our <a href="../terms/">Terms of Use</a>.</p><!-- canary: pms-trap-2026 --></body></html>`);
 
 console.log(`Built dist/: app + ${schools.length} school pages + ${preschools.length} preschool pages + ${landings.length} landing pages + sitemap (${urls.length} URLs)`);
