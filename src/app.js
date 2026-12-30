@@ -1159,7 +1159,10 @@ function schoolPageHTML(s){
  +[1,3,6,10].map(function(c){return '<tr><td>Class '+c+'</td><td>'+inr(s['fee_class_'+c+'_inr_annual'])+'</td><td>'+(s['fee_class_'+c+'_inr_annual']==null?'—':esc(feeYearLabel(s)))+'</td></tr>'}).join('')+'</table>'
  +'<p class="small">Latest available verified fee shown; fee year is stated with every amount, or marked “year not stated” where the source did not give one.</p>'
  +feeChart(s)
- +'<p><b>Fee year:</b> '+txt(s.fee_academic_year)+'<br><b>Includes/excludes:</b> '+txt(s.fee_includes_excludes)
+ +'<p><b>Fee year:</b> '+txt(s.fee_academic_year)
+ +(s.fee_source_label?'<br><b>Source:</b> '+esc(s.fee_source_label):'')
+ +(function(){if(!s.fee_board_frc)return '';var m={'GSHSEB':'gseb','CBSE':'cbse','ICSE / CISCE':'icse','IB':'intl','Cambrige':'intl','Cambridge':'intl'}[s.fee_board_frc];return (m&&(s.boards||[]).indexOf(m)>=0)?'':'<br><b>Board as per FRC:</b> '+esc(s.fee_board_frc)})()
+ +'<br><b>Includes/excludes:</b> '+txt(s.fee_includes_excludes)
  +'<br><b>Confidence:</b> '+txt(s.fee_confidence)+srcLink(s.fee_source_url,'fee source')
  +(s.fee_trend_note?'<br><b>Fee note:</b> '+esc(s.fee_trend_note):'')+'</p></details>'
  +'<details id="sec-pedagogy"><summary>Curriculum &amp; pedagogy</summary><p>'+txt(s.curriculum_pedagogy)+'</p>'

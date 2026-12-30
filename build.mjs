@@ -123,6 +123,8 @@ ${s.profile?.about_school ? `<p>${esc(s.profile.about_school)}</p>` : ''}
       ['Pedagogy', esc(schoolPed(s))],
       ['Class 1 fee (annual)', fee1 == null ? NV : inr(fee1) + ` (${esc(feeYear(s.fee_academic_year))})`],
       ['Fee year (full source note)', txt(s.fee_academic_year)],
+      ...(s.fee_source_label ? [['Fee source', esc(s.fee_source_label)]] : []),
+      ...(s.fee_board_frc && !({GSHSEB:'gseb',CBSE:'cbse','ICSE / CISCE':'icse',IB:'intl',Cambrige:'intl',Cambridge:'intl'}[s.fee_board_frc] && (s.boards||[]).includes({GSHSEB:'gseb',CBSE:'cbse','ICSE / CISCE':'icse',IB:'intl',Cambrige:'intl',Cambridge:'intl'}[s.fee_board_frc])) ? [['Board as per FRC', esc(s.fee_board_frc)]] : []),
       ['Class 3 / 6 / 10 fees', [s.fee_class_3_inr_annual, s.fee_class_6_inr_annual, s.fee_class_10_inr_annual].map(v => v == null ? NV : inr(v) + ` (${esc(feeYear(s.fee_academic_year))})`).join(' / ')],
       ['Google rating', rating(s)],
       ['Address', txt(s.full_address)],
