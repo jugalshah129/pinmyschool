@@ -44,6 +44,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const inr = n => n == null ? NV : '₹' + Number(n).toLocaleString('en-IN');
 const txt = v => (v == null || v === '') ? NV : esc(v);
 const rating = r => r.google_rating == null ? NV : `★ ${r.google_rating} (${r.google_review_count ?? '?'} reviews)`;
+const feeYear = raw => { if (!raw || /not stated|unspecified/i.test(String(raw))) return 'year not stated';
+  const m = String(raw).match(/(20\d{2})\s*[-–/]\s*(\d{2,4})/); if (!m) return 'year not stated';
+  return m[1] + '-' + (m[2].length === 4 ? m[2].slice(2) : m[2]) + (/provisional|proposed/i.test(String(raw)) ? ' provisional' : ''); };
 const schoolPed = s => s.pedagogy_audit?.new_tier === 'A' ? 'Unique pedagogy' : 'Mainstream';
 const PED_RULES = [['Montessori',/montessori/i],['Reggio Emilia',/reggio/i],['Waldorf',/waldorf|steiner/i],['Finnish',/finnish/i],['HighScope',/highscope/i],['Multiple Intelligences',/multiple[ -]intelligence/i],['RIE',/\bRIE\b/],['Nature-based',/nature-based|forest|nature as classroom|nature-rooted/i],['Inclusive',/inclusive|neurodiverse/i],['EYFS',/eyfs/i],['Design thinking',/i can|design-thinking/i],['Play-based',/play-based|playway|play-way|play\/exploration|play experiential|play-centred|play centre|authentic play|play-led|play\/project|play & discovery|play blend/i]];
 const FRANCHISE_PED = [[/heureka/i,'EuroKids Heureka'],[/pentemind/i,'Kidzee Pentemind'],[/\bsprout\b/i,'Bachpan SPROUT'],[/intelli-c/i,'FirstCry Intelli-C'],[/\bbloom\b/i,'Little Millennium BLOOM'],[/kiducation/i,'Podar Kiducation'],[/\be4\b/i,'Rangoli E4'],[/3h approach|h3 3h/i,'H3 3H'],[/shemedumax/i,'Shemrock ShemEduMAX'],[/klayedge/i,'KLAY KLAYEdge'],[/ican learning/i,'Kangaroo Kids iCan'],[/joyjumperz/i,'JoyJumperz'],[/acmes/i,'Makoons ACMES'],[/i-cube/i,'Shanti Juniors I-Cube'],[/edumeta/i,'eduMETA'],[/a-s-k/i,'Little Genius A-S-K'],[/e3 pedagogical/i,'Nurtureland E3']];
@@ -102,7 +105,7 @@ for (const s of schools) {
   urls.push(`${SITE}/${path}`);
   write(join(path, 'index.html'), page({
     title: `${name} ${s.area} Ahmedabad — Fees, Board, Admissions | PinMySchool`,
-    desc: `${name} in ${s.area}, Ahmedabad. Board: ${s.board_affiliation}. Class 1 fee: ${fee1 == null ? NV.toLowerCase() : inr(fee1) + '/year'}. Pedagogy: ${schoolPed(s)}. Rating, admissions and contact on PinMySchool.`,
+    desc: `${name} in ${s.area}, Ahmedabad. Board: ${s.board_affiliation}. Class 1 fee: ${fee1 == null ? NV.toLowerCase() : inr(fee1) + '/year (' + feeYear(s.fee_academic_year) + ')'}. Pedagogy: ${schoolPed(s)}. Rating, admissions and contact on PinMySchool.`,
     path,
     jsonld: {
       '@context': 'https://schema.org', '@type': 'School', name,
@@ -118,8 +121,9 @@ ${s.profile?.about_school ? `<p>${esc(s.profile.about_school)}</p>` : ''}
 <h2>Key facts</h2>${facts([
       ['Board', txt(s.board_affiliation)],
       ['Pedagogy', esc(schoolPed(s))],
-      ['Class 1 fee (annual)', inr(fee1) + (s.fee_academic_year ? ` (${esc(s.fee_academic_year)})` : '')],
-      ['Class 3 / 6 / 10 fees', [s.fee_class_3_inr_annual, s.fee_class_6_inr_annual, s.fee_class_10_inr_annual].map(inr).join(' / ')],
+      ['Class 1 fee (annual)', fee1 == null ? NV : inr(fee1) + ` (${esc(feeYear(s.fee_academic_year))})`],
+      ['Fee year (full source note)', txt(s.fee_academic_year)],
+      ['Class 3 / 6 / 10 fees', [s.fee_class_3_inr_annual, s.fee_class_6_inr_annual, s.fee_class_10_inr_annual].map(v => v == null ? NV : inr(v) + ` (${esc(feeYear(s.fee_academic_year))})`).join(' / ')],
       ['Google rating', rating(s)],
       ['Address', txt(s.full_address)],
       ['Phone', txt(contact.phone)],
@@ -154,7 +158,7 @@ for (const p of preschools) {
       ['Programmes', txt((p.programmes || []).join(', '))],
       ['Pedagogy', esc(prePed(p))],
       ['Pedagogy detail', txt(p.pedagogy)],
-      ['Fees', fee == null ? NV : inr(fee) + (p.fees?.annual ? '/year' : '/month')],
+      ['Fees', fee == null ? NV : inr(fee) + (p.fees?.annual ? '/year' : '/month') + ` (${esc(feeYear(p.fees?.year))})`],
       ['Teacher-student ratio', txt(p.teacher_student_ratio)],
       ['Class strength', txt(p.class_strength)],
       ['Timings', txt(p.session_timings)],
@@ -169,7 +173,7 @@ for (const p of preschools) {
 }
 
 /* landing pages */
-const schoolList = list => `<ul>${list.map(s => `<li><a href="../schools/${s.slug}/">${esc(s.school_name)}${s.campus_branch ? ', ' + esc(s.campus_branch) : ''}</a> — ${esc(s.area)} · Class 1 fee ${inr(s.fee_class_1_inr_annual)} · ${rating(s)}</li>`).join('')}</ul>`;
+const schoolList = list => `<ul>${list.map(s => `<li><a href="../schools/${s.slug}/">${esc(s.school_name)}${s.campus_branch ? ', ' + esc(s.campus_branch) : ''}</a> — ${esc(s.area)} · Class 1 fee ${s.fee_class_1_inr_annual == null ? NV : inr(s.fee_class_1_inr_annual) + ' (' + esc(feeYear(s.fee_academic_year)) + ')'} · ${rating(s)}</li>`).join('')}</ul>`;
 const landings = [
   {
     path: 'best-schools-in-ahmedabad/',

@@ -99,8 +99,14 @@ function persistSaved(){try{window.localStorage.setItem(SAVED_KEY,JSON.stringify
 function feeOfRec(r){if(r.isPre){var f=r.fees||{};
   if(f.annual!=null)return f.annual;if(f.monthly!=null)return f.monthly*12;return null}
  return r.fee_class_1_inr_annual}
+function feeYearLabel(r){var raw=r.isPre?((r.fees||{}).year):r.fee_academic_year;
+ if(!raw||/not stated|unspecified/i.test(String(raw)))return 'year not stated';
+ var m=String(raw).match(/(20\d{2})\s*[-–/]\s*(\d{2,4})/);
+ if(!m)return 'year not stated';
+ var y=m[1]+'-'+(m[2].length===4?m[2].slice(2):m[2]);
+ return y+(/provisional|proposed/i.test(String(raw))?' provisional':'')}
 function feeLabelRec(r){var f=feeOfRec(r);
- return f==null?'Fee not publicly verified':'₹'+Number(f).toLocaleString('en-IN')+' / year'}
+ return f==null?'Fee not publicly verified':'₹'+Number(f).toLocaleString('en-IN')+' / year ('+feeYearLabel(r)+')'}
 function boardPedLabel(r){return r.isPre?prePedagogy(r).chips.join(' · ')
  :r.boards.map(function(b){return BOARD[b]}).join(' / ')}
 function bookmarkBtnHTML(r,cls){
@@ -708,7 +714,7 @@ function cardHTML(s,i){
  +(flags.length?'<p class="riskline">'+ico('alert')+'<span>'+esc(flags[0].split(':')[0])+' — see home page</span></p>':'')
  +'<div class="facts">'
  +fact('book','Board',s.boards.map(function(b){return BOARD[b]}).join(' / '))
- +fact('rupee','Class 1 fee / year',inr(s.fee_class_1_inr_annual))
+ +fact('rupee','Class 1 fee / year',s.fee_class_1_inr_annual==null?inr(null):inr(s.fee_class_1_inr_annual)+' <span class="small">('+esc(feeYearLabel(s))+')</span>')
  +fact('star','Google rating',rating(s))
  +fact('pin','Neighbourhood',esc(areaCat(s)))
  +'</div>'
@@ -1053,7 +1059,7 @@ function feeChart(s){
  var dots=pts.map(function(p){return '<circle cx="'+X(p.i)+'" cy="'+Y(p.v)+'" r="5" fill="var(--acc2)"/>'
   +'<text x="'+X(p.i)+'" y="'+(Y(p.v)-11)+'" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">₹'+Math.round(p.v/1000)+'k</text>'}).join('');
  var axis=cls.map(function(c,i){return '<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="13" fill="var(--mut)">Class '+c+(vals[i]==null?' (n/v)':'')+'</text>'}).join('');
- return '<svg class="feechart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Fee progression chart plotting only verified fees: '+pts.map(function(p){return 'Class '+p.c+' ₹'+p.v.toLocaleString('en-IN')}).join(', ')+'">'
+ return '<svg class="feechart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Fee progression chart plotting only verified fees: '+pts.map(function(p){return 'Class '+p.c+' ₹'+p.v.toLocaleString('en-IN')+' ('+feeYearLabel(s)+')'}).join(', ')+'">'
   +'<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="var(--line)"/>'
   +'<text x="6" y="'+(T+4)+'" font-size="12" fill="var(--mut)">₹'+Math.round(max/1000)+'k</text>'+seg+dots+axis+'</svg>'
   ;
@@ -1078,7 +1084,7 @@ function derived(s){
  var hl=[cleanTierText(a.pedagogy_label)+' ('+schoolPedLabel(s)+')',
   'Board: '+trunc(s.board_affiliation,150)+' · Classes: '+trunc(s.classes_offered,80),
   s.area+' · '+areaCat(s).toLowerCase()+(s.google_rating!=null?' · ★ '+s.google_rating+' from '+s.google_review_count+' reviews':' · no rating found'),
-  s.fee_class_1_inr_annual!=null?'Class 1 fee ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+' ('+(s.fee_academic_year||'year as sourced')+')':'Class 1 fee not publicly verified — ask for the written fee card'];
+  s.fee_class_1_inr_annual!=null?'Class 1 fee ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+' ('+feeYearLabel(s)+')':'Class 1 fee not publicly verified — ask for the written fee card'];
  if(s.awards_or_rankings)hl.push('Recognition: '+trunc(s.awards_or_rankings,170));
  return {highlights:hl,
   pros:[s.parent_review_positive_paraphrase?('Parents (paraphrased): '+trunc(s.parent_review_positive_paraphrase,230)):null,
@@ -1109,7 +1115,7 @@ function schoolPageHTML(s){
  +'<p>'+schoolPedChip(s)
  +s.boards.map(function(b){return '<span class="chip">'+BOARD[b]+'</span>'}).join('')+evidenceBadge(s)+'</p>'
  +'<div class="bigstats"><div><div class="n">'+(s.google_rating==null?'—':'★ '+Number(s.google_rating).toFixed(2).replace(/0$/,''))+'</div><div class="l">'+(s.google_rating==null?'No Google/Places rating found':s.google_review_count+' reviews')+'</div></div>'
- +'<div><div class="n">'+(s.fee_class_1_inr_annual==null?'—':'₹'+Math.round(s.fee_class_1_inr_annual/1000)+'k')+'</div><div class="l">Class 1 fee '+(s.fee_class_1_inr_annual==null?'not publicly verified':'per year, '+(s.fee_academic_year||'year as sourced'))+'</div></div>'
+ +'<div><div class="n">'+(s.fee_class_1_inr_annual==null?'—':'₹'+Math.round(s.fee_class_1_inr_annual/1000)+'k')+'</div><div class="l">Class 1 fee '+(s.fee_class_1_inr_annual==null?'not publicly verified':'per year, '+feeYearLabel(s))+'</div></div>'
  +'<div><div class="n">'+(ad.nursery_available===true?'Yes':ad.nursery_available===false?'No':'—')+'</div><div class="l">Nursery '+(ad.nursery_available==null?'not publicly verified':'available')+'</div></div>'
  +'<div><div class="n" style="font-size:20px;line-height:1.25">'+esc(areaCat(s))+'</div><div class="l">Neighbourhood · '+esc(s.zone)+' zone</div></div></div>'
  +'<div class="tagrow">'+tagChips(s)+'</div>'
@@ -1149,8 +1155,9 @@ function schoolPageHTML(s){
  +'</table>'
  +'<h3>Admission steps</h3>'+bullets(ad.admission_steps)
  +'<h3>Documents required</h3>'+bullets(ad.documents_required)+'</details>'
- +'<details id="sec-fees"><summary>Fees (annual, INR)</summary><table><tr><th>Class</th><th>Annual fee</th></tr>'
- +[1,3,6,10].map(function(c){return '<tr><td>Class '+c+'</td><td>'+inr(s['fee_class_'+c+'_inr_annual'])+'</td></tr>'}).join('')+'</table>'
+ +'<details id="sec-fees"><summary>Fees (annual, INR · '+esc(feeYearLabel(s))+')</summary><table><tr><th>Class</th><th>Annual fee</th><th>Fee year</th></tr>'
+ +[1,3,6,10].map(function(c){return '<tr><td>Class '+c+'</td><td>'+inr(s['fee_class_'+c+'_inr_annual'])+'</td><td>'+(s['fee_class_'+c+'_inr_annual']==null?'—':esc(feeYearLabel(s)))+'</td></tr>'}).join('')+'</table>'
+ +'<p class="small">Latest available verified fee shown; fee year is stated with every amount, or marked “year not stated” where the source did not give one.</p>'
  +feeChart(s)
  +'<p><b>Fee year:</b> '+txt(s.fee_academic_year)+'<br><b>Includes/excludes:</b> '+txt(s.fee_includes_excludes)
  +'<br><b>Confidence:</b> '+txt(s.fee_confidence)+srcLink(s.fee_source_url,'fee source')
@@ -1253,10 +1260,10 @@ function prePageHTML(p){
  +row('Hygiene',txt(fac.hygiene))
  +row('AC classrooms',txt(fac.ac_classrooms))+'</table></details>'
  +'<details id="sec-pre-fees"><summary>Fees</summary><table>'
- +row('Monthly fee',feeVal(f.monthly))
- +row('Annual fee',feeVal(f.annual))
- +row('Admission fee',feeVal(f.admission_fee))
- +row('Fee year',txt(f.year))
+ +row('Monthly fee',f.monthly==null?feeVal(null):feeVal(f.monthly)+' ('+esc(feeYearLabel(p))+')')
+ +row('Annual fee',f.annual==null?feeVal(null):feeVal(f.annual)+' ('+esc(feeYearLabel(p))+')')
+ +row('Admission fee',f.admission_fee==null?feeVal(null):feeVal(f.admission_fee)+' ('+esc(feeYearLabel(p))+')')
+ +row('Fee year',f.year?txt(f.year):'Year not stated')
  +row('Inclusions',txt(f.inclusions))+'</table>'
  +(f.notes?'<p><b>Fee note:</b> '+esc(f.notes)+'</p>':'')
  +'<p class="small">Ask for the written fee card with inclusions, refund terms and annual escalation.</p></details>'
@@ -1350,7 +1357,7 @@ function renderCharts(){
   scatter='<svg class="feechart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Scatter of Google rating against Class 1 fee for '+both.length+' schools">'
    +[3.5,4,4.5,5].map(function(r){return '<line x1="'+L+'" y1="'+Y(r)+'" x2="'+(W-R)+'" y2="'+Y(r)+'" stroke="var(--line)"/><text x="4" y="'+(Y(r)+4)+'" font-size="12" fill="var(--mut)">'+r.toFixed(1)+'</text>'}).join('')
    +both.map(function(s){var small=(s.google_review_count||0)<20;
-     return '<circle cx="'+X(s.fee_class_1_inr_annual)+'" cy="'+Y(Math.min(5,Math.max(3.4,s.google_rating)))+'" r="'+(small?4:6)+'" fill="'+(s.pedagogy_audit.new_tier==='A'?'#0f7a4d':'#8a8378')+'" fill-opacity="'+(small?0.45:0.85)+'"><title>'+esc(s.school_name)+' — ★'+s.google_rating+' ('+s.google_review_count+' reviews), Class 1 ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+'</title></circle>'}).join('')
+     return '<circle cx="'+X(s.fee_class_1_inr_annual)+'" cy="'+Y(Math.min(5,Math.max(3.4,s.google_rating)))+'" r="'+(small?4:6)+'" fill="'+(s.pedagogy_audit.new_tier==='A'?'#0f7a4d':'#8a8378')+'" fill-opacity="'+(small?0.45:0.85)+'"><title>'+esc(s.school_name)+' — ★'+s.google_rating+' ('+s.google_review_count+' reviews), Class 1 ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+' ('+feeYearLabel(s)+')</title></circle>'}).join('')
    +'<text x="'+L+'" y="'+(H-10)+'" font-size="12" fill="var(--mut)">Class 1 fee → (max ₹'+Math.round(fmax/1000)+'k)</text>'
    +'<text x="'+(W-R)+'" y="'+(H-10)+'" text-anchor="end" font-size="12" fill="var(--mut)">★ rating</text></svg>'
    +'<p class="small">Faded dots rest on fewer than 20 reviews.</p>';
@@ -1359,7 +1366,7 @@ function renderCharts(){
   '<div class="chartcard"><h3>Board mix</h3>'+barRows(boardPairs)+'</div>'
   +'<div class="chartcard"><h3>Pedagogy mix</h3>'+barRows(pedPairs,['#0f7a4d','#8a8378'])+'</div>'
   +'<div class="chartcard"><h3>Class 1 fee distribution</h3>'+barRows(binPairs)
-  +'<p class="small">'+fees.length+' of '+n+' schools with a published Class 1 fee.</p></div>'
+  +'<p class="small">'+fees.length+' of '+n+' schools with a published Class 1 fee. Latest available fee per school; years vary — each card/detail states its fee year.</p></div>'
   +'<div class="chartcard"><h3>Rating vs Class 1 fee</h3>'+scatter
   +'<p class="small">'+both.length+' of '+n+' schools with both values.</p></div>';
 }
@@ -2904,10 +2911,10 @@ function resultCard(r,c,res){
  if(r.isPre){
   facts.push(esc(prePedagogy(r).chips.join(' · ')));
   if(r._daycare)facts.push('Daycare listed');
-  facts.push(fee!=null?'Fee '+inrFmt(fee)+' / year':'Fee not publicly verified');
+  facts.push(fee!=null?'Fee '+inrFmt(fee)+' / year ('+feeYearLabel(r)+')':'Fee not publicly verified');
  }else{
   facts.push(esc(r.boards.map(function(b){return BOARD[b]}).join(' / ')));
-  facts.push(fee!=null?'Class 1 fee '+inrFmt(fee)+' / year':'Class 1 fee not publicly verified');
+  facts.push(fee!=null?'Class 1 fee '+inrFmt(fee)+' / year ('+feeYearLabel(r)+')':'Class 1 fee not publicly verified');
   if(r.pedagogy_audit.new_tier==='A')facts.push('Unique pedagogy');
   if(c&&c.medium)facts.push(titleCase(c.medium)+' medium');
   if(c&&c.gender==='girls-only')facts.push('Girls only');
@@ -3096,7 +3103,7 @@ function answerHTML(raw){
    var med=feesB.length?feesB[Math.floor(feesB.length/2)]:null;
    htmlC+='<p style="margin-top:10px"><b>'+esc(boardLabel(b))+'</b> — '+rb.list.length
     +' school'+(rb.list.length===1?'':'s')
-    +(med!=null?', median published Class 1 fee '+inrFmt(med)+' ('+feesB.length+' published)'
+    +(med!=null?', median latest published Class 1 fee '+inrFmt(med)+' ('+feesB.length+' published; years vary, shown per school)'
       :', no published Class 1 fees in this set')+'</p>'
     +'<div class="pms-results">'+rb.list.slice(0,3).map(function(r){
       return resultCard(r,cb,rb)}).join('')+'</div>';
