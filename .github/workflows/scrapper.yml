@@ -1,0 +1,31 @@
+name: PinMySchool Scraper
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        type: choice
+        options: [website-qa, frc-fees, gmb-locations]
+        default: website-qa
+  schedule:
+    - cron: '30 2 * * 1'
+permissions:
+  contents: write
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Run scraper (zero tokens, no approvals)
+        run: |
+          mkdir -p scraper/output scraper/cache
+          case "${{ inputs.job || 'website-qa' }}" in
+            frc-fees) python3 scraper/run_frc_batch.py ;;
+            gmb-locations) python3 scraper/run_gmb_locations.py ;;
+            *) python3 scraper/run_website_qa_batch.py --cities Ahmedabad,Surat --tag ci ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scraper-output
+          path: scraper/output/
