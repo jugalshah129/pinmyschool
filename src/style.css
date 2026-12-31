@@ -785,3 +785,14 @@ body.savedview #mfab{display:none!important}
 }
 
 .chip.adm-open{background:#e6f4ea;color:#137333;border-color:#a8dab5;font-weight:600}.chip.adm-closed{background:#fce8e6;color:#a50e0e;border-color:#f2b8b5;font-weight:600}.chip.adm-not_announced{background:#f1f3f4;color:#5f6368;border-color:#dadce0}
+
+/* fee slider + sticky filters */
+.feeslider label{display:flex;justify-content:space-between;gap:8px}
+.feerange{position:relative;height:32px}
+.feerange input[type=range]{position:absolute;left:0;right:0;width:100%;pointer-events:none;background:transparent;-webkit-appearance:none;appearance:none;height:32px;margin:0}
+.feerange input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+.feerange input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:22px;height:22px;border-radius:50%;background:var(--acc);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);margin-top:-9px;cursor:pointer}
+.feerange input[type=range]::-moz-range-track{height:4px;background:var(--line)}
+.feerange input[type=range]::-moz-range-thumb{pointer-events:auto;width:20px;height:20px;border-radius:50%;background:var(--acc);border:2px solid #fff;cursor:pointer}
+.feebounds{display:flex;justify-content:space-between;font-size:12px;color:var(--muted,#666)}
+@media(min-width:901px){#schoolfilters,#prefilters{position:sticky;top:calc(var(--appbar) + 8px);z-index:45;background:var(--panel);box-shadow:0 4px 18px rgba(0,0,0,.08)}}

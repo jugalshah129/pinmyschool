@@ -1,3 +1,4 @@
+function safePush(s,t,u){try{history.pushState(s,t,u)}catch(e){try{location.hash=u&&u.indexOf('#')>=0?u.slice(u.indexOf('#')):''}catch(_){}}}
 /* PinMySchool app — data lives in data/*.json, fetched at runtime. */
 var DATA=[],PRESCHOOLS=[],QUIZ=null,BNAMES={},BRANCH_Q=null,SWITCH_QS=[],QCONSTRAINT={};
 function initApp(){
@@ -381,7 +382,7 @@ function goSaved(push){
  ['mseg-schools','mseg-preschools','mseg-board'].forEach(function(id){
   var el=$(id);if(el)el.setAttribute('aria-selected','false')});
  var ms=$('mseg-saved');if(ms)ms.setAttribute('aria-selected','true');
- if(push!==false&&location.hash!=='#saved')history.pushState(null,'','#saved');
+ if(push!==false&&location.hash!=='#saved')safePush(null,'','#saved');
  window.scrollTo(0,0);
 }
 function hideSavedView(){
@@ -459,7 +460,7 @@ function searchText(s){
 function applyFilters(keepShown){
  if(mode==='preschools'){applyPreFilters(keepShown);return}
  var q=$('q').value.trim().toLowerCase(),tag=normTag($('tagq').value),p=$('ped').value,b=$('board').value,z=$('zone').value,city=$('city')?$('city').value:'all',
- ac=$('areacat').value,fee=+$('fee').value,rat=+$('rating').value,adm=$('adm2728')?$('adm2728').value:'all';
+ ac=$('areacat').value,feemin=+$('feemin').value,feemax=+$('feemax').value,fee=feemax<300000?feemax:0,rat=+$('rating').value,adm=$('adm2728')?$('adm2728').value:'all';
  filtered=DATA.filter(function(s){
   if(savedOnly&&!isSaved(s))return false;
   var t=s.pedagogy_audit.new_tier;
@@ -470,7 +471,7 @@ function applyFilters(keepShown){
   if(z!=='all'&&s.zone!==z)return false;
   if(city!=='all'&&(s.city||'Ahmedabad')!==city)return false;
   if(ac!=='all'&&areaCat(s)!==ac)return false;
-  if(fee>0){if(s.fee_class_1_inr_annual==null){if(!$('incfee').checked)return false}else if(s.fee_class_1_inr_annual>fee)return false}
+  if(feemin>0||fee>0){if(s.fee_class_1_inr_annual==null){if(!$('incfee').checked)return false}else if(s.fee_class_1_inr_annual<feemin||(fee>0&&s.fee_class_1_inr_annual>fee))return false}
   if(rat>0){if(s.google_rating==null){if(!$('incrating').checked)return false}else if(s.google_rating<rat)return false}
   if(q&&searchText(s).indexOf(q)<0)return false;
   if(tag&&tagsOf(s).map(normTag).join(' | ').indexOf(tag)<0)return false;
@@ -1306,7 +1307,7 @@ function openSchool(s,push){
  $('home').hidden=true;$('boardpage').hidden=true;
  document.title=s.school_name+' — '+s.area+' | PinMySchool';
  var hash=(s.isPre?'#preschool/':'#school/')+s.id;
- if(push!==false&&location.hash!==hash)history.pushState(null,'',hash);
+ if(push!==false&&location.hash!==hash)safePush(null,'',hash);
  window.scrollTo(0,0);
  Array.prototype.forEach.call($('schoolpage').querySelectorAll('.backbtn'),function(el){
   el.addEventListener('click',function(){closeSchool()})});
@@ -1318,7 +1319,7 @@ function closeSchool(skipHash){
  currentSchool=null;
  $('schoolpage').hidden=true;$('schoolpage').innerHTML='';
  $('home').hidden=false;setTab(mode);
- if(!skipHash&&location.hash)history.pushState(null,'',location.pathname+location.search);
+ if(!skipHash&&location.hash)safePush(null,'',location.pathname+location.search);
  window.scrollTo(0,lastScroll||0);
  if(mapDead)renderFallback();
 }
@@ -1373,11 +1374,11 @@ function renderCharts(){
   +'<div class="chartcard"><h3>Rating vs Class 1 fee</h3>'+scatter
   +'<p class="small">'+both.length+' of '+n+' schools with both values.</p></div>';
 }
-['q','tagq','ped','board','city','zone','areacat','fee','rating','adm2728','sort','incfee','incrating'].forEach(function(id){
+['q','tagq','ped','board','city','zone','areacat','feemin','feemax','rating','adm2728','sort','incfee','incrating'].forEach(function(id){
  $(id).addEventListener('input',function(){applyFilters()});$(id).addEventListener('change',function(){applyFilters()})});
 $('reset').addEventListener('click',function(){
  $('q').value='';$('tagq').value='';$('ped').value='all';$('board').value='all';if($('city'))$('city').value='all';$('zone').value='all';
- $('areacat').value='all';$('fee').value='0';$('rating').value='0';$('adm2728').value='all';$('sort').value='ped';
+ $('areacat').value='all';$('feemin').value='0';$('feemax').value='300000';syncFee();$('rating').value='0';$('adm2728').value='all';$('sort').value='ped';
  $('incfee').checked=true;$('incrating').checked=true;applyFilters()});
 $('showmore').addEventListener('click',function(){shownCount+=24;renderCards()});
 
@@ -1458,9 +1459,9 @@ function setTab(which){
  document.title=pre?(PRE.length+' Ahmedabad preschools — franchise branches listed separately | PinMySchool'):'PinMySchool — Find the right school near you.';
  if(!currentSchool){$('home').hidden=false;applyFilters(true)}
 }
-$('tab-schools').addEventListener('click',function(){if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}setTab('schools');history.pushState(null,'',location.pathname+location.search);window.scrollTo(0,0)});
-$('tab-preschools').addEventListener('click',function(){if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}setTab('preschools');history.pushState(null,'','#preschools');window.scrollTo(0,0)});
-$('tab-board').addEventListener('click',function(){setTab('board');history.pushState(null,'','#board');window.scrollTo(0,0)});
+$('tab-schools').addEventListener('click',function(){if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}setTab('schools');safePush(null,'',location.pathname+location.search);window.scrollTo(0,0)});
+$('tab-preschools').addEventListener('click',function(){if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}setTab('preschools');safePush(null,'','#preschools');window.scrollTo(0,0)});
+$('tab-board').addEventListener('click',function(){setTab('board');safePush(null,'','#board');window.scrollTo(0,0)});
 function selectBoard(id){
  Array.prototype.forEach.call(document.querySelectorAll('.selcard'),function(el){
   var on=el.dataset.board===id;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on?'true':'false')});
@@ -1775,13 +1776,13 @@ function quizResult(){
  $('qsee').addEventListener('click',function(){
   if(filterMap[top]){setTab('schools');$('board').value=filterMap[top];
    if(top==='cambridge')$('tagq').value='Cambridge';else if(top==='ib')$('tagq').value='IB';else $('tagq').value='';
-   applyFilters();history.pushState(null,'',location.pathname+location.search);
+   applyFilters();safePush(null,'',location.pathname+location.search);
    $('listhead').scrollIntoView({block:'start'});}
   else{$('homeschool').scrollIntoView({block:'start'})}});
 }
 function goToQuiz(){
  setTab('board');
- history.pushState(null,'','#board');
+ safePush(null,'','#board');
  $('quizbox').scrollIntoView({block:'start'});
 }
 Array.prototype.forEach.call(document.querySelectorAll('.quizcta-btn'),function(el){
@@ -1823,15 +1824,15 @@ quizRender();
   if(scroll!==false)$('schoolfilters').scrollIntoView({block:'start'})}
  function goPreschools(scroll){if(isMobile()){enterSearch('preschools');return}
   view='preschools';if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}
-  setTab('preschools');history.pushState(null,'','#preschools');
+  setTab('preschools');safePush(null,'','#preschools');
   if(scroll!==false)$('prefilters').scrollIntoView({block:'start'})}
  function goHome(){view='home';if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}
   setTab('schools');view='home';document.body.dataset.view='list';syncToggle();
   setMScreen(isMobile()?'home':null);syncNav();
-  history.pushState(null,'',location.pathname+location.search);window.scrollTo(0,0)}
+  safePush(null,'',location.pathname+location.search);window.scrollTo(0,0)}
  function goBoard(){view='board';setMScreen(null);setTab('board');view='board';syncNav();
-  history.pushState(null,'','#board');window.scrollTo(0,0)}
- function goQuiz(){view='quiz';setMScreen(null);setTab('board');view='quiz';syncNav();history.pushState(null,'','#board');
+  safePush(null,'','#board');window.scrollTo(0,0)}
+ function goQuiz(){view='quiz';setMScreen(null);setTab('board');view='quiz';syncNav();safePush(null,'','#board');
   $('quizbox').scrollIntoView({block:'start'})}
  goToQuiz=goQuiz;
  Array.prototype.forEach.call(document.querySelectorAll('.quizcta-btn'),function(el){
@@ -1975,7 +1976,7 @@ quizRender();
   var states={
    near:!!nearPos,
    cbse:$('board').value==='cbse',icse:$('board').value==='icse',intl:$('board').value==='intl',
-   unique:$('ped').value==='unique',fee1l:$('fee').value==='100000',
+   unique:$('ped').value==='unique',fee1l:$('feemax').value==='100000',
    montessori:$('preq').value.trim().toLowerCase()==='montessori',
    reggio:$('preq').value.trim().toLowerCase()==='reggio',
    daycare:$('preday').value==='yes',preunique:$('preunique').value==='unique'};
@@ -2021,7 +2022,7 @@ quizRender();
    if(c==='near'){nearMe();return}
    if(c==='cbse'||c==='icse'||c==='intl')$('board').value=$('board').value===c?'all':c;
    else if(c==='unique')$('ped').value=$('ped').value==='unique'?'all':'unique';
-   else if(c==='fee1l')$('fee').value=$('fee').value==='100000'?'0':'100000';
+   else if(c==='fee1l'){$('feemin').value='0';$('feemax').value=$('feemax').value==='100000'?'300000':'100000';syncFee()}
    else if(c==='montessori'||c==='reggio'){
     var v=c==='montessori'?'Montessori':'Reggio';
     $('preq').value=$('preq').value.trim()===v?'':v;$('mq').value=$('preq').value;
@@ -4130,7 +4131,7 @@ function hideInsights(){
  if(!insightsEl||insightsEl.hidden)return;
  insightsEl.hidden=true;
  if(location.hash==='#insights')
-  history.replaceState(null,'',location.pathname+location.search);
+  safePush(null,'',location.pathname+location.search);
 }
 window.addEventListener('hashchange',function(){
  if(location.hash==='#insights')showInsights();else hideInsights();
