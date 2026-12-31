@@ -13,7 +13,8 @@ function schoolPedLabel(s){return s.pedagogy_audit.new_tier==='A'?'Unique pedago
 function schoolPedChip(s){var u=s.pedagogy_audit.new_tier==='A';
  return '<span class="chip '+(u?'ped-uniq':'main')+'">'+(u?'Unique pedagogy':'Mainstream')+'</span>'}
 var BOARD={intl:'Cambridge/IB',cbse:'CBSE',icse:'ICSE/CISCE',gseb:'GSEB/State',other:'Other/conflicting'};
-var GROUP={top40:'Top 40',additional:'',expansion:'',expansion100:''};
+var GROUP={top40:'Top 40',additional:'',expansion:'',expansion100:'',expansion300:'','missing-cbse-10':'','missing-cbse-5':'',surat50:'Surat',pune50:'Pune'};
+function cityOf(s){return (s&&s.city)||'Ahmedabad'}
 var ZONES=['East','West','North','Central','Outskirts'];
 function stdZone(z){z=String(z||'').trim();
  if(ZONES.indexOf(z)>=0)return z;
@@ -25,7 +26,7 @@ function stdZone(z){z=String(z||'').trim();
  return 'Central'}
 DATA.forEach(function(s){s.zone=stdZone(s.zone)});
 function areaCat(rec){var v=rec.area_elite_score_1_to_10!=null?rec.area_elite_score_1_to_10:rec.area_elite_score;
- if(v==null)return 'Established neighbourhood';
+ if(v==null)return 'Not scored yet';
  if(v>=9)return 'Premium neighbourhood';
  if(v>=7)return 'Established neighbourhood';
  if(v>=5)return 'Growing neighbourhood';
@@ -50,14 +51,37 @@ function inr(n){return n==null?'<span class="nv">Not publicly verified</span>':'
 function txt(s){return s?esc(cleanTierText(s)):'<span class="nv">Not publicly verified</span>'}
 function rating(s){return s.google_rating==null?'<span class="nv">No rating found</span>':'★ '+Number(s.google_rating).toFixed(2).replace(/0$/,'')+' ('+s.google_review_count+' reviews)'}
 function $(id){return document.getElementById(id)}
+/* History writes throw in sandboxed iframes (opaque origin). Never let that
+   abort navigation: the view switch and scroll must happen regardless. */
+function safePushState(url){try{history.pushState(null,'',url)}catch(e){}}
+function safeReplaceState(url){try{history.replaceState(null,'',url)}catch(e){}}
+function scrollTopNow(){try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}}
 function tagsOf(s){return ((s.profile&&s.profile.tags)||[]).filter(function(t){return !/^tier [abcu]\b/i.test(t)&&!/tier-[abcu]/i.test(t)})}
-function adm2728(r){return (r&&r.admissions_2027_28)||{status:'no_info'}}
-function admStatusGroup(r){var s=adm2728(r).status;return s==='open'?'open':s==='closed'?'closed':'not_announced'}
-function admBadge(r){var g=admStatusGroup(r);var label=g==='open'?'Admissions open 2027-28':g==='closed'?'Admissions closed 2027-28':'Admissions not announced';return '<span class="chip adm-'+g+'">'+label+'</span>'}
-function admDetailRows(r){var a=adm2728(r),g=admStatusGroup(r);var label=g==='open'?'Open — inviting applications for 2027-28':g==='closed'?'Closed / stopped for 2027-28':'Not announced / no 2027-28 info on official website';var h=row('Admissions 2027-28 status',admBadge(r)+' '+esc(label));if(a.classes)h+=row('Classes / programmes',txt(a.classes));if(a.dates)h+=row('Dates / deadline',txt(a.dates));if(a.evidence)h+=row('What official site says',txt(a.evidence));if(a.apply_url)h+=row('Apply / enquiry link','<a href="'+esc(a.apply_url)+'" target="_blank" rel="noopener">Apply / enquiry</a>');if(a.source_url)h+=row('Admission status source','<a href="'+esc(a.source_url)+'" target="_blank" rel="noopener">'+esc(a.source_url)+'</a>');h+=row('Status checked',txt(a.checked_date||'2026-12-29'));return h}
-function fillAdmCounts(){[['adm2728',DATA],['preadm2728',PRE]].forEach(function(pair){var el=$(pair[0]);if(!el)return;var c={open:0,closed:0,not_announced:0};pair[1].forEach(function(r){c[admStatusGroup(r)]++});el.innerHTML='<option value="all">All admission statuses ('+pair[1].length+')</option><option value="open">Admissions open 2027-28 ('+c.open+')</option><option value="closed">Admissions closed 2027-28 ('+c.closed+')</option><option value="not_announced">Admissions not announced ('+c.not_announced+')</option>'})}
-
 function normTag(t){return String(t).toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim()}
+/* Admissions 2027-28: status checked on official websites 2026-12-29.
+   Raw statuses open/closed group directly; not_yet_announced, no_info,
+   no_website and unreachable all group as not_announced (no 2027-28
+   notice found on the official website - not the same as closed). */
+function admOf(r){return (r&&r.admissions_2027_28)||{}}
+function admGroup(r){var s=admOf(r).status;return s==='open'?'open':s==='closed'?'closed':'not_announced'}
+var ADM_LABEL={open:'Admissions open 2027–28',closed:'Admissions closed 2027–28',not_announced:'Admissions not announced 2027–28'};
+function admChip(r){var g=admGroup(r);return '<span class="chip adm-'+g+'">'+ADM_LABEL[g]+'</span>'}
+function admDetailHTML(r){
+ var a=admOf(r),g=admGroup(r);
+ function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>'}
+ var scopeTxt=a.scope==='chain'?'Chain-wide announcement — branch seat availability not stated; confirm with this branch'
+  :a.scope==='branch'?'This branch / campus':a.scope==='no_website'?'No official website found to check':null;
+ return '<h3>Admissions 2027–28</h3><table>'
+ +row('Status 2027–28',admChip(r))
+ +row('Classes inviting applications',a.classes?esc(a.classes):(g==='not_announced'?'<span class="nv">No 2027–28 notice found on the official website</span>':'<span class="nv">Not publicly verified</span>'))
+ +(a.dates?row('Dates',esc(a.dates)):'')
+ +(g==='open'&&a.apply_url?row('Apply','<a href="'+esc(a.apply_url)+'" target="_blank" rel="noopener">Apply / admissions form ↗</a>'):'')
+ +(scopeTxt?row('Announcement scope',esc(scopeTxt)):'')
+ +(a.evidence?row('What the official website says',esc(a.evidence)):'')
+ +row('Source',a.source_url?'<a href="'+esc(a.source_url)+'" target="_blank" rel="noopener">'+esc(a.source_url)+'</a>':'<span class="nv">No official website found</span>')
+ +row('Checked',esc(a.checked_date||'2026-12-29')+' (official website)')
+ +'</table><p class="small">Status can change as seats fill — confirm with the school before applying.</p>';
+}
 var filtered=[],places=[],mapHandle=null,mapDead=false,selectedSchool=null,shownCount=24,currentSchool=null,lastScroll=0;
 var mode='schools';var nearPos=null;
 function distKm(s){if(!nearPos||s.lat==null)return 1e9;var dLa=(s.lat-nearPos.lat)*Math.PI/180,dLo=(s.lng-nearPos.lng)*Math.PI/180;var a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(nearPos.lat*Math.PI/180)*Math.cos(s.lat*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);return 12742*Math.asin(Math.sqrt(a))}
@@ -100,14 +124,21 @@ function persistSaved(){try{window.localStorage.setItem(SAVED_KEY,JSON.stringify
 function feeOfRec(r){if(r.isPre){var f=r.fees||{};
   if(f.annual!=null)return f.annual;if(f.monthly!=null)return f.monthly*12;return null}
  return r.fee_class_1_inr_annual}
-function feeYearLabel(r){var raw=r.isPre?((r.fees||{}).year):r.fee_academic_year;
- if(!raw||/not stated|unspecified/i.test(String(raw)))return 'year not stated';
- var m=String(raw).match(/(20\d{2})\s*[-–/]\s*(\d{2,4})/);
+/* Fee year: every fee shown is the latest published figure we could verify
+   for that school/preschool, which is often last year's (or earlier). Always
+   show which academic year the amount belongs to; where the source states
+   no year, say so instead of guessing. Full source wording stays on the
+   detail page's Fee year row. */
+function feeYearShort(raw){
+ if(!raw)return 'year not stated';
+ var s=String(raw);
+ if(/not stated|unspecified|no (single )?year|year (is )?unstated/i.test(s))return 'year not stated';
+ var m=s.match(/(20\d\d)\s*[-\u2013\/]\s*(?:20)?(\d\d)\b/);
  if(!m)return 'year not stated';
- var y=m[1]+'-'+(m[2].length===4?m[2].slice(2):m[2]);
- return y+(/provisional|proposed/i.test(String(raw))?' provisional':'')}
+ return m[1]+'\u2013'+m[2]+(/provisional/i.test(s)?' provisional':'')}
+function feeYearOfRec(r){return feeYearShort(r.isPre?(r.fees||{}).year:r.fee_academic_year)}
 function feeLabelRec(r){var f=feeOfRec(r);
- return f==null?'Fee not publicly verified':'₹'+Number(f).toLocaleString('en-IN')+' / year ('+feeYearLabel(r)+')'}
+ return f==null?'Fee not publicly verified':'₹'+Number(f).toLocaleString('en-IN')+' / year · '+feeYearOfRec(r)}
 function boardPedLabel(r){return r.isPre?prePedagogy(r).chips.join(' · ')
  :r.boards.map(function(b){return BOARD[b]}).join(' / ')}
 function bookmarkBtnHTML(r,cls){
@@ -228,7 +259,8 @@ function similarity(a,b){
 function similarTo(r,n){
  var k=recKeyOf(r);
  if(!SIM_CACHE[k]){
-  var pool=r.isPre?PRE:DATA;
+  var pool=r.isPre?PRE:DATA.filter(function(x){return cityOf(x)===cityOf(r)});
+  if(pool.length<7)pool=DATA;
   SIM_CACHE[k]=pool.filter(function(x){return x!==r})
    .map(function(x){return similarity(r,x)})
    .sort(function(x,y){return y.score-x.score}).slice(0,12)}
@@ -254,26 +286,63 @@ function simCardHTML(item){
  return '<article class="simcard"><h3><button type="button" class="cardtitle" data-sim-open="'
   +recKeyOf(r)+'">'+esc(r.school_name)+'</button>'+bookmarkBtnHTML(r)+'</h3>'
   +'<div class="sim-meta"><span class="chip typechip'+(r.isPre?' pre':'')+'">'
-  +(r.isPre?'Preschool':'School')+'</span> '+esc(r.area)+' · '+esc(r.zone)+' zone</div>'
+  +(r.isPre?'Preschool':'School')+'</span> '+esc(r.area)+' · '+esc(cityOf(r))+' · '+esc(r.zone)+' zone</div>'
   +'<div class="sim-facts">'+esc(boardPedLabel(r))+' · '+esc(feeLabelRec(r))
   +' · '+(r.google_rating!=null?'★ '+Number(r.google_rating).toFixed(1):'No Google rating found')+'</div>'
   +(item.why.length?'<div class="sim-why">'
    +item.why.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join('')+'</div>':'')
   +'<button type="button" class="sim-go" data-sim-open="'+recKeyOf(r)+'">View '
   +(r.isPre?'preschool':'school')+' '+ico('arrow')+'</button></article>'}
-function simCarouselHTML(items,label){
- return '<div class="sim-carousel-wrap"><div class="sim-carousel-nav">'
-  +'<button type="button" class="sim-arrow" data-sim-scroll="-1" aria-label="Previous '+esc(label)+'">‹</button>'
-  +'<button type="button" class="sim-arrow" data-sim-scroll="1" aria-label="Next '+esc(label)+'">›</button></div>'
-  +'<div class="simgrid sim-carousel" tabindex="0" aria-label="'+esc(label)+' carousel">'
-  +items.map(simCardHTML).join('')+'</div></div>'}
 function similarSectionHTML(r){
  var items=similarTo(r,6);if(!items.length)return '';
- var label=(r.isPre?'Preschools':'Schools')+' like this';
- return '<section class="simsec" id="sec-similar" aria-label="'+label+'"><h2>'+label+'</h2>'
+ var kind=r.isPre?'Preschools':'Schools',one=r.isPre?'preschool':'school';
+ return '<section class="simsec" id="sec-similar" aria-label="'+kind+' like this">'
+  +'<div class="sim-head"><div><h2>'+kind+' like this</h2>'
   +'<p class="sim-sub">Closest matches on '+(r.isPre?'pedagogy':'board and pedagogy')
-  +', area, fee band, rating and profile. Swipe or use arrows to see all 6.</p>'
-  +simCarouselHTML(items,label)+'</section>'}
+  +', area, fee band, rating and profile. Swipe or use the arrows to see all '
+  +items.length+'; save the ones worth comparing.</p></div>'
+  +'<div class="sim-nav">'
+  +'<button type="button" class="sim-arrow" data-sim-nav="-1" aria-label="Previous similar '+one+'s" disabled>\u2039</button>'
+  +'<button type="button" class="sim-arrow" data-sim-nav="1" aria-label="Next similar '+one+'s">\u203a</button>'
+  +'</div></div>'
+  +'<div class="sim-carousel" data-sim-carousel tabindex="0" role="group" aria-label="Similar '
+  +one+'s carousel — scroll sideways for more">'+items.map(simCardHTML).join('')+'</div>'
+  +'<div class="sim-dots" data-sim-dots></div></section>'}
+function initSimilarCarousel(root){
+ var track=root.querySelector('[data-sim-carousel]');if(!track)return;
+ var sec=track.closest('.simsec');if(!sec)return;
+ var prev=sec.querySelector('[data-sim-nav="-1"]'),
+     next=sec.querySelector('[data-sim-nav="1"]'),
+     dotsBox=sec.querySelector('[data-sim-dots]'),
+     cards=track.children,dots=[];
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function step(){if(!cards.length)return track.clientWidth;
+  var gap=parseFloat(window.getComputedStyle(track).columnGap)||12;
+  return cards[0].offsetWidth+gap}
+ function goTo(i){track.scrollTo({left:i*step(),behavior:reduce?'auto':'smooth'})}
+ for(var i=0;i<cards.length;i++){(function(i){
+  var d=document.createElement('button');d.type='button';d.className='sim-dot';
+  d.setAttribute('aria-label','Show similar option '+(i+1)+' of '+cards.length);
+  d.addEventListener('click',function(){goTo(i)});
+  dotsBox.appendChild(d);dots.push(d)})(i)}
+ function update(){
+  var max=track.scrollWidth-track.clientWidth,
+      idx=max<=4?0:Math.min(cards.length-1,Math.round(track.scrollLeft/step()));
+  if(track.scrollLeft>=max-4)idx=cards.length-1;
+  dots.forEach(function(d,i){d.classList.toggle('on',i===idx);
+   if(i===idx)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});
+  if(prev)prev.disabled=track.scrollLeft<=4;
+  if(next)next.disabled=track.scrollLeft>=max-4}
+ var ticking=false;
+ track.addEventListener('scroll',function(){
+  if(ticking)return;ticking=true;
+  window.requestAnimationFrame(function(){ticking=false;update()})},{passive:true});
+ [prev,next].forEach(function(btn){if(!btn)return;
+  btn.addEventListener('click',function(){
+   track.scrollBy({left:Number(btn.dataset.simNav)*track.clientWidth,
+    behavior:reduce?'auto':'smooth'})})});
+ if(window.ResizeObserver)new ResizeObserver(update).observe(track);
+ update()}
 function recsHTML(){
  var saved=savedRecs();if(!saved.length)return '';
  var items=becauseYouSaved(6);if(!items.length)return '';
@@ -281,7 +350,7 @@ function recsHTML(){
  return '<div class="recs-card"><h2>Because you saved '+esc(latest.school_name)+'</h2>'
   +'<p class="sim-sub">More like your shortlist of '+saved.length
   +' — matched on board, pedagogy, area, fees and profile.</p>'
-  +simCarouselHTML(items,'Recommended schools and preschools')+'</div>'}
+  +'<div class="simgrid">'+items.map(simCardHTML).join('')+'</div></div>'}
 function shortlistText(){
  var saved=savedRecs();
  var lines=['My PinMySchool shortlist ('+saved.length+')',''];
@@ -327,7 +396,7 @@ function renderSavedPage(){
    +(r.isPre?'Preschool':'School')+'</span></td>'
    +'<td data-label="'+(r.isPre?'Pedagogy':'Board')+'">'+esc(boardPedLabel(r))+'</td>'
    +'<td data-label="Area">'+esc(r.area)+'<br><span class="small">'+esc(r.zone)+' zone</span></td>'
-   +'<td data-label="Fee">'+esc(feeLabelRec(r))+'</td>'
+   +'<td data-label="Fee (latest published)">'+esc(feeLabelRec(r))+'</td>'
    +'<td data-label="Rating">'+(r.google_rating!=null?'★ '+Number(r.google_rating).toFixed(1)
      :'<span class="nv">No rating found</span>')+'</td>'
    +'<td data-label=""><button type="button" class="removebtn" data-saved-remove="'
@@ -343,7 +412,7 @@ function renderSavedPage(){
   +'<div class="saved-list">'+items+'</div>'
   +'<h2>Compare your shortlist</h2>'
   +'<table class="cmp-table"><thead><tr><th>Name</th><th>Board / pedagogy</th><th>Area</th>'
-  +'<th>Fee</th><th>Rating</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'
+  +'<th>Fee (latest published)</th><th>Rating</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'
   +'<div id="saved-recs" style="margin-top:26px">'+recsHTML()+'</div>'
   +'</div>'}
 function updateSavedUI(){
@@ -371,6 +440,8 @@ function goSaved(push){
  if(typeof currentSchool!=='undefined')currentSchool=null;
  $('schoolpage').hidden=true;$('home').hidden=true;$('boardpage').hidden=true;
  renderSavedPage();$('savedpage').hidden=false;
+ document.body.classList.remove('mhome','msearch','filters-scrolled');
+ document.body.style.overflow='';
  document.body.classList.add('savedview');
  document.title='Saved ('+savedKeys.length+') — your shortlist | PinMySchool';
  ['tab-schools','tab-preschools','tab-board','tab-quiz'].forEach(function(id){
@@ -382,8 +453,8 @@ function goSaved(push){
  ['mseg-schools','mseg-preschools','mseg-board'].forEach(function(id){
   var el=$(id);if(el)el.setAttribute('aria-selected','false')});
  var ms=$('mseg-saved');if(ms)ms.setAttribute('aria-selected','true');
- if(push!==false&&location.hash!=='#saved')safePush(null,'','#saved');
- window.scrollTo(0,0);
+ if(push!==false&&location.hash!=='#saved')safePushState('#saved');
+ scrollTopNow();
 }
 function hideSavedView(){
  var sp=$('savedpage');if(sp)sp.hidden=true;
@@ -403,11 +474,6 @@ function navFromSaved(which){
 /* delegation: bookmarks, similar/saved open, remove, saved nav + actions */
 document.addEventListener('click',function(e){
  if(!e.target.closest)return;
- var simArrow=e.target.closest('[data-sim-scroll]');
- if(simArrow){var wrap=simArrow.closest('.sim-carousel-wrap');
-  var track=wrap&&wrap.querySelector('.sim-carousel');
-  if(track)track.scrollBy({left:(+simArrow.dataset.simScroll)*track.clientWidth*0.9,behavior:'smooth'});
-  return}
  var bm=e.target.closest('[data-bookmark]');
  if(bm){e.preventDefault();e.stopPropagation();
   var r=recByKey(bm.dataset.bookmark);if(r)toggleSaved(r);return}
@@ -443,7 +509,7 @@ document.addEventListener('click',function(e){
  var open=e.target.closest('[data-sim-open]');
  if(open){var rec=recByKey(open.dataset.simOpen);
   if(rec){if($('savedpage')&&!$('savedpage').hidden)returnToSaved=true;
-   hideSavedView();openSchool(rec)}}
+   openSchool(rec)}}
 });
 ['tab-saved','bn-saved','mseg-saved'].forEach(function(id){
  var el=$(id);if(el)el.addEventListener('click',function(){goSaved()})});
@@ -452,31 +518,60 @@ updateSavedUI();
 function searchText(s){
  if(s._search)return s._search;
  var p=s.profile||{},m=p.management||{};
- s._search=(s.school_name+' '+s.campus_branch+' '+(s.city||'Ahmedabad')+' '+s.area+' '+s.zone+' '+GROUP[s.group]+' '
-  +s.boards.map(function(b){return BOARD[b]}).join(' ')+' '+tagsOf(s).join(' ')+' '
-  +(m.principal||'')+' '+(m.trust_or_group||'')+' '+areaCat(s)+' admissions-'+admStatusGroup(s).replace('_','-')+'-2027-28 admissions '+admStatusGroup(s).replace('_',' ')+' 2027-28').toLowerCase();
+ s._search=(s.school_name+' '+s.campus_branch+' '+s.area+' '+cityOf(s)+' '+s.zone+' '+GROUP[s.group]+' '
+  +s.boards.map(function(b){return BOARD[b]}).join(' ')+' '+tagsOf(s).join(' ')+' '+ADM_LABEL[admGroup(s)]+' admissions 2027-28 '+admGroup(s).replace('_',' ')+' '
+  +(m.principal||'')+' '+(m.trust_or_group||'')+' '+areaCat(s)).toLowerCase();
  return s._search;
+}
+/* Class 1 fee range slider: ₹0–₹3,00,000 in ₹5,000 steps. The top end is
+   open (₹3,00,000+ = no maximum), so the few schools above it stay in. */
+var FEE_CAP=300000;
+function feeRange(){return {min:+$('feemin').value,max:+$('feemax').value}}
+function feeRangeActive(){var r=feeRange();return r.min>0||r.max<FEE_CAP}
+/* Always name both selected amounts, so the chosen range is readable at a
+   glance — including the untouched Min ₹0 / Max ₹3,00,000+ state. */
+function feeRangeLabel(){
+ var r=feeRange();
+ return 'Min '+inr(r.min)+' – Max '+(r.max<FEE_CAP?inr(r.max):inr(FEE_CAP)+'+');
+}
+function syncFeeSlider(){
+ var r=feeRange(),box=$('feeslider');
+ if(box){box.style.setProperty('--fee-lo',r.min/FEE_CAP);box.style.setProperty('--fee-hi',r.max/FEE_CAP)}
+ $('feevalue').textContent=feeRangeLabel();
+ $('feeminvalue').textContent=inr(r.min);
+ $('feemaxvalue').textContent=r.max<FEE_CAP?inr(r.max):inr(FEE_CAP)+'+';
+ $('feemin').setAttribute('aria-valuetext',r.min>0?inr(r.min):'No minimum');
+ $('feemax').setAttribute('aria-valuetext',r.max<FEE_CAP?inr(r.max):'No maximum');
+ /* Keep the thumb nearer its end grabbable when the two overlap. */
+ $('feemin').style.zIndex=r.min>FEE_CAP/2?2:1;
+ $('feemax').style.zIndex=r.min>FEE_CAP/2?1:2;
+}
+function setFeeRange(min,max){
+ min=Math.max(0,Math.min(FEE_CAP,min));max=Math.max(0,Math.min(FEE_CAP,max));
+ if(min>max){var t=min;min=max;max=t}
+ $('feemin').value=min;$('feemax').value=max;syncFeeSlider();
 }
 function applyFilters(keepShown){
  if(mode==='preschools'){applyPreFilters(keepShown);return}
- var q=$('q').value.trim().toLowerCase(),tag=normTag($('tagq').value),p=$('ped').value,b=$('board').value,z=$('zone').value,city=$('city')?$('city').value:'all',
- ac=$('areacat').value,feemin=+$('feemin').value,feemax=+$('feemax').value,fee=feemax<300000?feemax:0,rat=+$('rating').value,adm=$('adm2728')?$('adm2728').value:'all';
+ var q=$('q').value.trim().toLowerCase(),tag=normTag($('tagq').value),p=$('ped').value,b=$('board').value,z=$('zone').value,
+ ac=$('areacat').value,fr=feeRange(),rat=+$('rating').value,adm=$('adm').value,cty=$('city').value;
  filtered=DATA.filter(function(s){
   if(savedOnly&&!isSaved(s))return false;
   var t=s.pedagogy_audit.new_tier;
   if(p==='unique'&&t!=='A')return false;
   if(p==='mainstream'&&t==='A')return false;
-  if(adm!=='all'&&admStatusGroup(s)!==adm)return false;
+  if(cty!=='all'&&cityOf(s)!==cty)return false;
   if(b!=='all'&&s.boards.indexOf(b)<0)return false;
   if(z!=='all'&&s.zone!==z)return false;
-  if(city!=='all'&&(s.city||'Ahmedabad')!==city)return false;
   if(ac!=='all'&&areaCat(s)!==ac)return false;
-  if(feemin>0||fee>0){if(s.fee_class_1_inr_annual==null){if(!$('incfee').checked)return false}else if(s.fee_class_1_inr_annual<feemin||(fee>0&&s.fee_class_1_inr_annual>fee))return false}
+  if(adm!=='all'&&admGroup(s)!==adm)return false;
+  if(fr.min>0||fr.max<FEE_CAP){if(s.fee_class_1_inr_annual==null){if(!$('incfee').checked)return false}
+   else if(s.fee_class_1_inr_annual<fr.min||(fr.max<FEE_CAP&&s.fee_class_1_inr_annual>fr.max))return false}
   if(rat>0){if(s.google_rating==null){if(!$('incrating').checked)return false}else if(s.google_rating<rat)return false}
   if(q&&searchText(s).indexOf(q)<0)return false;
   if(tag&&tagsOf(s).map(normTag).join(' | ').indexOf(tag)<0)return false;
   return true});
- var sort=$('sort').value,order={A:0,B:1,C:1,U:1};
+ var sort=$('sort').value,order={A:0,B:1,C:1,U:1,Mainstream:1};
  filtered.sort(function(a,c){
   if(nearPos)return distKm(a)-distKm(c);
   if(sort==='name')return a.school_name.localeCompare(c.school_name);
@@ -526,21 +621,21 @@ function preSearchText(p){
  if(p._psearch)return p._psearch;
  p._psearch=(p.preschool_name+' '+p._chain+' '+p.brand_chain+' '+p.branch_area+' '+p._zone+' '+p.zone+' '
   +p.programmes.join(' ')+' '+p.pedagogy+' '+((p.curriculum_details||{}).curriculum_name||'')+' '
-  +(p.tags||[]).join(' ')+' admissions-'+admStatusGroup(p).replace('_','-')+'-2027-28 admissions '+admStatusGroup(p).replace('_',' ')+' 2027-28'+(p._daycare?' daycare':'')+(isUniquePre(p)?' unique learning environment':'')+' '+prePedagogy(p).cats.join(' ')+' '+areaCat(p)).toLowerCase();
+  +(p.tags||[]).join(' ')+' '+ADM_LABEL[admGroup(p)]+' admissions 2027-28 '+admGroup(p).replace('_',' ')+(p._daycare?' daycare':'')+(isUniquePre(p)?' unique learning environment':'')+' '+prePedagogy(p).cats.join(' ')+' '+areaCat(p)).toLowerCase();
  return p._psearch;
 }
 function applyPreFilters(keepShown){
  var q=$('preq').value.trim().toLowerCase(),tag=normTag($('pretag').value),ch=$('prechain').value,
- prog=$('preprog').value,ped=$('preped').value,uniq=$('preunique').value,z=$('prezone').value,day=$('preday').value,adm=$('preadm2728')?$('preadm2728').value:'all';
+ prog=$('preprog').value,ped=$('preped').value,uniq=$('preunique').value,z=$('prezone').value,day=$('preday').value,adm=$('preadm').value;
  filtered=PRE.filter(function(p){
   if(savedOnly&&!isSaved(p))return false;
-  if(adm!=='all'&&admStatusGroup(p)!==adm)return false;
   if(ch!=='all'&&p._chain!==ch)return false;
   if(prog!=='all'&&p._cats.indexOf(prog)<0)return false;
   if(ped!=='all'&&prePedagogy(p).cats.indexOf(ped)<0)return false;
   if(uniq==='unique'&&!isUniquePre(p))return false;
   if(z!=='all'&&p._zone!==z)return false;
   if(day==='yes'&&!p._daycare)return false;
+  if(adm!=='all'&&admGroup(p)!==adm)return false;
   if(q&&preSearchText(p).indexOf(q)<0)return false;
   if(tag&&(p.tags||[]).map(normTag).join(' | ').indexOf(tag)<0)return false;
   return true});
@@ -680,9 +775,12 @@ function riskFlags(s){
  if(/seventh-day/i.test(name))flags.push('Regulatory dispute: a Dec 2025 state takeover order barred fresh admissions; it was later reported withdrawn, with fresh notices in 2026. Confirm current Class 1 admission availability directly with the school.');
  if(/apollo/i.test(name)&&/vasna/i.test(campus))flags.push('Two Apollo CBSE records exist in Vasna (430551 for this Narayan Nagar Road address and 430281 at the Nirman High School address). Confirm exactly which unit/campus you are applying to.');
  if(/apollo/i.test(name)&&/gota/i.test(campus))flags.push('Board conflict: aggregators claim CBSE, but the UDISE-derived listing shows State Board and no CBSE SARAS record for Gota was found. Verify the board in writing.');
- if(/cosmos castle/i.test(name)&&/sg road|makarba/i.test(campus))flags.push('Name change/confusion: the affiliation extension letter and website now use “Doon Castle International School” for this SG Road/Makarba address (same CBSE affiliation 430140). Verify the current legal/operating name — Doon Castle also appears as its own entry in this list.');
- if(/doon castle/i.test(name))flags.push('Name change/confusion: this Makarba/SG Highway campus (CBSE affiliation 430140) was previously listed as Cosmos Castle International School SG Road, which also appears as its own entry in this list. Verify the current legal/operating name before applying.');
- if(/geneva/i.test(name))flags.push('Affiliation status: CBSE affiliation 430609 is on record, but IB PYP/MYP/DP is proposed/candidate on the official site with conflicting aggregator claims of authorisation. Verify exact IB authorisation per programme.');
+ if(/doon castle/i.test(name))flags.push('Name change: this Makarba/SG Highway campus (CBSE affiliation 430140) was formerly listed as Cosmos Castle International School SG Road; it is now a single merged entry as Doon Castle International School. The separate Cosmos Castle Green Campus at Godhavi (430336) is a different campus. Verify the current legal/operating name before applying.');
+ if(/geneva/i.test(name))flags.push('Affiliation status: CBSE affiliation 430609 is on record and IB PYP was authorised in Aug 2026; IB DP is candidate status (not yet authorised) and MYP authorisation is not verified. Verify exact IB authorisation per programme before relying on Grades 6-12 IB pathways.');
+ if(/mahatma gandhi international/i.test(name))flags.push('Verification: Cambridge Primary plus IB MYP/DP/CP are school-stated with no IB PYP; confirm the exact Cambridge-to-MYP grade boundary and current IB register listing with the school/IB directory.');
+ if(/gems genesis/i.test(name))flags.push('Verification: CBSE 430333 and the Cambridge pathway are evidenced, but the stated IB/PYP element is not confirmed in IB register/directory listings checked — ask for the IB school code/authorisation letter.');
+ if(/alpha international/i.test(name))flags.push('Verification: CISCE/ICSE is school-stated but the CISCE affiliation code was not verified in the directory; classes are evidenced Nursery-X only with no ISC/Class 12 evidence. Confirm the CISCE code and Class 10 examination centre in writing.');
+ if(/vasani/i.test(name)&&/sargasan/i.test(campus))flags.push('Affiliation status: Sargasan (Gandhinagar district) states a CBSE curriculum, but no CBSE SARAS affiliation number was verified for this campus; affiliation 430285 belongs to the Nava Naroda campus only. Confirm in writing.');
  if(/unitedworld/i.test(name))flags.push('New school (opened 2026): CBSE affiliation was proposed/applied for, not confirmed retrieved. Watchlist only until the affiliation grant is seen.');
  if(/advait/i.test(name))flags.push('Affiliation status: described as a proposed/upcoming CBSE institution; no CBSE affiliation number was retrieved. Obtain the affiliation letter in writing.');
  if(/ssrvm|ravishankar/i.test(name)&&/satellite/i.test(campus))flags.push('Affiliation status: the school claims CBSE at Satellite, but the CBSE SARAS record found (430205) is for the Godhavi campus; no separate Satellite affiliation record was found. Confirm in writing, including the pathway after Class 8.');
@@ -701,7 +799,7 @@ function preCardHTML(p,i){
  +'</div>'
  +'<div class="kv">'+prePedChips(p)
  +(isUniquePre(p)?'<span class="chip unique">Unique learning environment</span>':'')
- +(p._daycare?'<span class="chip">Daycare listed</span>':'')+admBadge(p)+areaCatChip(p)+'</div>'
+ +(p._daycare?'<span class="chip">Daycare listed</span>':'')+areaCatChip(p)+admChip(p)+'</div>'
  +'<div class="tagrow">'+tagChips(p,3)+((p.tags||[]).length>3?'<span class="small">+'+(p.tags.length-3)+' tags</span>':'')+'</div>'
  +'<div class="cardactions"><button type="button" class="openbtn" data-open="'+i+'">View preschool '+ico('arrow')+'</button>'
  +(p.lat!=null?'<button type="button" class="locatebtn" data-locate="'+i+'">'+ico('pin')+'Show on map</button>':'<span class="nopin-note">No verified map point</span>')+'</div></article>';
@@ -711,15 +809,15 @@ function cardHTML(s,i){
  var flags=riskFlags(s);
  return '<article class="card" data-i="'+i+'"><h3><span class="mapdot'+(s.lat==null?' nopin-dot':'')+'" aria-hidden="true"></span>'
  +'<button type="button" class="cardtitle" data-open="'+i+'">'+esc(s.school_name)+'</button>'+bookmarkBtnHTML(s)+'</h3>'
- +'<div class="meta">'+ico('pin')+esc(s.campus_branch)+' · '+esc(s.area)+esc(distLabel(s))+'</div>'
+ +'<div class="meta">'+ico('pin')+esc(s.campus_branch)+' · '+esc(s.area)+' · '+esc(cityOf(s))+esc(distLabel(s))+'</div>'
  +(flags.length?'<p class="riskline">'+ico('alert')+'<span>'+esc(flags[0].split(':')[0])+' — see home page</span></p>':'')
  +'<div class="facts">'
  +fact('book','Board',s.boards.map(function(b){return BOARD[b]}).join(' / '))
- +fact('rupee','Class 1 fee / year',s.fee_class_1_inr_annual==null?inr(null):inr(s.fee_class_1_inr_annual)+' <span class="small">('+esc(feeYearLabel(s))+')</span>')
+ +fact('rupee','Class 1 fee / year',s.fee_class_1_inr_annual==null?inr(null):inr(s.fee_class_1_inr_annual)+' <span class="feeyear">· '+esc(feeYearOfRec(s))+'</span>')
  +fact('star','Google rating',rating(s))
  +fact('pin','Neighbourhood',esc(areaCat(s)))
  +'</div>'
- +'<div class="kv">'+schoolPedChip(s)+admBadge(s)+evidenceBadge(s)+'</div>'
+ +'<div class="kv"><span class="chip citychip">'+esc(cityOf(s))+'</span>'+schoolPedChip(s)+evidenceBadge(s)+admChip(s)+'</div>'
  +'<div class="tagrow">'+tagChips(s,3)+(tagsOf(s).length>3?'<span class="small">+'+(tagsOf(s).length-3)+' tags</span>':'')+'</div>'
  +'<div class="cardactions"><button type="button" class="openbtn" data-open="'+i+'">View school '+ico('arrow')+'</button>'
  +(s.lat!=null?'<button type="button" class="locatebtn" data-locate="'+i+'">'+ico('pin')+'Show on map</button>':'<span class="nopin-note">No verified map point</span>')+'</div></article>';
@@ -731,7 +829,7 @@ function renderCards(){
   +'<button type="button" class="qbtn quizcard-btn">Take the 2-minute board quiz →</button></article>';
  $('cards').innerHTML=filtered.length?slice.map(function(s,i){
    return cardHTML(s,filtered.indexOf(s))+((i===8&&slice.length>9)?quizCard:'')}).join('')
-  :(savedOnly?'<p>No saved '+(mode==='preschools'?'preschools':'schools')+' match. Tap Save on a card to add one, or turn off “Saved only”.</p>':mode==='preschools'?'<p>No preschools match these filters. Loosen the chain, programme or tag, or reset.</p>':'<p>No schools match these filters. Loosen the fee cap, rating floor or tag, or reset.</p>');
+  :(savedOnly?'<p>No saved '+(mode==='preschools'?'preschools':'schools')+' match. Tap Save on a card to add one, or turn off “Saved only”.</p>':mode==='preschools'?'<p>No preschools match these filters. Loosen the chain, programme or tag, or reset.</p>':'<p>No schools match these filters. Loosen the fee range, rating floor or tag, or reset.</p>');
  Array.prototype.forEach.call($('cards').querySelectorAll('.quizcard-btn'),function(el){
   el.addEventListener('click',function(){goToQuiz()})});
  if(window.__pmsSync)window.__pmsSync();
@@ -1024,17 +1122,18 @@ function fbZoom(factor,cx,cy){
 })();
 function srcLink(url,label){return url?' <a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||'source')+'</a>':''}
 /* "Open in maps" / Directions links, built inline so they never depend on
-   the MapHelpers script having loaded (previously the button silently
+   data:application/javascript;base64,dmFyIE1hcEhlbHBlcnMgPSAoKCkgPT4gewogIHZhciBfX2RlZlByb3AgPSBPYmplY3QuZGVmaW5lUHJvcGVydHk7CiAgdmFyIF9fZ2V0T3duUHJvcERlc2MgPSBPYmplY3QuZ2V0T3duUHJvcGVydHlEZXNjcmlwdG9yOwogIHZhciBfX2dldE93blByb3BOYW1lcyA9IE9iamVjdC5nZXRPd25Qcm9wZXJ0eU5hbWVzOwogIHZhciBfX2hhc093blByb3AgPSBPYmplY3QucHJvdG90eXBlLmhhc093blByb3BlcnR5OwogIHZhciBfX2V4cG9ydCA9ICh0YXJnZXQsIGFsbCkgPT4gewogICAgZm9yICh2YXIgbmFtZSBpbiBhbGwpCiAgICAgIF9fZGVmUHJvcCh0YXJnZXQsIG5hbWUsIHsgZ2V0OiBhbGxbbmFtZV0sIGVudW1lcmFibGU6IHRydWUgfSk7CiAgfTsKICB2YXIgX19jb3B5UHJvcHMgPSAodG8sIGZyb20sIGV4Y2VwdCwgZGVzYykgPT4gewogICAgaWYgKGZyb20gJiYgdHlwZW9mIGZyb20gPT09ICJvYmplY3QiIHx8IHR5cGVvZiBmcm9tID09PSAiZnVuY3Rpb24iKSB7CiAgICAgIGZvciAobGV0IGtleSBvZiBfX2dldE93blByb3BOYW1lcyhmcm9tKSkKICAgICAgICBpZiAoIV9faGFzT3duUHJvcC5jYWxsKHRvLCBrZXkpICYmIGtleSAhPT0gZXhjZXB0KQogICAgICAgICAgX19kZWZQcm9wKHRvLCBrZXksIHsgZ2V0OiAoKSA9PiBmcm9tW2tleV0sIGVudW1lcmFibGU6ICEoZGVzYyA9IF9fZ2V0T3duUHJvcERlc2MoZnJvbSwga2V5KSkgfHwgZGVzYy5lbnVtZXJhYmxlIH0pOwogICAgfQogICAgcmV0dXJuIHRvOwogIH07CiAgdmFyIF9fdG9Db21tb25KUyA9IChtb2QpID0+IF9fY29weVByb3BzKF9fZGVmUHJvcCh7fSwgIl9fZXNNb2R1bGUiLCB7IHZhbHVlOiB0cnVlIH0pLCBtb2QpOwoKICAvLyAuLi9zY3JpcHRzL21hcF9oZWxwZXJzLm1qcwogIHZhciBtYXBfaGVscGVyc19leHBvcnRzID0ge307CiAgX19leHBvcnQobWFwX2hlbHBlcnNfZXhwb3J0cywgewogICAgYnVpbGRTdGF0aWNNYXBVcmw6ICgpID0+IGJ1aWxkU3RhdGljTWFwVXJsLAogICAgaGVhdG1hcE92ZXJsYXk6ICgpID0+IGhlYXRtYXBPdmVybGF5LAogICAgbWFwc0RpcmVjdGlvbnNVcmw6ICgpID0+IG1hcHNEaXJlY3Rpb25zVXJsLAogICAgbWFwc1NlYXJjaFVybDogKCkgPT4gbWFwc1NlYXJjaFVybCwKICAgIG1vdW50Q2hvcm9wbGV0aDogKCkgPT4gbW91bnRDaG9yb3BsZXRoLAogICAgbW91bnRNYXA6ICgpID0+IG1vdW50TWFwLAogICAgbW91bnRQbGFjZUxpc3RNYXA6ICgpID0+IG1vdW50UGxhY2VMaXN0TWFwCiAgfSk7CiAgdmFyIFNUQVRJQ19NQVBfQkFTRSA9ICJodHRwczovL2V4dGVybmFsLnh4LmZiY2RuLm5ldC9zdGF0aWNfbWFwLnBocCI7CiAgZnVuY3Rpb24gYnVpbGRTdGF0aWNNYXBVcmwob3B0cykgewogICAgY29uc3QgcGFyYW1zID0gbmV3IFVSTFNlYXJjaFBhcmFtcygpOwogICAgcGFyYW1zLnNldCgidiIsICIyMDY3Iik7CiAgICBwYXJhbXMuc2V0KCJjY2IiLCAiNC00Iik7CiAgICBwYXJhbXMuc2V0KCJjZW50ZXIiLCBgJHtvcHRzLmNlbnRlclswXX0sJHtvcHRzLmNlbnRlclsxXX1gKTsKICAgIHBhcmFtcy5zZXQoInpvb20iLCBTdHJpbmcob3B0cy56b29tKSk7CiAgICBwYXJhbXMuc2V0KCJzaXplIiwgYCR7b3B0cy53aWR0aCA/PyA0MDB9eCR7b3B0cy5oZWlnaHQgPz8gNDAwfWApOwogICAgaWYgKG9wdHMuc2NhbGUgIT0gbnVsbCkgcGFyYW1zLnNldCgic2NhbGUiLCBTdHJpbmcob3B0cy5zY2FsZSkpOwogICAgaWYgKG9wdHMuZm9ybWF0KSBwYXJhbXMuc2V0KCJmb3JtYXQiLCBvcHRzLmZvcm1hdCk7CiAgICBpZiAob3B0cy50aGVtZSkgcGFyYW1zLnNldCgidGhlbWUiLCBvcHRzLnRoZW1lKTsKICAgIGlmIChvcHRzLmxhbmd1YWdlKSBwYXJhbXMuc2V0KCJsYW5ndWFnZSIsIG9wdHMubGFuZ3VhZ2UpOwogICAgaWYgKG9wdHMucmVnaW9uKSBwYXJhbXMuc2V0KCJyZWdpb24iLCBvcHRzLnJlZ2lvbik7CiAgICBwYXJhbXMuc2V0KCJzaG93X2F0dHJpYnV0aW9uIiwgIjEiKTsKICAgIHBhcmFtcy5zZXQoIl9uY19jbGllbnRfY2FsbGVyIiwgIk11c2VfQXJ0aWZhY3QiKTsKICAgIHBhcmFtcy5zZXQoIl9uY19jbGllbnRfaWQiLCAiYXJ0aWZhY3Rfc3RhdGljIik7CiAgICBpZiAob3B0cy5tYXJrZXJzPy5sZW5ndGgpIHsKICAgICAgcGFyYW1zLnNldCgibWFya2VycyIsIG9wdHMubWFya2Vycy5tYXAoKG0pID0+IFsKICAgICAgICAuLi5tLnNjYWxlICYmIG0uc2NhbGUgIT09IDEgPyBbYHNjYWxlOiR7bS5zY2FsZX1gXSA6IFtdLAogICAgICAgIGAke20ucG9zaXRpb25bMF19LCR7bS5wb3NpdGlvblsxXX1gCiAgICAgIF0uam9pbigifCIpKS5qb2luKCJ8IikpOwogICAgfQogICAgcmV0dXJuIGAke1NUQVRJQ19NQVBfQkFTRX0/JHtwYXJhbXMudG9TdHJpbmcoKX1gOwogIH0KICBmdW5jdGlvbiBwbGFjZVF1ZXJ5KHBsYWNlKSB7CiAgICBjb25zdCBwYXJ0cyA9IFtdOwogICAgY29uc3QgYWxyZWFkeVNhaWQgPSAoaGF5c3RhY2ssIG5lZWRsZSkgPT4gewogICAgICBjb25zdCBlc2NhcGVkID0gbmVlZGxlLnJlcGxhY2UoL1suKis/XiR7fSgpfFtcXVxcXS9nLCAiXFwkJiIpOwogICAgICByZXR1cm4gbmV3IFJlZ0V4cChgKF58W15hLXowLTldKSR7ZXNjYXBlZH0oW15hLXowLTldfCQpYCwgImkiKS50ZXN0KGhheXN0YWNrKTsKICAgIH07CiAgICBmb3IgKGNvbnN0IHJhdyBvZiBbCiAgICAgIHBsYWNlLnZlbnVlIHx8IHBsYWNlLmxhYmVsLAogICAgICBwbGFjZS5hZGRyZXNzLAogICAgICBwbGFjZS5sb2NhbGl0eSwKICAgICAgcGxhY2UucmVnaW9uLAogICAgICBwbGFjZS5jb3VudHJ5CiAgICBdKSB7CiAgICAgIGNvbnN0IHZhbHVlID0gKHJhdyB8fCAiIikudHJpbSgpOwogICAgICBpZiAoIXZhbHVlKSBjb250aW51ZTsKICAgICAgaWYgKGFscmVhZHlTYWlkKHBhcnRzLmpvaW4oIiwgIiksIHZhbHVlKSkgY29udGludWU7CiAgICAgIHBhcnRzLnB1c2godmFsdWUpOwogICAgfQogICAgcmV0dXJuIHBhcnRzLmpvaW4oIiwgIik7CiAgfQogIGZ1bmN0aW9uIHBsYWNlVGFyZ2V0KHBsYWNlKSB7CiAgICBjb25zdCBuYW1lID0gKHBsYWNlLnZlbnVlIHx8IHBsYWNlLmxhYmVsIHx8ICIiKS50cmltKCk7CiAgICBjb25zdCBoYXNMb2NhdG9yID0gQm9vbGVhbigKICAgICAgcGxhY2UuYWRkcmVzcyAmJiBwbGFjZS5hZGRyZXNzLnRyaW0oKSB8fCBwbGFjZS5sb2NhbGl0eSAmJiBwbGFjZS5sb2NhbGl0eS50cmltKCkKICAgICk7CiAgICBpZiAobmFtZSAmJiBoYXNMb2NhdG9yKSByZXR1cm4gcGxhY2VRdWVyeShwbGFjZSk7CiAgICBpZiAodHlwZW9mIHBsYWNlLmxhdCA9PT0gIm51bWJlciIgJiYgdHlwZW9mIHBsYWNlLmxuZyA9PT0gIm51bWJlciIpIHsKICAgICAgcmV0dXJuIGAke3BsYWNlLmxhdH0sJHtwbGFjZS5sbmd9YDsKICAgIH0KICAgIHJldHVybiBwbGFjZVF1ZXJ5KHBsYWNlKTsKICB9CiAgZnVuY3Rpb24gaXNDb29yZGluYXRlUGFpcih2YWx1ZSkgewogICAgcmV0dXJuIC9eLT9cZCsoPzpcLlxkKyk/LC0/XGQrKD86XC5cZCspPyQvLnRlc3QodmFsdWUudHJpbSgpKTsKICB9CiAgZnVuY3Rpb24gZW5jb2RlTWFwc1ZhbHVlKHZhbHVlKSB7CiAgICBjb25zdCB0cmltbWVkID0gdmFsdWUudHJpbSgpOwogICAgaWYgKGlzQ29vcmRpbmF0ZVBhaXIodHJpbW1lZCkpIHJldHVybiB0cmltbWVkOwogICAgcmV0dXJuIGVuY29kZVVSSUNvbXBvbmVudCh0cmltbWVkKTsKICB9CiAgZnVuY3Rpb24gbWFwc1VybChiYXNlLCBwYXJhbXMpIHsKICAgIGNvbnN0IHF1ZXJ5ID0gT2JqZWN0LmVudHJpZXMocGFyYW1zKS5maWx0ZXIoKGVudHJ5KSA9PiBCb29sZWFuKGVudHJ5WzFdKSkubWFwKChba2V5LCB2YWx1ZV0pID0+IGAke2VuY29kZVVSSUNvbXBvbmVudChrZXkpfT0ke2VuY29kZU1hcHNWYWx1ZSh2YWx1ZSl9YCkuam9pbigiJiIpOwogICAgcmV0dXJuIGAke2Jhc2V9PyR7cXVlcnl9YDsKICB9CiAgZnVuY3Rpb24gbWFwc1NlYXJjaFVybChwbGFjZSkgewogICAgY29uc3QgcXVlcnkgPSBwbGFjZVRhcmdldChwbGFjZSk7CiAgICBpZiAoIXF1ZXJ5KSByZXR1cm4gbnVsbDsKICAgIHJldHVybiBtYXBzVXJsKCJodHRwczovL3d3dy5nb29nbGUuY29tL21hcHMvc2VhcmNoLyIsIHsKICAgICAgYXBpOiAiMSIsCiAgICAgIHF1ZXJ5CiAgICB9KTsKICB9CiAgZnVuY3Rpb24gbWFwc0RpcmVjdGlvbnNVcmwoZGVzdGluYXRpb24sIG9wdGlvbnMgPSB7fSkgewogICAgY29uc3QgZGVzdGluYXRpb25WYWx1ZSA9IHBsYWNlVGFyZ2V0KGRlc3RpbmF0aW9uKTsKICAgIGlmICghZGVzdGluYXRpb25WYWx1ZSkgcmV0dXJuIG51bGw7CiAgICByZXR1cm4gbWFwc1VybCgiaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9tYXBzL2Rpci8iLCB7CiAgICAgIGFwaTogIjEiLAogICAgICBkZXN0aW5hdGlvbjogZGVzdGluYXRpb25WYWx1ZSwKICAgICAgb3JpZ2luOiBvcHRpb25zLm9yaWdpbiA/IGAke29wdGlvbnMub3JpZ2luLmxhdH0sJHtvcHRpb25zLm9yaWdpbi5sbmd9YCA6IHZvaWQgMCwKICAgICAgdHJhdmVsbW9kZTogb3B0aW9ucy50cmF2ZWxtb2RlCiAgICB9KTsKICB9CiAgZnVuY3Rpb24gbW91bnRNYXAoY29udGFpbmVyLCBvcHRpb25zLCBvblVuYXZhaWxhYmxlKSB7CiAgICBjb25zdCB7IHN1cHBvcnRlZCB9ID0gZ2xvYmFsVGhpcy5IYXRjaE1hcHMuaXNNZXRhTWFwU3VwcG9ydGVkKCk7CiAgICBpZiAoIXN1cHBvcnRlZCkgewogICAgICBvblVuYXZhaWxhYmxlKCk7CiAgICAgIHJldHVybiBudWxsOwogICAgfQogICAgcmV0dXJuIGdsb2JhbFRoaXMuSGF0Y2hNYXBzLm1vdW50TWFwKGNvbnRhaW5lciwgewogICAgICAuLi5vcHRpb25zLAogICAgICBjbGllbnRJZDogImFydGlmYWN0X3dlYiIsCiAgICAgIG9uRmF0YWxFcnJvcjogb25VbmF2YWlsYWJsZQogICAgfSk7CiAgfQogIGZ1bmN0aW9uIG1vdW50UGxhY2VMaXN0TWFwKGNvbnRhaW5lciwgb3B0aW9ucywgb25VbmF2YWlsYWJsZSkgewogICAgY29uc3QgeyByb3dzLCBzZWxlY3RlZENsYXNzID0gIm1hcC1zZWxlY3RlZCIsIC4uLm1hcE9wdGlvbnMgfSA9IG9wdGlvbnM7CiAgICBjb25zdCBoaWdobGlnaHQgPSAoaW5kZXgsIHNjcm9sbCkgPT4gewogICAgICByb3dzLmZvckVhY2goKHJvdywgaSkgPT4gcm93LmNsYXNzTGlzdC50b2dnbGUoc2VsZWN0ZWRDbGFzcywgaSA9PT0gaW5kZXgpKTsKICAgICAgaWYgKHNjcm9sbCAmJiBpbmRleCAhPT0gbnVsbCkgewogICAgICAgIHJvd3NbaW5kZXhdLnNjcm9sbEludG9WaWV3KHsgYmxvY2s6ICJuZWFyZXN0IiB9KTsKICAgICAgfQogICAgfTsKICAgIGNvbnN0IG1hcCA9IG1vdW50TWFwKGNvbnRhaW5lciwgewogICAgICAuLi5tYXBPcHRpb25zLAogICAgICBtYXJrZXI6IChfcGxhY2UsIGluZGV4LCBzZWxlY3RlZCkgPT4gYDxkaXYgY2xhc3M9InBpbiR7c2VsZWN0ZWQgPyAiIHBpbi0tb24iIDogIiJ9Ij4ke2luZGV4ICsgMX08L2Rpdj5gLAogICAgICBvblNlbGVjdFBsYWNlOiAoaW5kZXgpID0+IGhpZ2hsaWdodChpbmRleCwgdHJ1ZSkKICAgIH0sIG9uVW5hdmFpbGFibGUpOwogICAgaWYgKG1hcCA9PT0gbnVsbCkgcmV0dXJuIG51bGw7CiAgICByb3dzLmZvckVhY2goKHJvdywgaW5kZXgpID0+IHsKICAgICAgcm93LmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgKCkgPT4gewogICAgICAgIG1hcC5zZWxlY3RQbGFjZShpbmRleCk7CiAgICAgICAgaGlnaGxpZ2h0KGluZGV4LCBmYWxzZSk7CiAgICAgIH0pOwogICAgfSk7CiAgICByZXR1cm4gbWFwOwogIH0KICBmdW5jdGlvbiBoZWF0bWFwT3ZlcmxheShpZCwgZGF0YSwgY29sb3JTdG9wcywgcmFkaXVzID0gMjApIHsKICAgIHJldHVybiB7CiAgICAgIGlkLAogICAgICBkYXRhLAogICAgICBsYXllcnM6IFt7CiAgICAgICAgaWQ6IGAke2lkfS1kZW5zaXR5YCwKICAgICAgICB0eXBlOiAiaGVhdG1hcCIsCiAgICAgICAgc291cmNlOiBpZCwKICAgICAgICBwYWludDogewogICAgICAgICAgImhlYXRtYXAtcmFkaXVzIjogcmFkaXVzLAogICAgICAgICAgImhlYXRtYXAtY29sb3IiOiBbImludGVycG9sYXRlIiwgWyJsaW5lYXIiXSwgWyJoZWF0bWFwLWRlbnNpdHkiXSwgLi4uY29sb3JTdG9wc10KICAgICAgICB9CiAgICAgIH1dCiAgICB9OwogIH0KICBhc3luYyBmdW5jdGlvbiBtb3VudENob3JvcGxldGgoY29udGFpbmVyLCBvcHRpb25zLCBvblVuYXZhaWxhYmxlKSB7CiAgICBjb25zdCB7CiAgICAgIGJvdW5kYXJ5VXJsLAogICAgICByb3dzLAogICAgICBmZWF0dXJlS2V5LAogICAgICByb3dLZXksCiAgICAgIHZhbHVlS2V5LAogICAgICBjb2xvclN0b3BzLAogICAgICBvdXRsaW5lQ29sb3IsCiAgICAgIG1pc3NpbmdMYWJlbCA9ICJubyBkYXRhIiwKICAgICAgdG9vbHRpcCwKICAgICAgLi4ubWFwT3B0aW9ucwogICAgfSA9IG9wdGlvbnM7CiAgICBjb25zdCB7IHN1cHBvcnRlZCB9ID0gZ2xvYmFsVGhpcy5IYXRjaE1hcHMuaXNNZXRhTWFwU3VwcG9ydGVkKCk7CiAgICBpZiAoIXN1cHBvcnRlZCkgewogICAgICBvblVuYXZhaWxhYmxlKCk7CiAgICAgIHJldHVybiBudWxsOwogICAgfQogICAgbGV0IGdlb21ldHJ5OwogICAgdHJ5IHsKICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChib3VuZGFyeVVybCk7CiAgICAgIGlmICghcmVzcG9uc2Uub2spIHRocm93IG5ldyBFcnJvcihgQm91bmRhcnkgZmV0Y2ggZmFpbGVkOiAke3Jlc3BvbnNlLnN0YXR1c31gKTsKICAgICAgZ2VvbWV0cnkgPSBhd2FpdCByZXNwb25zZS5qc29uKCk7CiAgICB9IGNhdGNoIHsKICAgICAgb25VbmF2YWlsYWJsZSgpOwogICAgICByZXR1cm4gbnVsbDsKICAgIH0KICAgIGNvbnN0IHZhbHVlcyA9IG5ldyBNYXAocm93cy5tYXAoKHJvdykgPT4gW3Jvd1tyb3dLZXldLCByb3dbdmFsdWVLZXldXSkpOwogICAgZm9yIChjb25zdCBmZWF0dXJlIG9mIGdlb21ldHJ5LmZlYXR1cmVzKSB7CiAgICAgIGZlYXR1cmUucHJvcGVydGllcy52YWx1ZSA9IHZhbHVlcy5nZXQoZmVhdHVyZS5wcm9wZXJ0aWVzW2ZlYXR1cmVLZXldKSA/PyBudWxsOwogICAgfQogICAgcmV0dXJuIG1vdW50TWFwKGNvbnRhaW5lciwgewogICAgICAuLi5tYXBPcHRpb25zLAogICAgICBiYXNlU3R5bGU6ICJncmF5c2NhbGUiLAogICAgICB0b29sdGlwOiB0b29sdGlwID8/ICgoZmVhdHVyZSkgPT4gYCR7ZmVhdHVyZS5wcm9wZXJ0aWVzLm5hbWV9OiAke2ZlYXR1cmUucHJvcGVydGllcy52YWx1ZSA/PyBtaXNzaW5nTGFiZWx9YCksCiAgICAgIG92ZXJsYXlzOiBbewogICAgICAgIGlkOiAicmVnaW9ucyIsCiAgICAgICAgZGF0YTogZ2VvbWV0cnksCiAgICAgICAgbGF5ZXJzOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgIGlkOiAicmVnaW9ucy1maWxsIiwKICAgICAgICAgICAgdHlwZTogImZpbGwiLAogICAgICAgICAgICBzb3VyY2U6ICJyZWdpb25zIiwKICAgICAgICAgICAgZmlsdGVyOiBbIiE9IiwgWyJnZXQiLCAidmFsdWUiXSwgbnVsbF0sCiAgICAgICAgICAgIHBhaW50OiB7CiAgICAgICAgICAgICAgImZpbGwtY29sb3IiOiBbImludGVycG9sYXRlIiwgWyJsaW5lYXIiXSwgWyJnZXQiLCAidmFsdWUiXSwgLi4uY29sb3JTdG9wc10sCiAgICAgICAgICAgICAgImZpbGwtb3BhY2l0eSI6IDAuNDUKICAgICAgICAgICAgfQogICAgICAgICAgfSwKICAgICAgICAgIHsKICAgICAgICAgICAgaWQ6ICJyZWdpb25zLW91dGxpbmUiLAogICAgICAgICAgICB0eXBlOiAibGluZSIsCiAgICAgICAgICAgIHNvdXJjZTogInJlZ2lvbnMiLAogICAgICAgICAgICBwYWludDogeyAibGluZS1jb2xvciI6IG91dGxpbmVDb2xvciwgImxpbmUtd2lkdGgiOiAxIH0KICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH1dCiAgICB9LCBvblVuYXZhaWxhYmxlKTsKICB9CiAgcmV0dXJuIF9fdG9Db21tb25KUyhtYXBfaGVscGVyc19leHBvcnRzKTsKfSkoKTsK having loaded (previously the button silently
    vanished when it had not). The query is name + area + city only: the
-   stored addresses carry research notes that Google Maps cannot match,
-   so name+full-address searches landed on no result. */
+   stored addresses carry research notes ("official site; verify which is
+   current", school codes, alternate listings) that Google Maps cannot
+   match, so name+full-address searches landed on no result. */
 function cleanMapsPart(v){return String(v||'').replace(/\([^)]*\)/g,' ')
  .replace(/;.*$/,'').replace(/\s+/g,' ').replace(/[\s,\/-]+$/,'').trim()}
 function mapsQueryFor(rec){
  var name=cleanMapsPart(rec.school_name||rec.preschool_name);
  var area=cleanMapsPart(rec.area||rec.branch_area).split(' - ')[0].trim();
  var addr=rec.full_address||rec.address||'';
- var city=s.city||(/gandhinagar/i.test(area+' '+addr)?'Gandhinagar':'Ahmedabad');
+ var city=rec.city||(/gandhinagar/i.test(area+' '+addr)?'Gandhinagar':'Ahmedabad');
  var parts=[name];
  if(area&&name.toLowerCase().indexOf(area.toLowerCase())<0)parts.push(area);
  if(parts.join(', ').toLowerCase().indexOf(city.toLowerCase())<0)parts.push(city);
@@ -1060,7 +1159,7 @@ function feeChart(s){
  var dots=pts.map(function(p){return '<circle cx="'+X(p.i)+'" cy="'+Y(p.v)+'" r="5" fill="var(--acc2)"/>'
   +'<text x="'+X(p.i)+'" y="'+(Y(p.v)-11)+'" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">₹'+Math.round(p.v/1000)+'k</text>'}).join('');
  var axis=cls.map(function(c,i){return '<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="13" fill="var(--mut)">Class '+c+(vals[i]==null?' (n/v)':'')+'</text>'}).join('');
- return '<svg class="feechart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Fee progression chart plotting only verified fees: '+pts.map(function(p){return 'Class '+p.c+' ₹'+p.v.toLocaleString('en-IN')+' ('+feeYearLabel(s)+')'}).join(', ')+'">'
+ return '<svg class="feechart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Fee progression chart ('+feeYearOfRec(s)+') plotting only verified fees: '+pts.map(function(p){return 'Class '+p.c+' ₹'+p.v.toLocaleString('en-IN')}).join(', ')+'">'
   +'<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="var(--line)"/>'
   +'<text x="6" y="'+(T+4)+'" font-size="12" fill="var(--mut)">₹'+Math.round(max/1000)+'k</text>'+seg+dots+axis+'</svg>'
   ;
@@ -1069,7 +1168,7 @@ function statRows(s){
  var k=s.key_stats||{};
  function v(x){if(x===true)return 'Yes';if(x===false)return 'No';return x==null||x===''?'<span class="nv">Not publicly verified</span>':esc(x)}
  var rows=[['Board / affiliation',txt(s.board_affiliation)],['Classes offered',txt(s.classes_offered)],
- ['Campus',esc(s.campus_branch)],['Area',esc(s.area)+' ('+esc(s.zone)+')'],
+ ['Campus',esc(s.campus_branch)],['City',esc(cityOf(s))],['Area',esc(s.area)+' ('+esc(s.zone)+' zone)'],
  ['Neighbourhood',esc(areaCat(s))],
  ['Google / Places rating',rating(s)+(s.google_rating_checked_date?' (checked '+esc(s.google_rating_checked_date)+')':'')+srcLink(s.google_rating_source_url,'rating source')],
  ['Student–teacher ratio',v(k.student_teacher_ratio)],
@@ -1085,7 +1184,7 @@ function derived(s){
  var hl=[cleanTierText(a.pedagogy_label)+' ('+schoolPedLabel(s)+')',
   'Board: '+trunc(s.board_affiliation,150)+' · Classes: '+trunc(s.classes_offered,80),
   s.area+' · '+areaCat(s).toLowerCase()+(s.google_rating!=null?' · ★ '+s.google_rating+' from '+s.google_review_count+' reviews':' · no rating found'),
-  s.fee_class_1_inr_annual!=null?'Class 1 fee ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+' ('+feeYearLabel(s)+')':'Class 1 fee not publicly verified — ask for the written fee card'];
+  s.fee_class_1_inr_annual!=null?'Class 1 fee ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+' ('+feeYearOfRec(s)+')':'Class 1 fee not publicly verified — ask for the written fee card'];
  if(s.awards_or_rankings)hl.push('Recognition: '+trunc(s.awards_or_rankings,170));
  return {highlights:hl,
   pros:[s.parent_review_positive_paraphrase?('Parents (paraphrased): '+trunc(s.parent_review_positive_paraphrase,230)):null,
@@ -1094,7 +1193,7 @@ function derived(s){
   cons:[s.parent_review_concern_paraphrase?('Parent concerns (paraphrased): '+trunc(s.parent_review_concern_paraphrase,230)):null,
         a.why_not_unique_or_caveat?('Pedagogy caveat: '+trunc(a.why_not_unique_or_caveat,200)):null,
         s.data_gaps?('Data gaps: '+trunc(s.data_gaps,200)):null].filter(Boolean),
-  best:'Inference: families near '+s.area+' wanting '+(s.boards.map(function(b){return BOARD[b]}).join(' / '))+' schooling'
+  best:'Inference: families near '+s.area+', '+cityOf(s)+' wanting '+(s.boards.map(function(b){return BOARD[b]}).join(' / '))+' schooling'
     +(a.new_tier==='A'?' with a unique pedagogy':' in a mainstream model')+'.',
   verify:['Written current Class 1 fee card with all inclusions/exclusions and refund terms',
     'Board affiliation/authorisation for the exact pathway your child would join',
@@ -1104,19 +1203,20 @@ function derived(s){
 function yesNo(v){return v===true?'Yes':v===false?'No':'<span class="nv">Not publicly verified</span>'}
 function schoolPageHTML(s){
  var a=s.pedagogy_audit,t=a.new_tier,d=derived(s),p=s.profile||{},m=p.management||{},ad=p.admissions||{},ct=p.contact||{};
+ var fy=feeYearOfRec(s),hasFee=[1,3,6,10].some(function(c){return s['fee_class_'+c+'_inr_annual']!=null});
  var searchUrl=mapsSearchUrlFor(s);
  var dirUrl=mapsDirectionsUrlFor(s);
  var website=ct.website||s.official_website;
  var flags=riskFlags(s);
- var sources=Array.from(new Set([].concat(s.all_source_urls||[],a.source_urls||[],p.profile_source_urls||[],ad.source_url?[ad.source_url]:[])));
+ var sources=Array.from(new Set([].concat(s.all_source_urls||[],a.source_urls||[],p.profile_source_urls||[],ad.source_url?[ad.source_url]:[],admOf(s).source_url?[admOf(s).source_url]:[])));
  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>'}
- return '<div class="hero"><p class="crumb"><button type="button" class="ghost backbtn">← PinMySchool · All 300 schools</button></p>'
+ return '<div class="hero"><p class="crumb"><button type="button" class="ghost backbtn">← PinMySchool · All 412 schools</button></p>'
  +'<div class="titlerow"><h1>'+esc(s.school_name)+'</h1>'+instaCard(s)+'</div>'+instaPanel(s)
- +'<p class="herometa">'+ico('pin')+esc(s.campus_branch)+' · '+esc(s.area)+' · '+esc(s.zone)+' zone</p>'
- +'<p>'+schoolPedChip(s)
- +s.boards.map(function(b){return '<span class="chip">'+BOARD[b]+'</span>'}).join('')+evidenceBadge(s)+'</p>'
+ +'<p class="herometa">'+ico('pin')+esc(s.campus_branch)+' · '+esc(s.area)+' · '+esc(cityOf(s))+' · '+esc(s.zone)+' zone</p>'
+ +'<p><span class="chip citychip">'+esc(cityOf(s))+'</span>'+schoolPedChip(s)
+ +s.boards.map(function(b){return '<span class="chip">'+BOARD[b]+'</span>'}).join('')+evidenceBadge(s)+admChip(s)+'</p>'
  +'<div class="bigstats"><div><div class="n">'+(s.google_rating==null?'—':'★ '+Number(s.google_rating).toFixed(2).replace(/0$/,''))+'</div><div class="l">'+(s.google_rating==null?'No Google/Places rating found':s.google_review_count+' reviews')+'</div></div>'
- +'<div><div class="n">'+(s.fee_class_1_inr_annual==null?'—':'₹'+Math.round(s.fee_class_1_inr_annual/1000)+'k')+'</div><div class="l">Class 1 fee '+(s.fee_class_1_inr_annual==null?'not publicly verified':'per year, '+feeYearLabel(s))+'</div></div>'
+ +'<div><div class="n">'+(s.fee_class_1_inr_annual==null?'—':'₹'+Math.round(s.fee_class_1_inr_annual/1000)+'k')+'</div><div class="l">Class 1 fee '+(s.fee_class_1_inr_annual==null?'not publicly verified':'per year · '+esc(fy))+'</div></div>'
  +'<div><div class="n">'+(ad.nursery_available===true?'Yes':ad.nursery_available===false?'No':'—')+'</div><div class="l">Nursery '+(ad.nursery_available==null?'not publicly verified':'available')+'</div></div>'
  +'<div><div class="n" style="font-size:20px;line-height:1.25">'+esc(areaCat(s))+'</div><div class="l">Neighbourhood · '+esc(s.zone)+' zone</div></div></div>'
  +'<div class="tagrow">'+tagChips(s)+'</div>'
@@ -1142,7 +1242,8 @@ function schoolPageHTML(s){
  +row('Principal',txt(m.principal))+row('Director / CEO',txt(m.director_or_ceo))
  +row('Management notes',txt(m.management_notes))+'</table>'
  +'</details>'
- +'<details id="sec-admissions" open><summary>Admissions — 2027-28 status, next year, including nursery</summary><table>'+admDetailRows(s)+'</table>'
+ +'<details id="sec-admissions" open><summary>Admissions — next year, including nursery</summary>'
+ +admDetailHTML(s)
  +'<table>'
  +row('Academic year (as stated by school)',txt(ad.academic_year))
  +row('Admission status',txt(ad.status_note))
@@ -1156,11 +1257,10 @@ function schoolPageHTML(s){
  +'</table>'
  +'<h3>Admission steps</h3>'+bullets(ad.admission_steps)
  +'<h3>Documents required</h3>'+bullets(ad.documents_required)+'</details>'
- +'<details id="sec-fees"><summary>Fees (annual, INR · '+esc(feeYearLabel(s))+')</summary><table><tr><th>Class</th><th>Annual fee</th><th>Fee year</th></tr>'
- +[1,3,6,10].map(function(c){return '<tr><td>Class '+c+'</td><td>'+inr(s['fee_class_'+c+'_inr_annual'])+'</td><td>'+(s['fee_class_'+c+'_inr_annual']==null?'—':esc(feeYearLabel(s)))+'</td></tr>'}).join('')+'</table>'
- +'<p class="small">Latest available verified fee shown; fee year is stated with every amount, or marked “year not stated” where the source did not give one.</p>'
+ +'<details id="sec-fees"><summary>Fees (annual, INR'+(hasFee?' · '+esc(fy):'')+')</summary><table><tr><th>Class</th><th>Annual fee'+(hasFee?' ('+esc(fy)+')':'')+'</th></tr>'
+ +[1,3,6,10].map(function(c){return '<tr><td>Class '+c+'</td><td>'+inr(s['fee_class_'+c+'_inr_annual'])+'</td></tr>'}).join('')+'</table>'
  +feeChart(s)
- +'<p><b>Fee year:</b> '+txt(s.fee_academic_year)
+ +'<p><b>Fee year:</b> '+(s.fee_academic_year?txt(s.fee_academic_year):hasFee?'<span class="nv">Year not stated by source</span>':txt(null))
  +(s.fee_source_label?'<br><b>Source:</b> '+esc(s.fee_source_label):'')
  +(function(){if(!s.fee_board_frc)return '';var m={'GSHSEB':'gseb','CBSE':'cbse','ICSE / CISCE':'icse','IB':'intl','Cambrige':'intl','Cambridge':'intl'}[s.fee_board_frc];return (m&&(s.boards||[]).indexOf(m)>=0)?'':'<br><b>Board as per FRC:</b> '+esc(s.fee_board_frc)})()
  +'<br><b>Includes/excludes:</b> '+txt(s.fee_includes_excludes)
@@ -1188,12 +1288,13 @@ function schoolPageHTML(s){
  +row('Email',ct.email?'<a href="mailto:'+esc(ct.email)+'">'+esc(ct.email)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Phone',ct.phone?'<a href="tel:'+esc(String(ct.phone).replace(/[^+\d]/g,''))+'">'+esc(ct.phone)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Alternate phone',txt(ct.alternate_phone))
- +row('Address',esc(ct.address||s.full_address))
+ +row('City',esc(cityOf(s)))+row('Address',esc(ct.address||s.full_address))
  +row('Map','<a href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps</a> · <a href="'+esc(dirUrl)+'" target="_blank" rel="noopener">Directions</a>')
  +'</table><p class="small">'+esc(s.pin_note||'')+'</p></details>'
- +similarSectionHTML(s)+'<details id="sec-sources"><summary>Sources</summary>'
+ +similarSectionHTML(s)
+ +'<details id="sec-sources"><summary>Sources</summary>'
  +'<h3>All sources</h3><ul class="src">'+sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>'
- +'<p><button type="button" class="ghost backbtn">← Back to all 312 schools</button></p></details>';
+ +'<p><button type="button" class="ghost backbtn">← Back to all 412 schools</button></p></details>';
 }
 
 function listOrText(v){
@@ -1211,13 +1312,14 @@ function prePageHTML(p){
    ?'Chain claim — not branch-verified':(p.teacher_student_ratio?'As published — verify at branch':'Not publicly verified');
  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>'}
  var feeVal=function(v){return v==null?'<span class="nv">Not publicly verified</span>':'₹'+Number(v).toLocaleString('en-IN')};
+ var preHasFee=f.monthly!=null||f.annual!=null||f.admission_fee!=null;
  return '<div class="hero"><p class="crumb"><button type="button" class="ghost backbtn">← PinMySchool · All '+PRE.length+' preschools</button></p>'
  +'<div class="titlerow"><h1>'+esc(p.preschool_name)+'</h1>'+instaCard(p)+'</div>'+instaPanel(p)
  +'<p class="herometa">'+ico('pin')+esc(p._chain)+' · '+esc(p.branch_area)+' · '+esc(p._zone)+' zone</p>'
  +'<p>'+prePedChips(p)
  +(isUniquePre(p)?'<span class="chip unique">Unique learning environment</span>':'')
  +'<span class="chip add">'+esc(p.franchise_or_company_owned)+'</span>'
- +(p._daycare?'<span class="chip">Daycare listed</span>':'')+'</p>'
+ +(p._daycare?'<span class="chip">Daycare listed</span>':'')+admChip(p)+'</p>'
  +'<div class="bigstats"><div><div class="n">'+(p.google_rating==null?'—':'★ '+Number(p.google_rating).toFixed(2).replace(/0$/,''))+'</div><div class="l">'+(p.google_rating==null?'No Google rating found':p.google_review_count+' reviews')+'</div></div>'
  +'<div><div class="n">'+(ratioShort?esc(ratioShort):'—')+'</div><div class="l">Teacher–student ratio · '+esc(ratioKind)+'</div></div>'
  +'<div><div class="n">'+(p.class_strength?esc(String(p.class_strength).split('(')[0].trim()):'—')+'</div><div class="l">Class strength '+(p.class_strength?'as published':'not publicly verified')+'</div></div>'
@@ -1263,15 +1365,16 @@ function prePageHTML(p){
  +row('Safety / medical',txt(fac.safety_medical))
  +row('Hygiene',txt(fac.hygiene))
  +row('AC classrooms',txt(fac.ac_classrooms))+'</table></details>'
- +'<details id="sec-pre-fees"><summary>Fees</summary><table>'
- +row('Monthly fee',f.monthly==null?feeVal(null):feeVal(f.monthly)+' ('+esc(feeYearLabel(p))+')')
- +row('Annual fee',f.annual==null?feeVal(null):feeVal(f.annual)+' ('+esc(feeYearLabel(p))+')')
- +row('Admission fee',f.admission_fee==null?feeVal(null):feeVal(f.admission_fee)+' ('+esc(feeYearLabel(p))+')')
- +row('Fee year',f.year?txt(f.year):'Year not stated')
+ +'<details id="sec-pre-fees"><summary>Fees'+(preHasFee?' · '+esc(feeYearShort(f.year)):'')+'</summary><table>'
+ +row('Monthly fee',feeVal(f.monthly))
+ +row('Annual fee',feeVal(f.annual))
+ +row('Admission fee',feeVal(f.admission_fee))
+ +row('Fee year',f.year?txt(f.year):preHasFee?'<span class="nv">Year not stated by source</span>':txt(null))
  +row('Inclusions',txt(f.inclusions))+'</table>'
  +(f.notes?'<p><b>Fee note:</b> '+esc(f.notes)+'</p>':'')
  +'<p class="small">Ask for the written fee card with inclusions, refund terms and annual escalation.</p></details>'
- +'<details id="sec-pre-admissions" open><summary>Admissions 2027-28 &amp; trial class</summary><table>'+admDetailRows(p)+'</table>'
+ +'<details id="sec-pre-admissions" open><summary>Admissions &amp; trial class</summary>'
+ +admDetailHTML(p)
  +'<h3>Admission steps</h3>'+listOrText(ad.steps)
  +'<h3>Documents required</h3>'+listOrText(ad.documents)
  +'<table>'+row('Timeline',txt(ad.timeline))+row('Trial class',txt(ad.trial_class))+'</table></details>'
@@ -1291,35 +1394,50 @@ function prePageHTML(p){
  +row('Website',p.website?'<a href="'+esc(p.website)+'" target="_blank" rel="noopener">'+esc(p.website)+'</a>':'<span class="nv">Not publicly verified</span>')
  +row('Map','<a href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Open in maps</a> · <a href="'+esc(dirUrl)+'" target="_blank" rel="noopener">Directions</a>')
  +'</table></details>'
- +similarSectionHTML(p)+'<details id="sec-pre-sources"><summary>Sources</summary>'
- +'<h3>Sources</h3>'+((p.sources&&p.sources.length)?'<ul class="tight">'+p.sources.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>':'<p class="nv">Not publicly verified</p>')
+ +similarSectionHTML(p)
+ +'<details id="sec-pre-sources"><summary>Sources</summary>'
+ +'<h3>Sources</h3>'+(((p.sources&&p.sources.length)||admOf(p).source_url)?'<ul class="tight">'+Array.from(new Set([].concat(p.sources||[],admOf(p).source_url?[admOf(p).source_url]:[]))).map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join('')+'</ul>':'<p class="nv">Not publicly verified</p>')
  +'</details>';
 }
 function openSchool(s,push){
  if(!s)return;
+ /* Build the page first: if rendering ever fails, the current view (list or
+    Saved) stays on screen instead of a blank page. */
+ var pageHTML;
+ try{pageHTML=s.isPre?prePageHTML(s):schoolPageHTML(s)}
+ catch(err){if(typeof showToast==='function')showToast('Could not open that page — please try again');return}
  if(!currentSchool)lastScroll=window.scrollY;
  currentSchool=s;mode=s.isPre?'preschools':'schools';
  $('tab-schools').setAttribute('aria-selected',s.isPre?'false':'true');
  $('tab-preschools').setAttribute('aria-selected',s.isPre?'true':'false');
  $('tab-board').setAttribute('aria-selected','false');
- $('schoolpage').innerHTML=s.isPre?prePageHTML(s):schoolPageHTML(s);
+ $('schoolpage').innerHTML=pageHTML;
  $('schoolpage').hidden=false;
  $('home').hidden=true;$('boardpage').hidden=true;
+ var savedEl=$('savedpage');if(savedEl)savedEl.hidden=true;
+ var insEl=$('insights');if(insEl)insEl.hidden=true;
+ document.body.classList.remove('savedview','mhome','msearch','filters-scrolled');
+ document.body.style.overflow='';
  document.title=s.school_name+' — '+s.area+' | PinMySchool';
  var hash=(s.isPre?'#preschool/':'#school/')+s.id;
- if(push!==false&&location.hash!==hash)safePush(null,'',hash);
- window.scrollTo(0,0);
+ if(push!==false&&location.hash!==hash)safePushState(hash);
+ scrollTopNow();
  Array.prototype.forEach.call($('schoolpage').querySelectorAll('.backbtn'),function(el){
   el.addEventListener('click',function(){closeSchool()})});
- bindTagChips($('schoolpage'));initInstagram($('schoolpage'));
+ try{bindTagChips($('schoolpage'));initInstagram($('schoolpage'));initSimilarCarousel($('schoolpage'))}catch(err){}
  Array.prototype.forEach.call($('schoolpage').querySelectorAll('.subnavbtn'),function(el){
   el.addEventListener('click',function(){var t=$(el.dataset.sec);if(t){if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView({block:'start'})}})});
+ scrollTopNow();
+ /* Scroll anchoring can re-jump after the Saved/list view is swapped for the
+    school page (heights differ a lot), leaving a blank-looking viewport
+    part-way down an empty stretch. Re-assert the top on the next frame. */
+ if(window.requestAnimationFrame)requestAnimationFrame(scrollTopNow);
 }
 function closeSchool(skipHash){
  currentSchool=null;
  $('schoolpage').hidden=true;$('schoolpage').innerHTML='';
  $('home').hidden=false;setTab(mode);
- if(!skipHash&&location.hash)safePush(null,'',location.pathname+location.search);
+ if(!skipHash&&location.hash)safePushState(location.pathname+location.search);
  window.scrollTo(0,lastScroll||0);
  if(mapDead)renderFallback();
 }
@@ -1361,35 +1479,44 @@ function renderCharts(){
   scatter='<svg class="feechart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Scatter of Google rating against Class 1 fee for '+both.length+' schools">'
    +[3.5,4,4.5,5].map(function(r){return '<line x1="'+L+'" y1="'+Y(r)+'" x2="'+(W-R)+'" y2="'+Y(r)+'" stroke="var(--line)"/><text x="4" y="'+(Y(r)+4)+'" font-size="12" fill="var(--mut)">'+r.toFixed(1)+'</text>'}).join('')
    +both.map(function(s){var small=(s.google_review_count||0)<20;
-     return '<circle cx="'+X(s.fee_class_1_inr_annual)+'" cy="'+Y(Math.min(5,Math.max(3.4,s.google_rating)))+'" r="'+(small?4:6)+'" fill="'+(s.pedagogy_audit.new_tier==='A'?'#0f7a4d':'#8a8378')+'" fill-opacity="'+(small?0.45:0.85)+'"><title>'+esc(s.school_name)+' — ★'+s.google_rating+' ('+s.google_review_count+' reviews), Class 1 ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+' ('+feeYearLabel(s)+')</title></circle>'}).join('')
+     return '<circle cx="'+X(s.fee_class_1_inr_annual)+'" cy="'+Y(Math.min(5,Math.max(3.4,s.google_rating)))+'" r="'+(small?4:6)+'" fill="'+(s.pedagogy_audit.new_tier==='A'?'#0f7a4d':'#8a8378')+'" fill-opacity="'+(small?0.45:0.85)+'"><title>'+esc(s.school_name)+' — ★'+s.google_rating+' ('+s.google_review_count+' reviews), Class 1 ₹'+s.fee_class_1_inr_annual.toLocaleString('en-IN')+' ('+feeYearOfRec(s)+')</title></circle>'}).join('')
    +'<text x="'+L+'" y="'+(H-10)+'" font-size="12" fill="var(--mut)">Class 1 fee → (max ₹'+Math.round(fmax/1000)+'k)</text>'
    +'<text x="'+(W-R)+'" y="'+(H-10)+'" text-anchor="end" font-size="12" fill="var(--mut)">★ rating</text></svg>'
-   +'<p class="small">Faded dots rest on fewer than 20 reviews.</p>';
+   +'<p class="small">Faded dots rest on fewer than 20 reviews. Fees are each school\'s latest published figure; hover a dot for its fee year.</p>';
  }
  $('chartgrid').innerHTML=
   '<div class="chartcard"><h3>Board mix</h3>'+barRows(boardPairs)+'</div>'
   +'<div class="chartcard"><h3>Pedagogy mix</h3>'+barRows(pedPairs,['#0f7a4d','#8a8378'])+'</div>'
   +'<div class="chartcard"><h3>Class 1 fee distribution</h3>'+barRows(binPairs)
-  +'<p class="small">'+fees.length+' of '+n+' schools with a published Class 1 fee. Latest available fee per school; years vary — each card/detail states its fee year.</p></div>'
+  +'<p class="small">'+fees.length+' of '+n+' schools with a published Class 1 fee. Latest published fee per school, so fee years differ — each card shows its year.</p></div>'
   +'<div class="chartcard"><h3>Rating vs Class 1 fee</h3>'+scatter
   +'<p class="small">'+both.length+' of '+n+' schools with both values.</p></div>';
 }
-['q','tagq','ped','board','city','zone','areacat','feemin','feemax','rating','adm2728','sort','incfee','incrating'].forEach(function(id){
+['q','tagq','city','ped','board','adm','zone','areacat','rating','sort','incfee','incrating'].forEach(function(id){
  $(id).addEventListener('input',function(){applyFilters()});$(id).addEventListener('change',function(){applyFilters()})});
+/* Fee thumbs clamp against each other instead of crossing. */
+['feemin','feemax'].forEach(function(id){
+ $(id).addEventListener('input',function(){
+  var r=feeRange();
+  if(id==='feemin'&&r.min>r.max)$('feemin').value=r.max;
+  if(id==='feemax'&&r.max<r.min)$('feemax').value=r.min;
+  syncFeeSlider();applyFilters()});
+ $(id).addEventListener('change',function(){syncFeeSlider();applyFilters()})});
+syncFeeSlider();
 $('reset').addEventListener('click',function(){
- $('q').value='';$('tagq').value='';$('ped').value='all';$('board').value='all';if($('city'))$('city').value='all';$('zone').value='all';
- $('areacat').value='all';$('feemin').value='0';$('feemax').value='300000';syncFee();$('rating').value='0';$('adm2728').value='all';$('sort').value='ped';
+ $('q').value='';$('tagq').value='';$('city').value='all';$('ped').value='all';$('board').value='all';$('adm').value='all';$('zone').value='all';
+ $('areacat').value='all';setFeeRange(0,FEE_CAP);$('rating').value='0';$('sort').value='ped';
  $('incfee').checked=true;$('incrating').checked=true;applyFilters()});
 $('showmore').addEventListener('click',function(){shownCount+=24;renderCards()});
 
 /* Preschool filter wiring */
-['preq','pretag','prechain','preprog','preped','preunique','prezone','preday','preadm2728','presort'].forEach(function(id){
+['preq','pretag','prechain','preprog','preped','preunique','preadm','prezone','preday','presort'].forEach(function(id){
  $(id).addEventListener('input',function(){applyFilters()});$(id).addEventListener('change',function(){applyFilters()})});
 $('prereset').addEventListener('click',function(){
  $('preq').value='';$('pretag').value='';$('prechain').value='all';$('preprog').value='all';
- $('preped').value='all';$('preunique').value='all';$('prezone').value='all';$('preday').value='all';$('preadm2728').value='all';$('presort').value='ped';applyFilters()});
+ $('preped').value='all';$('preunique').value='all';$('preadm').value='all';$('prezone').value='all';$('preday').value='all';$('presort').value='ped';applyFilters()});
 (function(){
- fillPreCounts();fillAdmCounts();
+ fillPreCounts();
  var chains={},zones={},tc={};
  PRE.forEach(function(p){chains[p._chain]=(chains[p._chain]||0)+1;zones[p._zone]=(zones[p._zone]||0)+1;
   (p.tags||[]).forEach(function(t){var k=normTag(t);tc[k]=(tc[k]||0)+1})});
@@ -1407,7 +1534,7 @@ $('prereset').addEventListener('click',function(){
    .map(function(c){return '<option value="'+c+'">'+c+' ('+(acats[c]||0)+')</option>'}).join('');
  var top=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]});
  $('pretaglist').innerHTML=top.slice(0,120).map(function(t){return '<option value="'+esc(t)+'">'}).join('');
- var picks=['daycare','montessori','waldorf','franchise','playgroup','nursery','cctv','transport','meals','eurokids','kidzee'];
+ var picks=['admissions-open-2027-28','admissions-closed-2027-28','daycare','montessori','waldorf','franchise','playgroup','nursery','cctv','transport','meals','eurokids','kidzee'];
  $('prepopulartags').innerHTML='<span class="small">Popular tags:</span> '+picks.filter(function(t){return tc[normTag(t)]}).map(function(t){
   return '<button type="button" class="tagchip" data-tag="'+esc(t)+'">'+esc(t)+' ('+tc[normTag(t)]+')</button>'}).join('');
  bindTagChips($('prepopulartags'));
@@ -1418,7 +1545,7 @@ $('prereset').addEventListener('click',function(){
  DATA.forEach(function(s){tagsOf(s).forEach(function(t){var k=normTag(t);counts[k]=(counts[k]||0)+1})});
  var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]});
  $('taglist').innerHTML=top.slice(0,120).map(function(t){return '<option value="'+esc(t)+'">'}).join('');
- var picks=['nursery-available','CBSE','GSEB','Cambridge','Montessori','Gujarati medium','English medium','gandhinagar-corridor','transport','playground','library','sports','girls','boys','boarding'];
+ var picks=['Ahmedabad','Surat','Pune','admissions-open-2027-28','admissions-closed-2027-28','nursery-available','CBSE','GSEB','Cambridge','Montessori','Gujarati medium','English medium','gandhinagar-corridor','transport','playground','library','sports','girls','boys','boarding'];
  $('populartags').innerHTML='<span class="small">Popular tags:</span> '+picks.filter(function(t){return counts[normTag(t)]}).map(function(t){
   return '<button type="button" class="tagchip" data-tag="'+esc(t)+'">'+esc(t)+' ('+counts[normTag(t)]+')</button>'}).join('');
  bindTagChips($('populartags'));
@@ -1459,9 +1586,9 @@ function setTab(which){
  document.title=pre?(PRE.length+' Ahmedabad preschools — franchise branches listed separately | PinMySchool'):'PinMySchool — Find the right school near you.';
  if(!currentSchool){$('home').hidden=false;applyFilters(true)}
 }
-$('tab-schools').addEventListener('click',function(){if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}setTab('schools');safePush(null,'',location.pathname+location.search);window.scrollTo(0,0)});
-$('tab-preschools').addEventListener('click',function(){if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}setTab('preschools');safePush(null,'','#preschools');window.scrollTo(0,0)});
-$('tab-board').addEventListener('click',function(){setTab('board');safePush(null,'','#board');window.scrollTo(0,0)});
+$('tab-schools').addEventListener('click',function(){if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}setTab('schools');safePushState(location.pathname+location.search);window.scrollTo(0,0)});
+$('tab-preschools').addEventListener('click',function(){if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}setTab('preschools');safePushState('#preschools');window.scrollTo(0,0)});
+$('tab-board').addEventListener('click',function(){setTab('board');safePushState('#board');window.scrollTo(0,0)});
 function selectBoard(id){
  Array.prototype.forEach.call(document.querySelectorAll('.selcard'),function(el){
   var on=el.dataset.board===id;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on?'true':'false')});
@@ -1495,10 +1622,15 @@ routeFromHash=function(){
 };
 if(location.hash==='#board')setTab('board');
 /* ---- Board quiz (exact weights from research) ---- */
-/* QUIZ loaded from data/quiz.json */
-/* BNAMES loaded from data/quiz.json */
-/* BRANCH_Q loaded from data/quiz.json */
-/* SWITCH_QS loaded from data/quiz.json */
+var QUIZ={"title": "Which board fits your child?", "disclaimer": "Guidance, not a verdict. Board is only one factor; the specific school, teachers, commute, fees over 12 years and your child's temperament matter more. Verify authorisation/affiliation and admissions directly with shortlisted schools.", "max_possible": {"gseb": 28, "cbse": 36, "cisce": 28, "cambridge": 26, "ib": 33, "nios": 27}, "questions": [{"id": "learning_style", "decision_dimension": "Learning style", "why_this_matters": "Boards differ most in daily classroom method: inquiry/projects vs textbook structure vs detailed reading.", "question": "How does your child learn best right now?", "options": [{"label": "Asking questions, exploring, making projects", "scores": {"ib": 3, "cambridge": 2, "cisce": 1, "nios": 1}}, {"label": "Clear structure, textbooks, regular tests", "scores": {"cbse": 3, "gseb": 2, "cisce": 1}}, {"label": "Reading, language and detailed study", "scores": {"cisce": 3, "ib": 1, "cambridge": 1}}, {"label": "Too young to tell — keep options open", "scores": {"cbse": 2, "cambridge": 1, "cisce": 1}}], "counterfactual_template": "If your child's learning style were '{option}' instead, {board} would gain +{gain} points."}, {"id": "homework_assessment", "decision_dimension": "Homework & assessment", "why_this_matters": "Homework load and how progress is judged affect family life every week, not just exam years.", "question": "What homework and assessment style suits your family?", "options": [{"label": "Regular homework, frequent tests, clear marks", "scores": {"cbse": 3, "gseb": 2, "cisce": 1}}, {"label": "Projects, presentations and reflection over rote homework", "scores": {"ib": 3, "cambridge": 2, "nios": 2}}, {"label": "Detailed reading and long written assignments", "scores": {"cisce": 3, "ib": 1}}, {"label": "Light homework in early years, rigour later", "scores": {"cambridge": 2, "ib": 1, "gseb": 1, "nios": 1}}], "counterfactual_template": "If your family preferred '{option}' for homework/assessment, {board} would gain +{gain} points."}, {"id": "exam_pressure", "decision_dimension": "Exam pressure & workload", "why_this_matters": "Some boards concentrate stakes in board exams; others spread assessment across coursework and internal evaluation.", "question": "How does your child handle exam pressure and workload?", "options": [{"label": "Thrives with clear exams and competition", "scores": {"cbse": 2, "cisce": 2, "gseb": 1}}, {"label": "Does better with continuous assessment and projects", "scores": {"ib": 2, "cambridge": 2, "nios": 3}}, {"label": "Needs lower pressure in the early years", "scores": {"gseb": 2, "ib": 1, "nios": 2}}, {"label": "Can handle a heavy workload when interested", "scores": {"ib": 2, "cisce": 2, "cambridge": 1}}], "counterfactual_template": "If your child handled pressure as '{option}', {board} would gain +{gain} points."}, {"id": "budget", "decision_dimension": "Budget", "why_this_matters": "Published Class 1 fee medians across our 412 schools: GSEB ~₹18k (n=83), CBSE ~₹58k (n=75), CISCE ~₹91k (n=8), Cambridge ~₹1.9L (n=2), IB ~₹2.3L (n=4), grouped by the board each fee belongs to (FRC board where FRC-sourced). Fees rise by senior classes, so budget for 12 years.", "question": "What annual fee budget can you sustain for 12 years, not just Class 1?", "options": [{"label": "Under ₹60,000 a year", "scores": {"gseb": 3, "cbse": 2, "nios": 3}}, {"label": "₹60,000–₹1.2 lakh a year", "scores": {"cbse": 3, "cisce": 2, "gseb": 1, "nios": 1}}, {"label": "₹1.2–₹2.5 lakh a year", "scores": {"cisce": 2, "cambridge": 2, "ib": 2, "cbse": 1}}, {"label": "Above ₹2.5 lakh if the value is clear", "scores": {"ib": 3, "cambridge": 3}}], "counterfactual_template": "If your sustainable budget were '{option}', {board} would gain +{gain} points. Reconsider whether the higher fee buys outcomes you actually want."}, {"id": "foreign_study", "decision_dimension": "End goal: foreign study", "why_this_matters": "IB and Cambridge are designed for international recognition; Indian boards can still lead abroad but need more bridging (subject choices, tests, predicted grades).", "question": "How likely is undergraduate study outside India after Class 12?", "options": [{"label": "Very likely / already planned", "scores": {"ib": 3, "cambridge": 3}}, {"label": "Possible — keep the door open", "scores": {"cambridge": 2, "ib": 2, "cisce": 1, "cbse": 1}}, {"label": "Unlikely — India first", "scores": {"cbse": 3, "gseb": 2, "cisce": 1, "nios": 1}}, {"label": "No idea yet", "scores": {"cbse": 2, "cambridge": 1, "cisce": 1}}], "counterfactual_template": "If foreign study after Class 12 were '{option}' instead, {board} would gain +{gain} points."}, {"id": "neet_jee", "decision_dimension": "End goal: NEET/JEE", "why_this_matters": "Eligibility is board-neutral, but syllabus alignment differs: CBSE is closest to NCERT-based NEET/JEE; IB's two-science diploma can block NEET subject requirements.", "question": "How important are NEET (medicine) or JEE (IIT/NIT engineering)?", "options": [{"label": "Primary goal", "scores": {"cbse": 4, "gseb": 2, "nios": 2}}, {"label": "Important option to keep open", "scores": {"cbse": 3, "gseb": 1, "cisce": 1, "nios": 1}}, {"label": "Possible, but not dominant", "scores": {"cisce": 2, "cbse": 1, "cambridge": 1}}, {"label": "Not a goal", "scores": {"ib": 2, "cambridge": 2, "cisce": 1}}], "counterfactual_template": "If NEET/JEE importance were '{option}', {board} would gain +{gain} points."}, {"id": "home_language_gujarati", "decision_dimension": "Language at home & Gujarati", "why_this_matters": "GSEB protects Gujarati literacy best; CBSE offers Gujarati as a subject; IB/Cambridge/CISCE are English-dominant with limited Gujarati.", "question": "What language is spoken at home, and how important is Gujarati literacy?", "options": [{"label": "Gujarati at home; strong Gujarati literacy is very important", "scores": {"gseb": 4, "cbse": 1}}, {"label": "Gujarati/Hindi at home; Gujarati as a subject is enough", "scores": {"cbse": 2, "gseb": 1, "cisce": 1}}, {"label": "English is already common at home; Gujarati is nice to have", "scores": {"cisce": 2, "cambridge": 2, "ib": 2}}, {"label": "We want English plus an additional foreign language", "scores": {"ib": 3, "cambridge": 1}}], "counterfactual_template": "If your language priority were '{option}', {board} would gain +{gain} points."}, {"id": "english_ambition", "decision_dimension": "English ambition", "why_this_matters": "CISCE, IB and Cambridge typically demand and build the most polished English writing; GSEB English-medium varies widely by school.", "question": "How important is polished English fluency and writing?", "options": [{"label": "Top priority — academic English writing matters most", "scores": {"cisce": 3, "ib": 2, "cambridge": 2}}, {"label": "Important, alongside Gujarati/Hindi", "scores": {"cbse": 2, "cisce": 1, "gseb": 1}}, {"label": "Functional English is enough", "scores": {"gseb": 2, "cbse": 1}}, {"label": "English plus global communication and presentation", "scores": {"ib": 3, "cambridge": 2}}], "counterfactual_template": "If your English ambition were '{option}', {board} would gain +{gain} points."}, {"id": "relocation_mobility", "decision_dimension": "Relocation & mobility", "why_this_matters": "CBSE transfers easiest within India; IB/Cambridge transfer best internationally; GSEB is Gujarat-bound; NIOS is location-flexible.", "question": "How likely is your family to relocate in the next 10 years?", "options": [{"label": "Outside India is possible", "scores": {"ib": 3, "cambridge": 2}}, {"label": "Within India is likely", "scores": {"cbse": 3, "cisce": 1}}, {"label": "Staying in Gujarat / Ahmedabad", "scores": {"gseb": 2, "cbse": 1, "cisce": 1}}, {"label": "Uncertain — flexibility matters most", "scores": {"cbse": 2, "nios": 2, "ib": 1}}], "counterfactual_template": "If your relocation outlook were '{option}', {board} would gain +{gain} points."}, {"id": "subject_breadth", "decision_dimension": "Subject breadth & choice", "why_this_matters": "IB keeps six subject groups to 18; CISCE is broad and detailed; CBSE/GSEB stream earlier into Science/Commerce/Arts; NIOS allows unusual combinations.", "question": "Which subject path do you want for Classes 9–12?", "options": [{"label": "Broad subjects kept open till 18, no early streaming", "scores": {"ib": 3, "cisce": 1, "cambridge": 1}}, {"label": "Science depth for competitive exams", "scores": {"cbse": 3, "gseb": 2}}, {"label": "Broad humanities, languages and commerce options", "scores": {"cisce": 3, "cbse": 1}}, {"label": "Flexible/unusual subject combinations, self-paced", "scores": {"nios": 3, "cambridge": 1}}], "counterfactual_template": "If your preferred subject path were '{option}', {board} would gain +{gain} points."}, {"id": "extracurricular", "decision_dimension": "Extracurricular breadth", "why_this_matters": "IB/Cambridge build CAS/creativity and research into the programme; CISCE schools often have strong co-curriculars; CBSE/GSEB vary by school; homeschool families arrange their own.", "question": "What extracurricular life do you want built into schooling?", "options": [{"label": "Sports, arts, service and research built into the programme", "scores": {"ib": 3, "cambridge": 2, "cisce": 1}}, {"label": "Strong school clubs, sports and cultural activities", "scores": {"cisce": 2, "cbse": 2, "cambridge": 1}}, {"label": "Olympiads and academic competitions first", "scores": {"cbse": 3, "gseb": 1}}, {"label": "We will arrange activities outside school ourselves", "scores": {"nios": 3, "gseb": 1}, "homeschool_signal": 2}], "counterfactual_template": "If your extracurricular preference were '{option}', {board} would gain +{gain} points."}, {"id": "commute_availability", "decision_dimension": "Commute & availability", "why_this_matters": "A theoretically better board loses to a good nearby school: long commutes cost sleep, play and family time for 12 years. Verified authorisation matters for IB/Cambridge.", "question": "What commute and school availability is realistic for your family?", "options": [{"label": "Only schools within ~30 minutes; mostly GSEB/CBSE nearby", "scores": {"gseb": 2, "cbse": 2}}, {"label": "Up to ~45 minutes; good CBSE/CISCE options nearby", "scores": {"cbse": 2, "cisce": 2}}, {"label": "A verified Cambridge/IB school is nearby and reachable", "scores": {"cambridge": 2, "ib": 2}}, {"label": "We would move home or accept a long commute for the right school", "scores": {"ib": 1, "cambridge": 1, "cisce": 1, "nios": 1}}], "counterfactual_template": "If your commute/availability reality were '{option}', {board} would gain +{gain} points. Reconsider commute before board prestige."}, {"id": "parent_time", "decision_dimension": "Parent time", "why_this_matters": "Homeschooling/NIOS only works with sustained parent teaching and organising time; school boards differ less here, so this mainly tests the homeschool path.", "question": "Can a parent give focused teaching/organising time most days, for years?", "options": [{"label": "Yes — 2+ hours daily; we want to teach at home", "scores": {"nios": 3}, "homeschool_signal": 3}, {"label": "Some time, with tutors/classes helping", "scores": {"nios": 2}, "homeschool_signal": 2}, {"label": "Limited time — school must do the teaching", "scores": {"cbse": 1, "gseb": 1, "cisce": 1}, "homeschool_signal": 0}, {"label": "No — both parents fully occupied", "scores": {"cbse": 1, "cisce": 1}, "homeschool_signal": -2}], "counterfactual_template": "If parent time available were '{option}', {board} would gain +{gain} points."}, {"id": "child_social", "decision_dimension": "Child temperament & social needs", "why_this_matters": "Daily peers and routine suit most children; a smaller/self-arranged social world suits some and harms others. This also tests homeschool fit.", "question": "How does your child do with peers and external structure?", "options": [{"label": "Needs daily peers, routine and teachers", "scores": {"cbse": 2, "cisce": 1, "gseb": 1}, "homeschool_signal": -2}, {"label": "Happy with smaller groups and activities we arrange", "scores": {"nios": 2}, "homeschool_signal": 2}, {"label": "School environment is currently harming learning or health", "scores": {"nios": 3}, "homeschool_signal": 3}, {"label": "Too young to tell", "scores": {"cbse": 1, "cambridge": 1}, "homeschool_signal": 0}], "counterfactual_template": "If your child's social/structure needs were '{option}', {board} would gain +{gain} points."}]};
+var BNAMES={gseb:'GSEB',cbse:'CBSE',cisce:'CISCE (ICSE/ISC)',cambridge:'Cambridge',ib:'IB',nios:'NIOS'};
+var BRANCH_Q={question:'Are you open to switching boards mid-education?',note:'Many families start in one board and move later — for NEET/JEE alignment, foreign study, cost, relocation or fit. If you are open to it, five extra questions at the end build a switch plan with the right class to move. If not, the quiz stays exactly as it was.',options:['Yes — a planned switch is likely','Maybe — if it clearly helps','No — one board throughout','Not sure yet']};
+var SWITCH_QS=[
+{id:'switch_reason',question:'What is the main reason you would switch?',options:['Foreign education later','NEET / JEE preparation','Lower cost, or better value','Child struggling — or ready for more challenge','Relocation (city or country move)','Language — e.g. Gujarati / English balance','School availability near home','Curriculum fit / learning style']},
+{id:'switch_when',question:'When would you consider switching?',options:['Early primary (Classes 1–5)','Middle school (Classes 6–8)','Before Class 9','After Class 10, into Class 11','Whenever needed — no fixed plan']},
+{id:'switch_disruption',question:'How much disruption can your child handle?',options:['Adapts easily to new places and routines','Needs about a term to settle','Sensitive to change — minimise disruption']},
+{id:'switch_budget',question:'What happens to the budget at the switch?',options:['Can increase significantly','Similar budget','Need lower fees after switching']},
+{id:'switch_goal',question:'What is the end goal after Class 12?',options:['India professional courses — NEET / JEE','Indian university (other degrees)','Foreign university','Undecided']}];
 var qStep=0,qAns=new Array(QUIZ.questions.length).fill(null),qBranch=null,qSwitchAns=new Array(SWITCH_QS.length).fill(null);
 function switchOpen(){return qBranch!=null&&qBranch!==2}
 function quizFlow(){var f=[{kind:'branch'}];
@@ -1657,7 +1789,10 @@ function switchPlanHtml(r,ranked){
  +'<div class="sblock"><h4>Risks and checks</h4><ul class="tight">'+li(plan.risks)+'</ul></div>'
  +'</div></section>';
 }
-/* QCONSTRAINT loaded from data/quiz.json */
+var QCONSTRAINT={
+ budget:'Budget is a real constraint, not a preference to flip — only reconsider it if the money genuinely changes, sustained over 12 years.',
+ parent_time:'Parent time is a real constraint, not a preference to flip — only reconsider it if an adult can truly give that time for years.',
+ child_social:'Your child’s temperament and social needs are a constraint to respect, not a preference to flip.'};
 function qPts(q,oi,k){return (q.options[oi].scores||{})[k]||0}
 function qMax(q,k){return Math.max.apply(null,q.options.map(function(o){return (o.scores||{})[k]||0}))}
 function breakdownHtml(k,score){
@@ -1766,7 +1901,7 @@ function quizResult(){
  html+=switchPlanHtml(r,ranked);
  var filterMap={gseb:'gseb',cbse:'cbse',cisce:'icse',cambridge:'intl',ib:'intl'};
  html+='<div class="qnav qnavresult"><button type="button" class="qbtn ghost2" id="qback2">← Change answers</button>'
- +(filterMap[top]?'<button type="button" class="qbtn" id="qsee">See '+BNAMES[top]+' schools in the 312 →</button>'
+ +(filterMap[top]?'<button type="button" class="qbtn" id="qsee">See '+BNAMES[top]+' schools in the 412 →</button>'
    :'<button type="button" class="qbtn" id="qsee">Read homeschooling guidance ↑</button>')
  +'<button type="button" class="qbtn ghost2" id="qrestart">Restart quiz</button></div>'
  +'<p class="small" style="margin-top:18px">'+esc(QUIZ.disclaimer)+'</p>';
@@ -1776,13 +1911,13 @@ function quizResult(){
  $('qsee').addEventListener('click',function(){
   if(filterMap[top]){setTab('schools');$('board').value=filterMap[top];
    if(top==='cambridge')$('tagq').value='Cambridge';else if(top==='ib')$('tagq').value='IB';else $('tagq').value='';
-   applyFilters();safePush(null,'',location.pathname+location.search);
+   applyFilters();safePushState(location.pathname+location.search);
    $('listhead').scrollIntoView({block:'start'});}
   else{$('homeschool').scrollIntoView({block:'start'})}});
 }
 function goToQuiz(){
  setTab('board');
- safePush(null,'','#board');
+ safePushState('#board');
  $('quizbox').scrollIntoView({block:'start'});
 }
 Array.prototype.forEach.call(document.querySelectorAll('.quizcta-btn'),function(el){
@@ -1824,15 +1959,15 @@ quizRender();
   if(scroll!==false)$('schoolfilters').scrollIntoView({block:'start'})}
  function goPreschools(scroll){if(isMobile()){enterSearch('preschools');return}
   view='preschools';if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}
-  setTab('preschools');safePush(null,'','#preschools');
+  setTab('preschools');safePushState('#preschools');
   if(scroll!==false)$('prefilters').scrollIntoView({block:'start'})}
  function goHome(){view='home';if(currentSchool){currentSchool=null;$('schoolpage').hidden=true}
   setTab('schools');view='home';document.body.dataset.view='list';syncToggle();
   setMScreen(isMobile()?'home':null);syncNav();
-  safePush(null,'',location.pathname+location.search);window.scrollTo(0,0)}
+  safePushState(location.pathname+location.search);window.scrollTo(0,0)}
  function goBoard(){view='board';setMScreen(null);setTab('board');view='board';syncNav();
-  safePush(null,'','#board');window.scrollTo(0,0)}
- function goQuiz(){view='quiz';setMScreen(null);setTab('board');view='quiz';syncNav();safePush(null,'','#board');
+  safePushState('#board');window.scrollTo(0,0)}
+ function goQuiz(){view='quiz';setMScreen(null);setTab('board');view='quiz';syncNav();safePushState('#board');
   $('quizbox').scrollIntoView({block:'start'})}
  goToQuiz=goQuiz;
  Array.prototype.forEach.call(document.querySelectorAll('.quizcta-btn'),function(el){
@@ -1881,6 +2016,9 @@ quizRender();
  Array.prototype.forEach.call(document.querySelectorAll('[data-quick-pre]'),function(el){
   el.addEventListener('click',function(){goPreschools(false);$('pretag').value=el.dataset.quickPre;
    applyFilters();renderActiveChips();landOnList('preschools')})});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-quick-adm]'),function(el){
+  el.addEventListener('click',function(){view='schools';setTab('schools');view='schools';syncNav();
+   $('adm').value=el.dataset.quickAdm;applyFilters();renderActiveChips();landOnList('schools')})});
  Array.prototype.forEach.call(document.querySelectorAll('[data-quick-unique]'),function(el){
   el.addEventListener('click',function(){goPreschools(false);$('preunique').value='unique';
    applyFilters();renderActiveChips();landOnList('preschools')})});
@@ -1904,19 +2042,24 @@ quizRender();
  $('vt-map').addEventListener('click',function(){document.body.dataset.view='map';syncToggle();scheduleMap();syncNav()});
  syncToggle();
  /* Active-filter chips with per-chip clear + clear all */
- var SCHOOL_F=[['q','Search',''],['tagq','Tag',''],['ped','Pedagogy','all'],
-  ['board','Board','all'],['city','City','all'],['zone','Zone','all'],['areacat','Neighbourhood','all'],['fee','Class 1 fee ≤','0'],
-  ['rating','Rating ≥','0'],['adm2728','Admissions 2027-28','all']];
+ var SCHOOL_F=[['q','Search',''],['tagq','Tag',''],['city','City','all'],['ped','Pedagogy','all'],
+  ['board','Board','all'],['adm','Admissions 2027–28','all'],['zone','Zone','all'],['areacat','Neighbourhood','all'],['feerange','Class 1 fee',''],
+  ['rating','Rating ≥','0']];
  var PRE_F=[['preq','Search',''],['pretag','Tag',''],['prechain','Chain','all'],['preprog','Programme','all'],
-  ['preped','Pedagogy','all'],['preunique','Environment','all'],['prezone','Zone','all'],['preday','Daycare','all'],['preadm2728','Admissions 2027-28','all']];
+  ['preped','Pedagogy','all'],['preunique','Environment','all'],['preadm','Admissions 2027–28','all'],['prezone','Zone','all'],['preday','Daycare','all']];
  function chipLabel(id,label){
+  if(id==='feerange')return label+': '+feeRangeLabel();
   var el=$(id);
   if(el.tagName==='SELECT'){var o=el.options[el.selectedIndex];return label+': '+(o?o.textContent:el.value)}
   return label+': '+el.value.trim();
  }
+ function filterIsActive(d){
+  if(d[0]==='feerange')return feeRangeActive();
+  return $(d[0]).value!==d[2]&&$(d[0]).value.trim()!=='';
+ }
  function renderChipsInto(boxId,defs,resetId){
   var box=$(boxId);if(!box)return;
-  var active=defs.filter(function(d){return $(d[0]).value!==d[2]&&$(d[0]).value.trim()!==''});
+  var active=defs.filter(filterIsActive);
   box.innerHTML=active.map(function(d){
    return '<button type="button" class="achip" data-clear="'+d[0]+'" aria-label="Clear filter '+esc(chipLabel(d[0],d[1]))+'">'
     +esc(chipLabel(d[0],d[1]))+'<span class="x" aria-hidden="true">×</span></button>'}).join('')
@@ -1924,18 +2067,24 @@ quizRender();
   Array.prototype.forEach.call(box.querySelectorAll('[data-clear]'),function(el){
    el.addEventListener('click',function(){
     var def=defs.filter(function(d){return d[0]===el.dataset.clear})[0];
-    $(def[0]).value=def[2];applyFilters();renderActiveChips()})});
+    if(def[0]==='feerange')setFeeRange(0,FEE_CAP);else $(def[0]).value=def[2];
+    applyFilters();renderActiveChips()})});
   var ca=box.querySelector('[data-clearall]');
   if(ca)ca.addEventListener('click',function(){$(resetId).click();renderActiveChips()});
  }
  function renderActiveChips(){
   renderChipsInto('schoolchips',SCHOOL_F,'reset');
   renderChipsInto('prechips',PRE_F,'prereset');
+  updateFilterBars();
  }
  window.renderActiveChips=renderActiveChips;
  SCHOOL_F.concat(PRE_F).forEach(function(d){
+  if(d[0]==='feerange')return;
   $(d[0]).addEventListener('change',renderActiveChips);
   $(d[0]).addEventListener('input',renderActiveChips)});
+ ['feemin','feemax'].forEach(function(id){
+  $(id).addEventListener('change',renderActiveChips);
+  $(id).addEventListener('input',renderActiveChips)});
  $('reset').addEventListener('click',function(){setTimeout(renderActiveChips,0)});
  $('prereset').addEventListener('click',function(){setTimeout(renderActiveChips,0)});
  renderActiveChips();
@@ -1963,23 +2112,27 @@ quizRender();
  }
  function activeFilterCount(){
   var defs=mode==='preschools'?PRE_F:SCHOOL_F;
-  return defs.filter(function(d){return $(d[0]).value!==d[2]&&$(d[0]).value.trim()!==''}).length;
+  return defs.filter(filterIsActive).length;
  }
  function syncMobile(){
   var noun=mode==='preschools'?'preschools':'schools';
-  var mc=$('mcount');
-  if(mc)mc.textContent=filtered.length+' '+noun+(nearPos?' · nearest first':'')+' · '+places.length+' pins';
+  var countText=filtered.length+' '+noun+(nearPos?' · nearest first':'')+' · '+places.length+' pins';
+  Array.prototype.forEach.call(document.querySelectorAll('.js-mcount'),function(el){el.textContent=countText});
   var n=activeFilterCount();
-  $('mfilterslabel').textContent='Filters'+(n?' ('+n+')':'');
+  Array.prototype.forEach.call(document.querySelectorAll('.js-mfilterslabel'),function(el){
+   el.textContent='Filters'+(n?' ('+n+')':'')});
   $('fs-show').textContent='Show '+filtered.length+' '+noun;
+  updateFilterBars();
   $('fs-title').textContent=(mode==='preschools'?'Preschool':'School')+' filters';
   var states={
    near:!!nearPos,
    cbse:$('board').value==='cbse',icse:$('board').value==='icse',intl:$('board').value==='intl',
-   unique:$('ped').value==='unique',fee1l:$('feemax').value==='100000',
+   unique:$('ped').value==='unique',fee1l:feeRange().min===0&&feeRange().max===100000,
+   'city-ahmedabad':$('city').value==='Ahmedabad','city-surat':$('city').value==='Surat','city-pune':$('city').value==='Pune',
    montessori:$('preq').value.trim().toLowerCase()==='montessori',
    reggio:$('preq').value.trim().toLowerCase()==='reggio',
-   daycare:$('preday').value==='yes',preunique:$('preunique').value==='unique'};
+   daycare:$('preday').value==='yes',preunique:$('preunique').value==='unique',
+   admopen:(mode==='preschools'?$('preadm'):$('adm')).value==='open'};
   Array.prototype.forEach.call(document.querySelectorAll('[data-mchip]'),function(el){
    el.setAttribute('aria-pressed',states[el.dataset.mchip]?'true':'false')});
  }
@@ -2020,15 +2173,18 @@ quizRender();
   el.addEventListener('click',function(){
    var c=el.dataset.mchip;
    if(c==='near'){nearMe();return}
-   if(c==='cbse'||c==='icse'||c==='intl')$('board').value=$('board').value===c?'all':c;
+   if(c.indexOf('city-')===0){var _cn=c==='city-surat'?'Surat':c==='city-pune'?'Pune':'Ahmedabad';$('city').value=$('city').value===_cn?'all':_cn}
+   else if(c==='cbse'||c==='icse'||c==='intl')$('board').value=$('board').value===c?'all':c;
    else if(c==='unique')$('ped').value=$('ped').value==='unique'?'all':'unique';
-   else if(c==='fee1l'){$('feemin').value='0';$('feemax').value=$('feemax').value==='100000'?'300000':'100000';syncFee()}
+   else if(c==='fee1l'){var _fr=feeRange();
+    if(_fr.min===0&&_fr.max===100000)setFeeRange(0,FEE_CAP);else setFeeRange(0,100000)}
    else if(c==='montessori'||c==='reggio'){
     var v=c==='montessori'?'Montessori':'Reggio';
     $('preq').value=$('preq').value.trim()===v?'':v;$('mq').value=$('preq').value;
     $('mqclear').hidden=!$('mq').value}
    else if(c==='daycare')$('preday').value=$('preday').value==='yes'?'all':'yes';
    else if(c==='preunique')$('preunique').value=$('preunique').value==='unique'?'all':'unique';
+   else if(c==='admopen'){var _ae=$(mode==='preschools'?'preadm':'adm');_ae.value=_ae.value==='open'?'all':'open'}
    applyFilters();renderActiveChips();syncMobile();
   })});
  /* Floating Map / List button */
@@ -2060,6 +2216,7 @@ quizRender();
   syncMobile();
  }
  $('mfiltersbtn').addEventListener('click',openSheet);
+ $('mfiltersbtn-sticky').addEventListener('click',openSheet);
  $('fs-close').addEventListener('click',closeSheet);
  $('fs-scrim').addEventListener('click',closeSheet);
  $('fs-show').addEventListener('click',closeSheet);
@@ -2068,6 +2225,128 @@ quizRender();
   setTimeout(function(){renderActiveChips();syncMobile()},0)});
  document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&!$('fsheet').hidden)closeSheet()});
+ /* Sticky filters: on desktop the panel contracts to a slim summary bar
+    once it reaches the app bar (Show filters reopens it, capped in height,
+    and choosing a filter contracts it again); on mobile the sticky header
+    swaps its segmented row for count + Filters once the list is scrolled
+    well down, so filters stay at the top. */
+ /* Each panel keeps its own last result count: `filtered` only ever holds
+    the current mode's list, so reusing it for both summaries showed the
+    school count (412) on the preschool bar. */
+ var filterCounts={schools:DATA.length,preschools:PRE.length};
+ function updateFilterBars(){
+  if(!filterCounts)filterCounts={schools:DATA.length,preschools:PRE.length};
+  filterCounts[mode]=filtered.length;
+  var s=$('school-filter-summary'),p=$('pre-filter-summary');
+  if(s)s.innerHTML=filterCounts.schools+' schools match · Class 1 fee <b>'+esc(feeRangeLabel())+'</b>'
+   +(SCHOOL_F.filter(filterIsActive).length?' · '+SCHOOL_F.filter(filterIsActive).length+' filter(s) on':'');
+  if(p)p.textContent=filterCounts.preschools+' preschools match'
+   +(PRE_F.filter(filterIsActive).length?' · '+PRE_F.filter(filterIsActive).length+' filter(s) on':'');
+ }
+ function filterContentsVisible(panel){
+  return !panel.classList.contains('is-contracted')
+   &&(!panel.classList.contains('is-stuck')||panel.classList.contains('is-expanded'));
+ }
+ function syncFilterToggle(panel){
+  var btn=panel.querySelector('[data-filter-toggle]');
+  if(!btn)return;
+  var open=filterContentsVisible(panel);
+  btn.textContent=open?'Hide filters':'Show filters';
+  btn.setAttribute('aria-expanded',open?'true':'false');
+ }
+ function contractFilters(panel){
+  panel._userExpanded=false;
+  panel.classList.add('is-contracted');
+  panel.classList.remove('is-expanded');panel.scrollTop=0;syncFilterToggle(panel);
+  var btn=panel.querySelector('[data-filter-toggle]');
+  if(btn&&panel.contains(document.activeElement)&&document.activeElement!==btn)
+   btn.focus({preventScroll:true});
+ }
+ Array.prototype.forEach.call(document.querySelectorAll('[data-filter-toggle]'),function(btn){
+  btn.addEventListener('click',function(){
+   var panel=$(btn.dataset.filterToggle);
+   if(filterContentsVisible(panel))contractFilters(panel);
+   else{
+    /* Mark the explicit expansion: growing the panel shifts the list down
+       and scroll anchoring can push the panel into its sticky position,
+       which would otherwise re-contract it instantly and make Show filters
+       appear dead. Align the panel under the app bar so it opens capped
+       (62dvh, internal scroll) instead of covering the page. */
+    panel._userExpanded=true;
+    setTimeout(function(){panel._userExpanded=false},600);
+    panel.classList.remove('is-contracted');
+    panel.classList.add('is-expanded');
+    panel.scrollTop=0;syncFilterToggle(panel);
+    var r=panel.getBoundingClientRect();
+    if(r.top<74||r.bottom>window.innerHeight)
+     window.scrollTo(0,r.top+window.scrollY-74);
+   }
+   updateFilterBars();
+  })});
+ ['schoolfilters','prefilters'].forEach(function(id){
+  var panel=$(id);
+  panel.addEventListener('pointerdown',function(){panel._pointerAt=Date.now()});
+  panel.addEventListener('keydown',function(e){
+   if(/^(Arrow| )/.test(e.key))panel._keyAt=Date.now()});
+  /* After a selection the panel contracts to the summary bar so the results
+     get the page back — at its home position too, where the full panel is
+     most of a desktop viewport. Only pointer-made selections contract:
+     keyboard arrowing through a select or the fee slider fires 'change'
+     repeatedly and must not hide the control mid-use, and search typing
+     fires 'input', never contracting mid-word. */
+  panel.addEventListener('change',function(e){
+   var el=e.target;
+   var selectable=el.tagName==='SELECT'
+    ||(el.tagName==='INPUT'&&(el.type==='range'||el.type==='checkbox'));
+   var keyboardBrowsing=panel._keyAt&&Date.now()-panel._keyAt<800
+    &&(!panel._pointerAt||panel._keyAt>panel._pointerAt);
+   if(!isMobile()&&selectable&&!keyboardBrowsing)contractFilters(panel);
+   updateFilterBars();
+  });
+  panel.addEventListener('click',function(e){
+   if(e.target.id==='reset'||e.target.id==='prereset'
+    ||e.target.closest('[data-saved-chip],.tagchip,.achip,.clearall')){
+    if(!isMobile())contractFilters(panel);
+    setTimeout(updateFilterBars,0);
+   }});
+ });
+ function syncStickyFilters(){
+  var stuck=false;
+  ['schoolfilters','prefilters'].forEach(function(id){
+   var panel=$(id),sentinel=document.querySelector('[data-filter-sentinel="'+id+'"]');
+   /* Hysteresis: contract as the panel reaches the app bar, but only
+      expand back well after scrolling up past it — otherwise a short
+      filtered list (page height shrinks, scroll clamps) flickers the
+      panel open and shut and it ends up covering the page. */
+   var was=!!(panel&&panel.classList.contains('is-stuck'));
+   var top=sentinel?sentinel.getBoundingClientRect().top:9999;
+   /* NB: offsetParent is null for a stuck sticky element in Chrome, so it
+      must not gate this check — that was why the panel never contracted
+      once it stuck. getClientRects() is empty only when truly hidden. */
+   var on=!!(panel&&sentinel&&!isMobile()&&!panel.hidden&&panel.getClientRects().length
+    &&$('fsheet').hidden&&top<(was?150:74));
+   if(panel){
+    panel.classList.toggle('is-stuck',on);
+    if(!on){panel.classList.remove('is-expanded');panel._userExpanded=false}
+    else if(!was){
+     if(panel._userExpanded)panel.classList.add('is-expanded');
+     else panel.classList.remove('is-expanded');
+    }
+    syncFilterToggle(panel);
+   }
+   if(on)stuck=true;
+  });
+  document.body.classList.toggle('filters-stuck',stuck);
+  document.body.classList.toggle('filters-scrolled',
+   isMobile()&&document.body.classList.contains('msearch')&&window.scrollY>520);
+ }
+ var stickyTick=false;
+ window.addEventListener('scroll',function(){
+  if(stickyTick)return;stickyTick=true;
+  requestAnimationFrame(function(){stickyTick=false;syncStickyFilters()});
+ },{passive:true});
+ window.addEventListener('resize',syncStickyFilters);
+ syncStickyFilters();
  /* Crossing the breakpoint keeps the right screen */
  var wasMobile=isMobile();
  window.addEventListener('resize',function(){
@@ -2093,12 +2372,15 @@ quizRender();
  }
  syncMobile();
 })();
+
+
+
 /* Saved view integration with the existing navigation wrappers. */
 (function(){
  var _setTab=setTab;
  setTab=function(which){hideSavedView();_setTab(which)};
  var _open=openSchool;
- openSchool=function(s,push){hideSavedView();_open(s,push)};
+ openSchool=function(s,push){_open(s,push)};
  var _close=closeSchool;
  closeSchool=function(skip){var back=returnToSaved;returnToSaved=false;
   _close(skip);if(back)goSaved()};
@@ -2113,6 +2395,204 @@ quizRender();
   _route()};
  if(location.hash==='#saved')goSaved(false);
 })();
+
+
+/* =====================================================================
+   Help / Report JSON store
+   ---------------------------------------------------------------------
+   Every Help / Report submission becomes one JSON record:
+     {id, created_at, email, category, school, details, source, status}
+   category: "correction" | "request" | "suggestion"
+   status:   "new" | "done" | "no_action"   (triaged in Insights > Reports)
+
+   CONFIGURE: set REPORTS_ENDPOINT to a JSON collection URL to collect
+   submissions from every visitor. Contract when set:
+     POST   REPORTS_ENDPOINT          body: one report record (JSON)
+     GET    REPORTS_ENDPOINT          returns [record, ...] or {"reports":[...]}
+     PATCH  REPORTS_ENDPOINT/{id}     body: {"status":"done"} (triage),
+                                      or the full record (edited resubmit)
+
+   While REPORTS_ENDPOINT is empty the site is in LOCAL-ONLY mode: the
+   record is saved as JSON in the submitter's own browser
+   (localStorage "pms-reports-v1") and the visitor is asked to also send
+   it by email (mailto fallback). Insights > Reports then shows only
+   records saved or imported in the owner's browser. That is not global
+   storage and the UI says so; do not present it as an inbox.
+   ===================================================================== */
+var REPORTS_ENDPOINT='';
+window.PMSReports=(function(){
+ 'use strict';
+ var KEY='pms-reports-v1';
+ var STATUSES=['new','done','no_action'];
+ var CATEGORIES=['correction','request','suggestion'];
+ function endpoint(){return String(window.REPORTS_ENDPOINT||'').trim().replace(/\/+$/,'')}
+ function isEndpoint(){return !!endpoint()}
+ function makeId(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  return 'rpt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+ }
+ function normalize(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  var rec={
+   id:String(raw.id||makeId()),
+   created_at:String(raw.created_at||raw.createdAt||new Date().toISOString()),
+   email:String(raw.email||''),
+   category:CATEGORIES.indexOf(raw.category)>=0?raw.category:'suggestion',
+   school:String(raw.school||''),
+   details:(raw.details!=null?raw.details:(raw.message||'')),
+   source:String(raw.source||'import'),
+   status:STATUSES.indexOf(raw.status)>=0?raw.status:'new'
+  };
+  if(raw._localOnly)rec._localOnly=true;
+  if(raw._syncPending)rec._syncPending=true;
+  return rec;
+ }
+ function sortDesc(list){
+  return list.slice().sort(function(a,b){
+   return String(b.created_at).localeCompare(String(a.created_at))});
+ }
+ function loadLocal(){
+  try{
+   var v=JSON.parse(window.localStorage.getItem(KEY)||'[]');
+   if(!Array.isArray(v))return [];
+   return sortDesc(v.map(normalize).filter(Boolean));
+  }catch(e){return []}
+ }
+ function saveLocal(list){
+  try{
+   window.localStorage.setItem(KEY,JSON.stringify(
+    sortDesc((list||[]).map(normalize).filter(Boolean))));
+   return true;
+  }catch(e){return false}
+ }
+ function upsertLocal(record,allowReopen){
+  var rec=normalize(record);if(!rec)return null;
+  var found=false;
+  var list=loadLocal().map(function(r){
+   if(r.id!==rec.id)return r;
+   found=true;
+   /* A triaged status is never silently reopened by a resubmit/import;
+      only an explicit Reopen in Insights (allowReopen) may do that. */
+   if(!allowReopen&&r.status!=='new'&&rec.status==='new')rec.status=r.status;
+   return rec;
+  });
+  if(!found)list.push(rec);
+  return saveLocal(list)?rec:null;
+ }
+ function clean(record){
+  var r=normalize(record);if(!r)return null;
+  delete r._localOnly;delete r._syncPending;
+  return r;
+ }
+ function cleanList(list){return sortDesc((list||[]).map(clean).filter(Boolean))}
+ function parseList(data){
+  var arr=Array.isArray(data)?data:(data&&(data.reports||data.data||data.items));
+  if(!Array.isArray(arr))throw new Error('Endpoint did not return a JSON list of reports');
+  return sortDesc(arr.map(normalize).filter(Boolean));
+ }
+ function fetchRemote(){
+  return fetch(endpoint(),{headers:{'Accept':'application/json'}})
+   .then(function(res){
+    if(!res.ok)throw new Error('Reports endpoint returned '+res.status);
+    return res.json();
+   }).then(parseList);
+ }
+ /* Endpoint records plus anything only this browser holds (failed posts,
+    imports, unsynced triage), so nothing silently disappears. */
+ function mergeForDisplay(remote){
+  var byId={},out=[];
+  (remote||[]).forEach(function(r){
+   var rec=normalize(r);
+   if(rec){byId[rec.id]=rec;out.push(rec)}
+  });
+  loadLocal().forEach(function(local){
+   var existing=byId[local.id];
+   if(!existing){local._localOnly=true;out.push(local)}
+   else if(local._syncPending){
+    existing.status=local.status;existing._syncPending=true;
+   }
+  });
+  return sortDesc(out);
+ }
+ function submit(record,isUpdate){
+  var rec=normalize(record);
+  if(!rec)return Promise.resolve({ok:false,mode:isEndpoint()?'endpoint':'local',
+   savedLocal:false,error:'Invalid report'});
+  /* Always keep the JSON copy in this browser first, so nothing is lost
+     if the endpoint is unreachable or not configured. */
+  var saved=upsertLocal(rec);if(saved)rec=saved;
+  if(!isEndpoint())
+   return Promise.resolve({ok:!!saved,mode:'local',savedLocal:!!saved,record:rec});
+  var url=isUpdate?endpoint()+'/'+encodeURIComponent(rec.id):endpoint();
+  return fetch(url,{method:isUpdate?'PATCH':'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(clean(rec)),keepalive:true})
+   .then(function(res){
+    if(!res.ok)throw new Error('Reports endpoint returned '+res.status);
+    delete rec._localOnly;delete rec._syncPending;upsertLocal(rec);
+    return {ok:true,mode:'endpoint',savedLocal:true,record:rec};
+   })
+   .catch(function(err){
+    rec._localOnly=true;upsertLocal(rec);
+    return {ok:false,mode:'endpoint',savedLocal:true,record:rec,
+     error:String((err&&err.message)||err)};
+   });
+ }
+ function updateStatus(record,status){
+  var rec=normalize(record);
+  if(!rec||STATUSES.indexOf(status)<0)
+   return Promise.resolve({ok:false,error:'Invalid status'});
+  rec.status=status;
+  if(!isEndpoint()||rec._localOnly){
+   delete rec._syncPending;upsertLocal(rec,true);
+   return Promise.resolve({ok:true,mode:'local',record:rec});
+  }
+  return fetch(endpoint()+'/'+encodeURIComponent(rec.id),{method:'PATCH',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({status:status})})
+   .then(function(res){
+    if(!res.ok)throw new Error('Reports endpoint returned '+res.status);
+    delete rec._syncPending;upsertLocal(rec,true);
+    return {ok:true,mode:'endpoint',record:rec};
+   })
+   .catch(function(err){
+    rec._syncPending=true;upsertLocal(rec,true);
+    return {ok:false,mode:'endpoint',record:rec,
+     error:String((err&&err.message)||err)};
+   });
+ }
+ function importLocal(list){
+  var incoming=(list||[]).map(normalize).filter(Boolean);
+  var existing={},added=0,updated=0;
+  loadLocal().forEach(function(r){existing[r.id]=1});
+  incoming.forEach(function(rec){
+   if(existing[rec.id])updated++;else{added++;existing[rec.id]=1}
+   upsertLocal(rec);
+  });
+  return {added:added,updated:updated,total:incoming.length};
+ }
+ function detailsText(record){
+  var d=record?record.details:'';
+  if(d==null)return '';
+  if(typeof d==='string')return d;
+  if(typeof d==='object'){
+   if(d.summary)return String(d.summary);
+   return Object.keys(d).filter(function(k){return d[k]!=null&&d[k]!==''})
+    .map(function(k){
+     var v=d[k];
+     return k.replace(/_/g,' ')+': '+(typeof v==='object'?JSON.stringify(v):String(v));
+    }).join('\n');
+  }
+  return String(d);
+ }
+ return {endpoint:endpoint,isEndpoint:isEndpoint,makeId:makeId,normalize:normalize,
+  loadLocal:loadLocal,saveLocal:saveLocal,upsertLocal:upsertLocal,cleanList:cleanList,
+  parseList:parseList,fetchRemote:fetchRemote,mergeForDisplay:mergeForDisplay,
+  submit:submit,updateStatus:updateStatus,importLocal:importLocal,
+  detailsText:detailsText,STATUSES:STATUSES,CATEGORIES:CATEGORIES,LOCAL_KEY:KEY};
+})();
+
+
 /* Ask / Help chat: one panel, two modes.
    Ask = plain-English search parsed in the browser over DATA + PRE (no external service).
    Help / Report = email-first correction / request-a-school / suggestion flow.
@@ -2150,7 +2630,8 @@ var EXAMPLES=[
  {label:'Affordable English-medium schools for my daughter',q:'affordable english medium schools for my daughter'},
  {label:'Strict, disciplined CBSE schools',q:'strict disciplined CBSE schools'},
  {label:'Montessori preschools near Satellite with daycare',q:'Montessori preschools near Satellite with daycare'},
- {label:'Not CBSE — ICSE or Cambridge near Thaltej',q:'not CBSE, ICSE or Cambridge schools near Thaltej'}];
+ {label:'Not CBSE — ICSE or Cambridge near Thaltej',q:'not CBSE, ICSE or Cambridge schools near Thaltej'},
+ {label:'Schools with admissions open for 2027-28',q:'schools with admissions open for 2027-28'}];
 
 /* ---------------- Ask: plain-English parser ---------------- */
 var AREA_ALIAS={'south bopal':'bopal','sterling city':'bopal','science city':'sola'};
@@ -2276,7 +2757,7 @@ function newCriteria(raw){
   feeMax:null,feeMin:null,feeKnownOnly:false,ratingMin:null,pedagogy:null,excludePedagogy:null,
   unique:false,mainstream:false,daycare:false,excludeDaycare:false,programme:null,chain:null,
   sort:null,neighbourhood:null,transport:false,excludeTransport:false,medium:null,excludeMedium:null,
-  gender:null,boarding:false,facilities:[],stream:null,levelGrade:null,nurseryAdmission:false,
+  gender:null,boarding:false,facilities:[],stream:null,levelGrade:null,nurseryAdmission:false,adm:null,
   age:null,concepts:[],unsupported:[],offset:0,refined:false,hasCriteria:false,_explicit:{}};
 }
 function cloneCriteria(c){
@@ -2314,6 +2795,10 @@ function parseQuery(raw){
   var re=new RegExp('\\b(not|no|without|except) [a-z ]{0,12}'+p[1].source);
   if(re.test(q)){c.excludePedagogy=p[0];mark('pedagogy');q=q.replace(re,' ')}});
  if(/\bnot (unique|alternative)\b|mainstream only|only mainstream/.test(q)){c.mainstream=true;mark('mainstream')}
+ /* admissions 2027-28 status */
+ if(/admissions? (are |is )?(not (yet )?(announced|open)|yet to (be )?announced)|not announced/.test(q)){c.adm='not_announced';mark('adm')}
+ else if(/admissions? (are |is )?(closed|stopped|completed|over)|stopped (inviting|accepting)|no longer (inviting|accepting)/.test(q)){c.adm='closed';mark('adm')}
+ else if(/admissions? (are |is )?open|inviting applications|applications (are )?open|accepting applications|admission open/.test(q)){c.adm='open';mark('adm')}
  /* kind, age, class level */
  var ageM=q.match(/\b(\d{1,2}) ?(year old|years old|yr old|yrs old)\b/)
   ||q.match(/\bage (of )?(\d{1,2})\b/)
@@ -2488,7 +2973,7 @@ function boardMatch(s,b){
  if(b==='intl')return s.boards.indexOf('intl')>=0;
  return s.boards.indexOf(b)>=0;
 }
-function recHay(r){return norm(r.school_name+' '+r.area)}
+function recHay(r){return norm(r.school_name+' '+r.area+' '+cityOf(r))}
 function feeOf(r){
  if(r.isPre){var f=r.fees||{};if(f.annual!=null)return f.annual;
   if(f.monthly!=null)return f.monthly*12;return null}
@@ -2686,13 +3171,15 @@ function hasHardFilters(c){
  return !!(c.boards.length||c.excludeBoards.length||c.area||c.zone||c.feeMax!=null||
   c.feeMin!=null||c.ratingMin!=null||c.pedagogy||c.unique||c.mainstream||c.daycare||
   c.programme||c.chain||c.medium||c.gender||c.transport||c.boarding||c.facilities.length||
-  c.stream||c.levelGrade!=null||c.nurseryAdmission||c.neighbourhood);
+  c.stream||c.levelGrade!=null||c.nurseryAdmission||c.neighbourhood||c.adm);
 }
 function runCriteria(c){
  var list=c.kind==='both'?DATA.concat(PRE)
   :(c.kind==='preschools'?PRE:DATA).slice();
  var feeExcluded=0,ratingExcluded=0,unknownExcluded=0,nearExcluded=0;
  if(c.chain)list=list.filter(function(r){return norm(r._chain)===c.chain});
+ if(c.adm)list=list.filter(function(r){var st=(r.admissions_2027_28||{}).status;
+  var g=st==='open'?'open':st==='closed'?'closed':'not_announced';return g===c.adm});
  if(c.boards.length)
   list=list.filter(function(r){
    if(r.isPre)return c.kind==='both'?true:false;
@@ -2856,6 +3343,7 @@ function criteriaChips(c){
  if(c.excludeDaycare)chips.push('No daycare');
  if(c.programme)chips.push({playgroup:'Playgroup',nursery:'Nursery',jrkg:'Jr KG / LKG',srkg:'Sr KG / UKG'}[c.programme]);
  if(c.nurseryAdmission)chips.push('Nursery admission');
+ if(c.adm)chips.push({open:'Admissions open 2027–28',closed:'Admissions closed 2027–28',not_announced:'Admissions not announced 2027–28'}[c.adm]);
  if(c.age!=null)chips.push('Age '+c.age);
  if(c.levelGrade!=null&&c.levelGrade>=6)chips.push('Up to Class '+c.levelGrade+'+');
  if(c.stream)chips.push(titleCase(c.stream)+' stream');
@@ -2915,10 +3403,10 @@ function resultCard(r,c,res){
  if(r.isPre){
   facts.push(esc(prePedagogy(r).chips.join(' · ')));
   if(r._daycare)facts.push('Daycare listed');
-  facts.push(fee!=null?'Fee '+inrFmt(fee)+' / year ('+feeYearLabel(r)+')':'Fee not publicly verified');
+  facts.push(fee!=null?'Fee '+inrFmt(fee)+' / year · '+feeYearOfRec(r):'Fee not publicly verified');
  }else{
   facts.push(esc(r.boards.map(function(b){return BOARD[b]}).join(' / ')));
-  facts.push(fee!=null?'Class 1 fee '+inrFmt(fee)+' / year ('+feeYearLabel(r)+')':'Class 1 fee not publicly verified');
+  facts.push(fee!=null?'Class 1 fee '+inrFmt(fee)+' / year · '+feeYearOfRec(r):'Class 1 fee not publicly verified');
   if(r.pedagogy_audit.new_tier==='A')facts.push('Unique pedagogy');
   if(c&&c.medium)facts.push(titleCase(c.medium)+' medium');
   if(c&&c.gender==='girls-only')facts.push('Girls only');
@@ -3060,7 +3548,7 @@ function rankNote(c,res){
 function answerHTML(raw){
  var q=canonical(norm(raw));
  if(/^(hi|hello|hey|namaste)\b/.test(q)&&q.length<24)
-  return botMsg('<p>Hello! Tell me what you are looking for — board, area, budget, or the feel of the school (“holistic, low-pressure”, “strict and disciplined”) — and I will search the 312 schools and 298 preschools for you.</p>'+suggBtns(EXAMPLES));
+  return botMsg('<p>Hello! Tell me what you are looking for — board, area, budget, or the feel of the school (“holistic, low-pressure”, “strict and disciplined”) — and I will search the 412 schools (Ahmedabad, Surat, Pune) and 298 preschools for you.</p>'+suggBtns(EXAMPLES));
  if(/report|correction|correct (the|this)|add (a |my )?(school|preschool)|wrong (info|information|fee|number)/.test(q))
   return botMsg('<p>That belongs in <b>Help / Report</b> — tap the tab above and I will take your email, then the correction or the school you want added.</p>'
    +'<div class="pms-sugg"><button type="button" data-goto="help">Open Help / Report</button></div>');
@@ -3107,12 +3595,12 @@ function answerHTML(raw){
    var med=feesB.length?feesB[Math.floor(feesB.length/2)]:null;
    htmlC+='<p style="margin-top:10px"><b>'+esc(boardLabel(b))+'</b> — '+rb.list.length
     +' school'+(rb.list.length===1?'':'s')
-    +(med!=null?', median latest published Class 1 fee '+inrFmt(med)+' ('+feesB.length+' published; years vary, shown per school)'
+    +(med!=null?', median published Class 1 fee '+inrFmt(med)+' ('+feesB.length+' published)'
       :', no published Class 1 fees in this set')+'</p>'
     +'<div class="pms-results">'+rb.list.slice(0,3).map(function(r){
       return resultCard(r,cb,rb)}).join('')+'</div>';
   });
-  htmlC+='<p class="pms-note">Counts and fees use only what is published or verified here; unpublished fees are left out of the median, not treated as zero.</p>'
+  htmlC+='<p class="pms-note">Counts and fees use only what is published or verified here; unpublished fees are left out of the median, not treated as zero. Each fee is the school\'s latest published figure, so fee years differ by school — result cards show the year.</p>'
    +suggBtns(followUps(c,null));
   return botMsg(htmlC);
  }
@@ -3372,7 +3860,7 @@ function renderHelpFoot(errs){
   var f=help.fields,inner='';
   if(help.type==='correction'){
    inner=fieldHTML('pms-f-school','School or preschool name',
-     '<input id="pms-f-school" list="pms-schools-list" autocomplete="off" placeholder="Start typing to search 312 schools + 298 preschools" value="'+esc(f.school||'')+'">'
+     '<input id="pms-f-school" list="pms-schools-list" autocomplete="off" placeholder="Start typing to search 412 schools + 298 preschools" value="'+esc(f.school||'')+'">'
      +'<datalist id="pms-schools-list"></datalist>',errs.school)
     +fieldHTML('pms-f-field','What needs correcting?',
      '<select id="pms-f-field">'+['Fees','Board / affiliation','Phone / email / contact',
@@ -3501,7 +3989,7 @@ function startAsk(){
  askStarted=true;
  body.innerHTML=botMsg('<p>Ask me in plain English and I will search for you — no filters to set. '
   +'Mention a <b>board</b>, an <b>area</b>, a <b>budget</b>, or the <b>feel</b> you want — “holistic and low-pressure”, “strict and disciplined”, “creative”. '
-  +'This is smart search over the 312 school and 298 preschool profiles: it matches your words against what each profile actually says, and applies hard filters for board, area and fees. '
+  +'This is smart search over the 412 school and 298 preschool profiles: it matches your words against what each profile actually says, and applies hard filters for board, area and fees. '
   +'Then refine me — “only in Bopal”, “cheaper ones”, “show preschools instead”.</p>'
   +suggBtns(EXAMPLES));
  askHTML=body.innerHTML;
@@ -3516,7 +4004,7 @@ function setMode(next){
  $('pms-tab-help').setAttribute('aria-selected',mode==='help'?'true':'false');
  $('pms-title').textContent=mode==='ask'?'Ask PinMySchool':'Help / Report';
  $('pms-sub').textContent=mode==='ask'
-  ?'Smart search in plain English — 312 schools and 298 preschools, no filters to touch.'
+  ?'Smart search in plain English — 412 schools and 298 preschools, no filters to touch.'
   :'Correct school info, request a school, or ask for help.';
  if(mode==='ask'){
   if(!askStarted)startAsk();else body.innerHTML=askHTML;
@@ -3611,6 +4099,7 @@ window.PinMySchoolChat={open:openChat,close:closeChat,parse:parseQuery,ask:askQu
  resolve:resolveCriteria,
  run:function(q){var c=resolveCriteria(q);return c?runCriteria(c):null}};
 })();
+
 
 /* =====================================================================
    PinMySchool privacy-light analytics (static site, no backend)
@@ -3841,9 +4330,9 @@ var TIME_BUCKETS=[
 var BOARD_IDS=['gseb','cbse','icse','cambridge','ib','nios'];
 var BOARD_LABELS={gseb:'GSEB',cbse:'CBSE',icse:'CISCE (ICSE/ISC)',cambridge:'Cambridge',ib:'IB',nios:'NIOS'};
 
-if(typeof openSchool==='function'){
- var _openSchool=openSchool,lastViewKey='',lastViewAt=0;
- openSchool=function(s,push){
+if(typeof window.openSchool==='function'){
+ var _openSchool=window.openSchool,lastViewKey='',lastViewAt=0;
+ window.openSchool=function(s,push){
   _openSchool(s,push);
   hideInsights();
   if(!s)return;
@@ -3869,9 +4358,9 @@ if(typeof openSchool==='function'){
   }
  };
 }
-if(typeof setTab==='function'){
- var _setTab=setTab;
- setTab=function(which){
+if(typeof window.setTab==='function'){
+ var _setTab=window.setTab;
+ window.setTab=function(which){
   var bp=document.getElementById('boardpage');
   var wasHidden=!bp||bp.hidden;
   _setTab(which);
@@ -3879,16 +4368,16 @@ if(typeof setTab==='function'){
   if(which==='board'&&wasHidden)hit(PREFIX+'boardpage-views',{dedupeMs:5000});
  };
 }
-if(typeof goBoardProfile==='function'){
- var _goBoardProfile=goBoardProfile;
- goBoardProfile=function(id){
+if(typeof window.goBoardProfile==='function'){
+ var _goBoardProfile=window.goBoardProfile;
+ window.goBoardProfile=function(id){
   _goBoardProfile(id);
   if(BOARD_IDS.indexOf(id)>=0)hit(PREFIX+'board-'+id,{dedupeMs:3000});
  };
 }
-if(typeof goSaved==='function'){
- var _goSaved=goSaved;
- goSaved=function(push){hideInsights();return _goSaved(push)};
+if(typeof window.goSaved==='function'){
+ var _goSaved=window.goSaved;
+ window.goSaved=function(push){hideInsights();return _goSaved(push)};
 }
 
 /* Quiz: start on first answer, answered-question funnel, completion +
@@ -3898,21 +4387,21 @@ document.addEventListener('click',function(e){
  if(!e.target.closest)return;
  if(e.target.closest('#qrestart')){quizStarted=false;quizCounted=false;quizAnswered={};return}
  var opt=e.target.closest('.qopt');
- if(opt&&typeof qStep==='number'){
-  var step=qStep;
+ if(opt&&typeof window.qStep==='number'){
+  var step=window.qStep;
   if(step===0&&!quizStarted){quizStarted=true;hit(PREFIX+'quiz-starts')}
   if(!quizAnswered[step]){quizAnswered[step]=1;hit(PREFIX+'quiz-q-'+(step+1))}
  }
 });
-if(typeof quizResult==='function'){
- var _quizResult=quizResult;
- quizResult=function(){
+if(typeof window.quizResult==='function'){
+ var _quizResult=window.quizResult;
+ window.quizResult=function(){
   _quizResult();
   if(quizCounted)return;
   quizCounted=true;
   hit(PREFIX+'quiz-completions');
   try{
-   var r=quizScores();
+   var r=window.quizScores();
    var top=Object.keys(r.sc).sort(function(a,b){return r.sc[b]-r.sc[a]})[0];
    if(top)hit(PREFIX+'quiz-result-'+top);
   }catch(e){}
@@ -3920,10 +4409,10 @@ if(typeof quizResult==='function'){
 }
 
 /* ---------------- bookmarks + outbound clicks ---------------- */
-if(typeof toggleSaved==='function'){
- var _toggleSaved=toggleSaved;
- toggleSaved=function(r){
-  var was=typeof isSaved==='function'?isSaved(r):false;
+if(typeof window.toggleSaved==='function'){
+ var _toggleSaved=window.toggleSaved;
+ window.toggleSaved=function(r){
+  var was=typeof window.isSaved==='function'?window.isSaved(r):false;
   _toggleSaved(r);
   if(r&&!was){hit(PREFIX+'bm-total');hit(bmKey(r))}
  };
@@ -3940,31 +4429,43 @@ document.addEventListener('click',function(e){
  var a=e.target.closest('a[href]');
  if(!a)return;
  var page=document.getElementById('schoolpage');
- if(!page||page.hidden||!page.contains(a)||!currentSchool)return;
+ if(!page||page.hidden||!page.contains(a)||!window.currentSchool)return;
  var href=a.getAttribute('href')||'',type=null;
  if(/^tel:/i.test(href))type='call';
  else if(/instagram\.com/i.test(href))type='instagram';
  else if(/google\.[^/]+\/maps|maps\.google|google\.com\/maps/i.test(href))type='maps';
  else if(/^https?:\/\//i.test(href)&&a.closest('.herocta'))type='website';
  if(!type)return;
- var r=currentSchool;
+ var r=window.currentSchool;
  hit(PREFIX+'out-'+type);
  hit(PREFIX+'out-'+type+'-'+recKind(r));
  hit(outKey(r));
 },true);
 
 /* ---------------- filters + zero-result searches ---------------- */
+function feeRangeBucket(){
+ var lo=document.getElementById('feemin'),hi=document.getElementById('feemax');
+ if(!lo||!hi)return 'any';
+ var min=+lo.value,max=+hi.value;
+ if(min===0&&max>=300000)return 'any';
+ if(max<300000)return 'range-up-to-'+(max<=50000?'50k':max<=75000?'75k':max<=100000?'1-lakh':
+  max<=150000?'1-5-lakh':max<=200000?'2-lakh':max<=250000?'2-5-lakh':'3-lakh');
+ return 'range-above-'+(min<50000?'under-50k':min<100000?'50k':min<150000?'1-lakh':'1-5-lakh');
+}
 var FILTER_DEFS=[
+ {id:'city',group:'city',label:'City',skip:['all']},
  {id:'board',group:'board',label:'Board',skip:['all']},
- {id:'fee',group:'fee',label:'Fee cap',skip:['0']},
+ {id:'feemax',group:'fee',label:'Fee range',skip:['any'],value:feeRangeBucket},
  {id:'zone',group:'zone',label:'School zone',skip:['all']},
  {id:'ped',group:'pedagogy',label:'School pedagogy',skip:['all']},
  {id:'preped',group:'pre-pedagogy',label:'Preschool pedagogy',skip:['all']},
- {id:'prezone',group:'pre-zone',label:'Preschool zone',skip:['all']}];
+ {id:'prezone',group:'pre-zone',label:'Preschool zone',skip:['all']},
+ {id:'adm',group:'admissions',label:'Admissions 2027-28',skip:['all']},
+ {id:'preadm',group:'pre-admissions',label:'Preschool admissions 2027-28',skip:['all']}];
 var filterPrev={};
 FILTER_DEFS.forEach(function(d){
  var el=document.getElementById(d.id);
- filterPrev[d.id]=el?el.value:null;
+ filterPrev[d.id]=d.value?d.value():(el?el.value:null);
 });
 var zeroTimer=null,zeroSeen={};
 function recordZeroTerm(raw){
@@ -3988,14 +4489,14 @@ function recordZeroTerm(raw){
   window.localStorage.setItem('pms-zero-terms-v1',JSON.stringify(reg.slice(0,50)));
  }catch(e){}
 }
-if(typeof applyFilters==='function'){
- var _applyFilters=applyFilters;
- applyFilters=function(keepShown){
+if(typeof window.applyFilters==='function'){
+ var _applyFilters=window.applyFilters;
+ window.applyFilters=function(keepShown){
   _applyFilters(keepShown);
   FILTER_DEFS.forEach(function(d){
    var el=document.getElementById(d.id);
    if(!el)return;
-   var v=el.value;
+   var v=d.value?d.value():el.value;
    if(filterPrev[d.id]!==v){
     filterPrev[d.id]=v;
     if(d.skip.indexOf(v)<0)hit(PREFIX+'filter-'+d.group+'-'+slug(v));
@@ -4003,8 +4504,8 @@ if(typeof applyFilters==='function'){
   });
   clearTimeout(zeroTimer);
   zeroTimer=setTimeout(function(){
-   if(!filtered||filtered.length!==0)return;
-   var pre=mode==='preschools';
+   if(!window.filtered||window.filtered.length!==0)return;
+   var pre=window.mode==='preschools';
    var q=document.getElementById(pre?'preq':'q');
    var tag=document.getElementById(pre?'pretag':'tagq');
    var term=(q?q.value.trim():'')||(tag?tag.value.trim():'');
@@ -4042,9 +4543,11 @@ var TILE_POS={ /* schematic tile-grid of Gujarat, roughly geographic */
  'Surat':[7,5],'Tapi':[8,5],'Navsari':[7,6],'Dang':[8,6],'Valsad':[7,7]};
 var FILTER_VALUES=[
  {group:'board',label:'Board filter',values:[['intl','Cambridge / IB'],['cbse','CBSE'],['icse','ICSE / CISCE'],['gseb','GSEB / State'],['other','Other']]},
- {group:'fee',label:'Fee cap filter',values:[['50000','Up to ₹50k'],['75000','Up to ₹75k'],['100000','Up to ₹1 lakh'],['125000','Up to ₹1.25 lakh'],['150000','Up to ₹1.5 lakh'],['200000','Up to ₹2 lakh'],['250000','Up to ₹2.5 lakh']]},
+ {group:'fee',label:'Fee range filter',values:[['range-up-to-50k','Range up to ₹50k'],['range-up-to-75k','Range up to ₹75k'],['range-up-to-1-lakh','Range up to ₹1 lakh'],['range-up-to-1-5-lakh','Range up to ₹1.5 lakh'],['range-up-to-2-lakh','Range up to ₹2 lakh'],['range-up-to-2-5-lakh','Range up to ₹2.5 lakh'],['range-up-to-3-lakh','Range up to ₹3 lakh'],['range-above-under-50k','Range above (min under ₹50k)'],['range-above-50k','Range above ₹50k'],['range-above-1-lakh','Range above ₹1 lakh'],['range-above-1-5-lakh','Range above ₹1.5 lakh'],['50000','Up to ₹50k (old cap)'],['75000','Up to ₹75k (old cap)'],['100000','Up to ₹1 lakh (old cap)'],['125000','Up to ₹1.25 lakh (old cap)'],['150000','Up to ₹1.5 lakh (old cap)'],['200000','Up to ₹2 lakh (old cap)'],['250000','Up to ₹2.5 lakh (old cap)']]},
  {group:'zone',label:'School zone filter',values:['East','West','North','Central','Outskirts'].map(function(z){return[slug(z),z]})},
  {group:'pedagogy',label:'School pedagogy filter',values:[['unique','Unique pedagogy'],['mainstream','Mainstream']]},
+ {group:'admissions',label:'Admissions 2027–28 filter (schools)',values:[['open','Admissions open'],['closed','Admissions closed'],['not-announced','Not announced']]},
+ {group:'pre-admissions',label:'Admissions 2027–28 filter (preschools)',values:[['open','Admissions open'],['closed','Admissions closed'],['not-announced','Not announced']]},
  {group:'pre-zone',label:'Preschool zone filter',values:['East','West','North','Central','Outskirts'].map(function(z){return[slug(z),z]})},
  {group:'pre-pedagogy',label:'Preschool pedagogy filter',values:
   ['Montessori','Reggio Emilia','Waldorf','Finnish','HighScope','Multiple Intelligences','RIE','Nature-based',
@@ -4131,7 +4634,7 @@ function hideInsights(){
  if(!insightsEl||insightsEl.hidden)return;
  insightsEl.hidden=true;
  if(location.hash==='#insights')
-  safePush(null,'',location.pathname+location.search);
+  safeReplaceState(location.pathname+location.search);
 }
 window.addEventListener('hashchange',function(){
  if(location.hash==='#insights')showInsights();else hideInsights();
@@ -4179,7 +4682,7 @@ function bindInsightsHeader(active){
  document.getElementById('ins-lock').addEventListener('click',lockInsights);
  document.getElementById('ins-back').addEventListener('click',function(){
   hideInsights();
-  if(typeof setTab==='function')setTab('schools');
+  if(typeof window.setTab==='function')window.setTab('schools');
   var home=document.getElementById('home');if(home)home.hidden=false;
   window.scrollTo(0,0);
  });
@@ -4582,7 +5085,7 @@ function renderDashboard(force){
    +'</div>';
 
   body.innerHTML=html;
-  if(progress)progress.textContent='Loading per-school counters (398 pages)…';
+  if(progress)progress.textContent='Loading per-school counters (610 pages)…';
   return loadRecordCounters(force,progress);
  }).then(function(){
   dashboardLoading=false;
@@ -4594,7 +5097,7 @@ function renderDashboard(force){
 }
 
 function loadRecordCounters(force,progress){
- var schools=(DATA||[]).slice(),pres=(PRE||[]).slice();
+ var schools=(window.DATA||[]).slice(),pres=(window.PRE||[]).slice();
  var viewKeys=schools.map(viewKey).concat(pres.map(viewKey));
  return getMany(viewKeys,force,function(done,total){
   if(progress)progress.textContent='Loading page-view counters… '+done+' / '+total;
@@ -4628,202 +5131,8 @@ function loadRecordCounters(force,progress){
 
 if(location.hash==='#insights')showInsights();
 })();
+
 }
-
-/* =====================================================================
-   Help / Report JSON store
-   ---------------------------------------------------------------------
-   Every Help / Report submission becomes one JSON record:
-     {id, created_at, email, category, school, details, source, status}
-   category: "correction" | "request" | "suggestion"
-   status:   "new" | "done" | "no_action"   (triaged in Insights > Reports)
-
-   CONFIGURE: set REPORTS_ENDPOINT to a JSON collection URL to collect
-   submissions from every visitor. Contract when set:
-     POST   REPORTS_ENDPOINT          body: one report record (JSON)
-     GET    REPORTS_ENDPOINT          returns [record, ...] or {"reports":[...]}
-     PATCH  REPORTS_ENDPOINT/{id}     body: {"status":"done"} (triage),
-                                      or the full record (edited resubmit)
-
-   While REPORTS_ENDPOINT is empty the site is in LOCAL-ONLY mode: the
-   record is saved as JSON in the submitter's own browser
-   (localStorage "pms-reports-v1") and the visitor is asked to also send
-   it by email (mailto fallback). Insights > Reports then shows only
-   records saved or imported in the owner's browser. That is not global
-   storage and the UI says so; do not present it as an inbox.
-   ===================================================================== */
-var REPORTS_ENDPOINT='';
-window.PMSReports=(function(){
- 'use strict';
- var KEY='pms-reports-v1';
- var STATUSES=['new','done','no_action'];
- var CATEGORIES=['correction','request','suggestion'];
- function endpoint(){return String(window.REPORTS_ENDPOINT||'').trim().replace(/\/+$/,'')}
- function isEndpoint(){return !!endpoint()}
- function makeId(){
-  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
-  return 'rpt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
- }
- function normalize(raw){
-  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
-  var rec={
-   id:String(raw.id||makeId()),
-   created_at:String(raw.created_at||raw.createdAt||new Date().toISOString()),
-   email:String(raw.email||''),
-   category:CATEGORIES.indexOf(raw.category)>=0?raw.category:'suggestion',
-   school:String(raw.school||''),
-   details:(raw.details!=null?raw.details:(raw.message||'')),
-   source:String(raw.source||'import'),
-   status:STATUSES.indexOf(raw.status)>=0?raw.status:'new'
-  };
-  if(raw._localOnly)rec._localOnly=true;
-  if(raw._syncPending)rec._syncPending=true;
-  return rec;
- }
- function sortDesc(list){
-  return list.slice().sort(function(a,b){
-   return String(b.created_at).localeCompare(String(a.created_at))});
- }
- function loadLocal(){
-  try{
-   var v=JSON.parse(window.localStorage.getItem(KEY)||'[]');
-   if(!Array.isArray(v))return [];
-   return sortDesc(v.map(normalize).filter(Boolean));
-  }catch(e){return []}
- }
- function saveLocal(list){
-  try{
-   window.localStorage.setItem(KEY,JSON.stringify(
-    sortDesc((list||[]).map(normalize).filter(Boolean))));
-   return true;
-  }catch(e){return false}
- }
- function upsertLocal(record,allowReopen){
-  var rec=normalize(record);if(!rec)return null;
-  var found=false;
-  var list=loadLocal().map(function(r){
-   if(r.id!==rec.id)return r;
-   found=true;
-   /* A triaged status is never silently reopened by a resubmit/import;
-      only an explicit Reopen in Insights (allowReopen) may do that. */
-   if(!allowReopen&&r.status!=='new'&&rec.status==='new')rec.status=r.status;
-   return rec;
-  });
-  if(!found)list.push(rec);
-  return saveLocal(list)?rec:null;
- }
- function clean(record){
-  var r=normalize(record);if(!r)return null;
-  delete r._localOnly;delete r._syncPending;
-  return r;
- }
- function cleanList(list){return sortDesc((list||[]).map(clean).filter(Boolean))}
- function parseList(data){
-  var arr=Array.isArray(data)?data:(data&&(data.reports||data.data||data.items));
-  if(!Array.isArray(arr))throw new Error('Endpoint did not return a JSON list of reports');
-  return sortDesc(arr.map(normalize).filter(Boolean));
- }
- function fetchRemote(){
-  return fetch(endpoint(),{headers:{'Accept':'application/json'}})
-   .then(function(res){
-    if(!res.ok)throw new Error('Reports endpoint returned '+res.status);
-    return res.json();
-   }).then(parseList);
- }
- /* Endpoint records plus anything only this browser holds (failed posts,
-    imports, unsynced triage), so nothing silently disappears. */
- function mergeForDisplay(remote){
-  var byId={},out=[];
-  (remote||[]).forEach(function(r){
-   var rec=normalize(r);
-   if(rec){byId[rec.id]=rec;out.push(rec)}
-  });
-  loadLocal().forEach(function(local){
-   var existing=byId[local.id];
-   if(!existing){local._localOnly=true;out.push(local)}
-   else if(local._syncPending){
-    existing.status=local.status;existing._syncPending=true;
-   }
-  });
-  return sortDesc(out);
- }
- function submit(record,isUpdate){
-  var rec=normalize(record);
-  if(!rec)return Promise.resolve({ok:false,mode:isEndpoint()?'endpoint':'local',
-   savedLocal:false,error:'Invalid report'});
-  /* Always keep the JSON copy in this browser first, so nothing is lost
-     if the endpoint is unreachable or not configured. */
-  var saved=upsertLocal(rec);if(saved)rec=saved;
-  if(!isEndpoint())
-   return Promise.resolve({ok:!!saved,mode:'local',savedLocal:!!saved,record:rec});
-  var url=isUpdate?endpoint()+'/'+encodeURIComponent(rec.id):endpoint();
-  return fetch(url,{method:isUpdate?'PATCH':'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(clean(rec)),keepalive:true})
-   .then(function(res){
-    if(!res.ok)throw new Error('Reports endpoint returned '+res.status);
-    delete rec._localOnly;delete rec._syncPending;upsertLocal(rec);
-    return {ok:true,mode:'endpoint',savedLocal:true,record:rec};
-   })
-   .catch(function(err){
-    rec._localOnly=true;upsertLocal(rec);
-    return {ok:false,mode:'endpoint',savedLocal:true,record:rec,
-     error:String((err&&err.message)||err)};
-   });
- }
- function updateStatus(record,status){
-  var rec=normalize(record);
-  if(!rec||STATUSES.indexOf(status)<0)
-   return Promise.resolve({ok:false,error:'Invalid status'});
-  rec.status=status;
-  if(!isEndpoint()||rec._localOnly){
-   delete rec._syncPending;upsertLocal(rec,true);
-   return Promise.resolve({ok:true,mode:'local',record:rec});
-  }
-  return fetch(endpoint()+'/'+encodeURIComponent(rec.id),{method:'PATCH',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({status:status})})
-   .then(function(res){
-    if(!res.ok)throw new Error('Reports endpoint returned '+res.status);
-    delete rec._syncPending;upsertLocal(rec,true);
-    return {ok:true,mode:'endpoint',record:rec};
-   })
-   .catch(function(err){
-    rec._syncPending=true;upsertLocal(rec,true);
-    return {ok:false,mode:'endpoint',record:rec,
-     error:String((err&&err.message)||err)};
-   });
- }
- function importLocal(list){
-  var incoming=(list||[]).map(normalize).filter(Boolean);
-  var existing={},added=0,updated=0;
-  loadLocal().forEach(function(r){existing[r.id]=1});
-  incoming.forEach(function(rec){
-   if(existing[rec.id])updated++;else{added++;existing[rec.id]=1}
-   upsertLocal(rec);
-  });
-  return {added:added,updated:updated,total:incoming.length};
- }
- function detailsText(record){
-  var d=record?record.details:'';
-  if(d==null)return '';
-  if(typeof d==='string')return d;
-  if(typeof d==='object'){
-   if(d.summary)return String(d.summary);
-   return Object.keys(d).filter(function(k){return d[k]!=null&&d[k]!==''})
-    .map(function(k){
-     var v=d[k];
-     return k.replace(/_/g,' ')+': '+(typeof v==='object'?JSON.stringify(v):String(v));
-    }).join('\n');
-  }
-  return String(d);
- }
- return {endpoint:endpoint,isEndpoint:isEndpoint,makeId:makeId,normalize:normalize,
-  loadLocal:loadLocal,saveLocal:saveLocal,upsertLocal:upsertLocal,cleanList:cleanList,
-  parseList:parseList,fetchRemote:fetchRemote,mergeForDisplay:mergeForDisplay,
-  submit:submit,updateStatus:updateStatus,importLocal:importLocal,
-  detailsText:detailsText,STATUSES:STATUSES,CATEGORIES:CATEGORIES,LOCAL_KEY:KEY};
-})();
 /* Bootstrap: load JSON data, then start the app. Works from repo root and dist/. */
 (function(){
   var base=document.currentScript?new URL('../',document.currentScript.src):new URL('.',location.href);
