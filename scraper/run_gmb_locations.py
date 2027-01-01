@@ -23,6 +23,10 @@ def search(q):
 
 def main():
     apply='--apply' in sys.argv
+    cities={a.split('=',1)[1] for a in sys.argv if a.startswith('--city=')}
+    if '--city' in sys.argv:
+        i=sys.argv.index('--city'); cities.add(sys.argv[i+1])
+    OUT.parent.mkdir(parents=True,exist_ok=True)
     cache=json.loads(CACHE.read_text()) if CACHE.exists() else {}
     results=[]
     for kind in ('schools','preschools'):
@@ -33,6 +37,7 @@ def main():
             name=x.get('school_name') or x.get('preschool_name') or x.get('name')
             area=x.get('area') or x.get('campus_branch') or x.get('branch_area') or ''
             city=x.get('city') or 'Ahmedabad'
+            if cities and city not in cities: continue
             key=f"{kind}:{x.get('slug') or x.get('id')}"
             if key not in cache:
                 q=f"{name}, {area}, {city}, India"
@@ -55,7 +60,7 @@ def main():
             print(kind,name,cache[key]['score'],cache[key]['lat'],flush=True)
     OUT.write_text(json.dumps(results,indent=1,ensure_ascii=False))
     hi=[r for r in results if r['score']>=0.8 and r['lat']]
-    print(json.dumps({'missing_checked':len(results),'high_confidence':len(hi),'apply':apply}))
+    print(json.dumps({'cities':sorted(cities) or 'all','missing_checked':len(results),'high_confidence':len(hi),'apply':apply}))
     if apply and hi:
         # apply high-confidence only, one local write; GitHub push separate single approval
         for kind in ('schools','preschools'):
