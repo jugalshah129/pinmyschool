@@ -11,7 +11,8 @@ const SITE = process.env.SITE_URL || 'https://jugalshah129.github.io/pinmyschool
 const NV = 'Not publicly verified';
 
 const readJson = p => JSON.parse(readFileSync(join(root, p), 'utf8'));
-const schools = readJson('data/schools.json');
+const allSchools = readJson('data/schools.json');
+const schools = allSchools.filter(s=>!s.hidden);
 const preschools = readJson('data/preschools.json');
 const quiz = readJson('data/quiz.json');
 readJson('data/boards.json');
@@ -19,7 +20,7 @@ readJson('data/boards.json');
 /* ---------- validation (fail build on violation) ---------- */
 const errors = [];
 const check = (cond, msg) => { if (!cond) errors.push(msg); };
-check(Array.isArray(schools) && schools.length === 412, `schools.json must contain exactly 412 records, found ${schools?.length}`);
+check(Array.isArray(schools) && schools.length === 362 && allSchools.length===412, `visible schools must be 362 of 412 total, found ${schools?.length}/${allSchools?.length}`);
 check(Array.isArray(preschools) && preschools.length === 298, `preschools.json must contain exactly 298 records, found ${preschools?.length}`);
 const uniq = (arr, key, label) => {
   const seen = new Set();
@@ -73,7 +74,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 </head><body><div class="wrap">
 <header style="padding:18px 0"><a href="${path.includes('/') ? '../../' : ''}"><b>PinMySchool</b> — Find the right school near you</a></header>
 ${body}
-<footer style="padding:28px 0" class="small">PinMySchool · 412 schools · 298 preschools · Verify fees, affiliation and admissions directly with the school. <a href="${path.includes('/') ? '../../' : ''}terms/">Terms</a> · No scraping or data mining.</footer>
+<footer style="padding:28px 0" class="small">PinMySchool · 362 schools · 298 preschools · Verify fees, affiliation and admissions directly with the school. <a href="${path.includes('/') ? '../../' : ''}terms/">Terms</a> · No scraping or data mining.</footer>
 </div></body></html>`;
 }
 const facts = rows => `<table>${rows.map(([k, v]) => `<tr><th style="text-align:left;padding:6px 12px 6px 0">${esc(k)}</th><td style="padding:6px 0">${v}</td></tr>`).join('')}</table>`;
@@ -180,8 +181,8 @@ const landings = [
   {
     path: 'best-schools-in-ahmedabad/',
     title: 'Best Schools in Ahmedabad — 200 Schools Compared | PinMySchool',
-    desc: 'Compare 412 schools (Ahmedabad 312, Surat 50, Pune 50) by board, Class 1 fees, pedagogy, rating and area, with an interactive map and board quiz.',
-    body: `<h1>Best schools in Ahmedabad</h1><p>412 schools compared on board, fees, pedagogy and admissions.</p><p><a href="../"><b>Filter all 412 schools on the map →</b></a></p>${schoolList(schools.slice(0, 40))}`,
+    desc: 'Compare 362 schools (Ahmedabad 312, Surat 50) by board, Class 1 fees, pedagogy, rating and area, with an interactive map and board quiz.',
+    body: `<h1>Best schools in Ahmedabad</h1><p>362 schools compared on board, fees, pedagogy and admissions.</p><p><a href="../"><b>Filter all 362 schools on the map →</b></a></p>${schoolList(schools.slice(0, 40))}`,
   },
   {
     path: 'best-cbse-schools-in-ahmedabad/',

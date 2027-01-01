@@ -60737,7 +60737,9 @@
    "evidence": "Official site: rolling admissions; boarding opens AY 2027-28 for Grades 6-12. Scope limited accordingly; not proof of vacancies in every grade.",
    "scope": "Rolling applications; boarding Grades 6-12 from AY 2027-28",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Symbiosis International School",
@@ -60875,7 +60877,9 @@
    "evidence": "No specific official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Mahindra International School",
@@ -61012,7 +61016,9 @@
    "scope": "2027-28 applications (scope as reported)",
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Mahindra%20International%20School%2C%20Hinjawadi%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Mahindra%20International%20School%2C%20Hinjawadi%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Indus International School Pune",
@@ -61149,7 +61155,9 @@
    "evidence": "No official 2027-28 admissions notice found; generic enquiry/contact only.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Victorious Kidss Educares",
@@ -61286,7 +61294,9 @@
    "evidence": "Official admissions page explicitly states admissions are open for AY 2027-28.",
    "scope": "AY 2027-28 admissions (classes as per school)",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "BLISS International School",
@@ -61423,7 +61433,9 @@
    "scope": null,
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=BLISS%20International%20School%2C%20Hinjawadi%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=BLISS%20International%20School%2C%20Hinjawadi%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "MIT Vishwashanti Gurukul World School",
@@ -61566,7 +61578,9 @@
    "evidence": "Admissions described as rolling until seats fill and a school page advertised 2026-27; no clear official 2027-28 opening found.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "UWC Mahindra College",
@@ -61701,7 +61715,9 @@
    "evidence": "Entry-2027 information found only in secondary summaries; no ordinary school admission - applications are through UWC selection routes.",
    "scope": "Grade 11 / IBDP entry via UWC routes only",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "St Mary's School",
@@ -61841,7 +61857,9 @@
    "evidence": "Official IB admissions page: Grade 11 DP1 applications for 2027-28 open, limited seats, eligibility Grade 10 completion from any recognised board. Nursery/ISC 2027-28 status not separately verified.",
    "scope": "IB Diploma Grade 11 (DP1) for 2027-28 only",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Elpro International School",
@@ -61987,7 +62005,9 @@
    "scope": "Admissions 2027-28, Chinchwad campus",
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Elpro%20International%20School%2C%20Chinchwad%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Elpro%20International%20School%2C%20Chinchwad%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Universal Wisdom School",
@@ -62130,7 +62150,9 @@
    "evidence": "Official site explicitly states Admissions Open 2027-28, Nursery to Grade 12.",
    "scope": "Nursery to Grade 12, AY 2027-28",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Chatrabhuj Narsee School",
@@ -62265,7 +62287,9 @@
    "evidence": "Admissions reported open Early Year 1 to Grade 11 subject to seats with 2027-28 age eligibility in register-check summary; official year confirmation pending, so status left no_info.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Sanjay Ghodawat International School",
@@ -62405,7 +62429,9 @@
    "evidence": "Register-check summary reported admissions for 2027-2028 open; official-page confirmation still needed. Grade 1 minimum age 6 as on 31 March of admission year per school FAQ.",
    "scope": "2027-28 admissions (as reported)",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Billabong High International School",
@@ -62541,7 +62567,9 @@
    "evidence": "Register-check summary reported admissions open for 2027-2028 for CBSE and Cambridge tracks; official confirmation pending.",
    "scope": "2027-28, CBSE and Cambridge tracks (as reported)",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Bharati Vidyapeeth Rabindranath Tagore School of Excellence",
@@ -62675,7 +62703,9 @@
    "evidence": "Register-check summary reported enquiries/admissions for 2026-2027 and 2027-2028; official confirmation pending.",
    "scope": "2026-27 and 2027-28 enquiries/admissions (as reported)",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "C P Goenka International School",
@@ -62809,7 +62839,9 @@
    "evidence": "Official site states admissions open for AY 2027-2028.",
    "scope": "AY 2027-2028",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Avasara Academy",
@@ -62950,7 +62982,9 @@
    "evidence": "Grade 11 admissions page contained mixed/older 2026-27 information; no clear 2027-28 status established.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Crimson Anisha Global School",
@@ -63085,7 +63119,9 @@
    "evidence": "Admissions open 2027-28 reported in register-check summary and school LinkedIn post; official-site confirmation pending.",
    "scope": "2027-28; Cambridge Pre-Nursery to Grade 10 (as reported)",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Kothari International School",
@@ -63225,7 +63261,9 @@
    "scope": "Nursery to Grade 11, 2027-28 (as reported)",
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Kothari%20International%20School%2C%20Kharadi%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Kothari%20International%20School%2C%20Kharadi%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Bramhapriya World School",
@@ -63366,7 +63404,9 @@
    "evidence": "Register-check summary reported applications for 2027-2028; official admissions snippet still showed 2026-2027 age criteria - distinction preserved.",
    "scope": "2027-28 applications (as reported)",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Boston World School",
@@ -63503,7 +63543,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Daffodil International School",
@@ -63637,7 +63679,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Tree House High School",
@@ -63771,7 +63815,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "SNBP World School",
@@ -63905,7 +63951,9 @@
    "evidence": "No year-specific official 2027-28 admissions notice established.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "RIMS International School and Junior College",
@@ -64040,7 +64088,9 @@
    "scope": null,
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=RIMS%20International%20School%20and%20Junior%20College%2C%20NIBM%2C%20Kondhwa%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=RIMS%20International%20School%20and%20Junior%20College%2C%20NIBM%2C%20Kondhwa%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "VIBGYOR High",
@@ -64180,7 +64230,9 @@
    "evidence": "Enquiry-form evidence for 2027-2028 only; Cambridge-stream admission not evidenced.",
    "scope": "Enquiry form Playschool-Grade 9 for 2027-2028 (not proof of Cambridge-stream admission)",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Dhruv Global School",
@@ -64317,7 +64369,9 @@
    "evidence": "Register-check summary described 2027-2028 online registration with form link, documents and visit/interaction; official confirmation pending.",
    "scope": "2027-28 registration (as reported)",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Crimson Anisha Global School",
@@ -64457,7 +64511,9 @@
    "evidence": "School LinkedIn post and register-check summary reported admissions open AY 2027-2028 Nursery to Grade 12; official-site confirmation pending.",
    "scope": "Nursery to Grade 12, AY 2027-2028 (as reported)",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "SNBP School",
@@ -64592,7 +64648,9 @@
    "evidence": "Register-check summary reported admission open for 2027-2028; official confirmation pending.",
    "scope": "2027-28 admissions (as reported)",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "DAV Public School",
@@ -64728,7 +64786,9 @@
    "scope": null,
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=DAV%20Public%20School%2C%20Aundh%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=DAV%20Public%20School%2C%20Aundh%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Vikhe Patil Memorial School",
@@ -64863,7 +64923,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Air Force School",
@@ -65000,7 +65062,9 @@
    "scope": null,
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Air%20Force%20School%2C%20Viman%20Nagar%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Air%20Force%20School%2C%20Viman%20Nagar%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Army Public School",
@@ -65133,7 +65197,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "PM SHRI Kendriya Vidyalaya",
@@ -65270,7 +65336,9 @@
    "evidence": "Admissions governed centrally by KVS priority categories; 2026-27 schedule found, no 2027-28 schedule established.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Podar International School",
@@ -65406,7 +65474,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "The Orchid School",
@@ -65545,7 +65615,9 @@
    "scope": null,
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Orchid%20School%2C%20Baner%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Orchid%20School%2C%20Baner%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Akshara International School",
@@ -65684,7 +65756,9 @@
    "scope": null,
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Akshara%20International%20School%2C%20Wakad%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Akshara%20International%20School%2C%20Wakad%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Indira National School",
@@ -65817,7 +65891,9 @@
    "scope": null,
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Indira%20National%20School%2C%20Wakad%2C%20Tathawade%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Indira%20National%20School%2C%20Wakad%2C%20Tathawade%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "City Pride School",
@@ -65952,7 +66028,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Sanskriti School",
@@ -66087,7 +66165,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "The Kalyani School",
@@ -66222,7 +66302,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Amanora School",
@@ -66361,7 +66443,9 @@
    "evidence": "Official apply page FAQ: parents can enquire for grade-wise availability for AY 2027-28; admissions team 08071511711. Enquiry-open scope only.",
    "scope": "Nursery to Grade XII enquiries for AY 2027-28",
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "The Lexicon International School",
@@ -66499,7 +66583,9 @@
    "evidence": "Official campus page advertised Admissions 2026-27; no 2027-28 notice found.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Pawar Public School",
@@ -66633,7 +66719,9 @@
    "evidence": "No official 2027-28 admissions notice found; secondary source reported limited class openings without year confirmation.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Millennium National School",
@@ -66766,7 +66854,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Vidya Valley School",
@@ -66904,7 +66994,9 @@
    "evidence": "2026-27 Junior KG admissions reported closed in secondary summary; no 2027-28 notice found.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Global Indian International School",
@@ -67043,7 +67135,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "EuroSchool",
@@ -67183,7 +67277,9 @@
    "scope": "Nursery to Grade 10, AY 2027-28",
    "checked_date": "2026-12-30"
   },
-  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=EuroSchool%2C%20Wakad%2C%20Pune%2C%20India"
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=EuroSchool%2C%20Wakad%2C%20Pune%2C%20India",
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Blossom Public School",
@@ -67318,7 +67414,9 @@
    "evidence": "No official 2027-28 admissions notice found in sources checked.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  },
  {
   "school_name": "Delhi Public School",
@@ -67456,6 +67554,8 @@
    "evidence": "2027-28 cycle published: Phase 1 online registrations 19-30 Sep 2026 closed; next phase expected mid-Nov 2026 subject to vacancies (per secondary summary of official page). Current open/closed state on 2026-12-30 not verified, so no_info.",
    "scope": null,
    "checked_date": "2026-12-30"
-  }
+  },
+  "hidden": true,
+  "hidden_reason": "Pune hidden 2027-01-01, focus Ahmedabad+Surat; data retained"
  }
 ]
